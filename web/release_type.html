@@ -19,7 +19,7 @@
       <div class="aside-note"><span class="eyebrow">SELECTED PROJECT</span><p id="project-name">Loading…</p><a href="/dashboard">← Change project</a></div>
     </aside>
     <section class="panel">
-      <div class="section-head"><p class="eyebrow">02 / RELEASE TYPE</p><h2>What are you releasing?</h2><p>The download uses the last DQA Go baseline for this project. Patch and RCC also take later patch or RCC attachments.</p></div>
+      <div class="section-head"><p class="eyebrow">02 / RELEASE TYPE</p><h2>What are you releasing?</h2><p>The download uses the last DQA Go baseline for this project. Patch and RCC also take later patch or RCC attachments. If that ticket is missing a document such as code coverage, FSD, or test cases, the newest earlier release that has the file is added, even when that ticket is not DQA Go. Extra last-release files are kept as well.</p></div>
       <label>Release type <em>*</em>
         <select id="release-type" required>
           <option value="">Select release type</option>
@@ -37,6 +37,8 @@
         <a class="button" id="continue" href="/studio" hidden>Continue to release pack →</a>
       </div>
       <div id="download-status" class="status" role="status"></div>
+      <p id="reference-folder" class="notice" hidden></p>
+      <section id="document-checklist" class="doc-checklist" hidden></section>
       <ul id="downloaded-files" class="results" hidden></ul>
       <p id="error" class="error" role="alert" hidden></p>
     </section>

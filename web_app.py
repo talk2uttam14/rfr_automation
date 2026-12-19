@@ -23,8 +23,10 @@ from werkzeug.exceptions import HTTPException
 
 from jira_portal import (download_project_documents, last_approved, list_release_projects, load_issue_identity,
                          load_project_issues)
+from reference_pack import (DOCS_DIR, prepare_docs_dir, reference_files, reference_status, save_manifest,
+                            save_release_data)
 from web_release import (DOCS, MAX_FILE, VERSION, Jira, PortalError, accepted, checklist, copy_limited,
-                         issue_key, local_candidates, safe_name, stage_document, suggested)
+                         document_status, issue_key, local_candidates, safe_name, stage_document, suggested)
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -115,8 +117,9 @@ def public_session(session):
         "release_type": session.get("release_type") or "",
         "source_issue": session.get("source_issue") or "",
         "last_approved": session.get("last_approved") or "",
-        "files": session.get("files") or [],
-        "downloaded": bool(session.get("docs_dir")),
+        "files": session.get("files") or [path.name for path in reference_files()],
+        "downloaded": bool(session.get("docs_dir") or reference_files()),
+        "reference_folder": str(DOCS_DIR) if reference_files() else "",
     }
 
 
@@ -162,15 +165,44 @@ def sources():
     downloaded = Path(session["docs_dir"]) if session and session.get("docs_dir") else None
     if downloaded and downloaded.is_dir():
         base = downloaded
+    elif reference_files():
+        base = DOCS_DIR
     else:
         base = Path(os.getenv("RFR_REFERENCE_DIR", str(REFERENCE))).expanduser().resolve()
     catalog = json.loads((ROOT / "config" / "template_catalog.json").read_text())["files"]
     return base, catalog
 
 
+def checklist_filenames():
+    session = current_session()
+    downloaded = Path(session["docs_dir"]) if session and session.get("docs_dir") else None
+    folder = downloaded if downloaded and downloaded.is_dir() else DOCS_DIR
+    if not folder.is_dir():
+        return []
+    return [path.name for path in folder.iterdir() if path.is_file() and not path.name.startswith(".")]
+
+
+def current_checklist(release_type, conditions=None, filenames=None):
+    names = checklist_filenames() if filenames is None else list(filenames)
+    return document_status(names, release_type, conditions or {})
+
+
+def restore_reference(session):
+    files = reference_files()
+    if not files:
+        return
+    session.update(
+        docs_dir=str(DOCS_DIR),
+        files=[path.name for path in files],
+    )
+
+
 @app.get("/api/session")
 def session_state():
-    return jsonify(public_session(current_session()))
+    session = current_session()
+    if session:
+        restore_reference(session)
+    return jsonify(public_session(session))
 
 
 @app.post("/api/login")
@@ -197,6 +229,7 @@ def login():
         "source_issue": "",
         "last_approved": "",
     }
+    restore_reference(SESSIONS[session_id])
     response = jsonify(public_session(SESSIONS[session_id]))
     response.set_cookie(SESSION_COOKIE, session_id, httponly=True, samesite="Lax", path="/")
     return response
@@ -205,9 +238,7 @@ def login():
 @app.post("/api/logout")
 def logout():
     session_id = request.cookies.get(SESSION_COOKIE, "")
-    session = SESSIONS.pop(session_id, None)
-    if session and session.get("docs_dir"):
-        shutil.rmtree(Path(session["docs_dir"]).parent, ignore_errors=True)
+    SESSIONS.pop(session_id, None)
     response = jsonify(authenticated=False)
     response.set_cookie(SESSION_COOKIE, "", httponly=True, samesite="Lax", path="/", max_age=0)
     return response
@@ -253,14 +284,14 @@ def download_documents():
     if project not in allowed:
         raise PortalError("Choose a project from the list.")
     issues = load_project_issues(session_jira(session), project)
-    folder = RUNS / "sessions" / secrets.token_hex(8)
-    result = download_project_documents(session_jira(session), issues, release_type, folder / "docs")
-    previous = session.get("docs_dir")
-    if previous:
-        shutil.rmtree(Path(previous).parent, ignore_errors=True)
-    session.update(project=project, release_type=release_type, docs_dir=str(folder / "docs"),
+    docs_dir = prepare_docs_dir()
+    result = download_project_documents(session_jira(session), issues, release_type, docs_dir)
+    session.update(project=project, release_type=release_type, docs_dir=str(docs_dir),
                    files=result["files"], source_issue=result["source_issue"], last_approved=result["last_approved"])
-    return jsonify(result | {"project": project, "release_type": release_type})
+    save_manifest(session | {"carried": result.get("carried") or []})
+    payload = result | {"project": project, "release_type": release_type, "folder": str(docs_dir)}
+    payload["checklist"] = current_checklist(release_type, filenames=result["files"])
+    return jsonify(payload)
 
 
 @app.get("/api/identity")
@@ -270,6 +301,26 @@ def identity():
     if not key:
         raise PortalError("Choose a project and load its RFRs so the last approved ticket can fill customer and version details.")
     return jsonify(load_issue_identity(session_jira(session), key, session.get("release_type") or ""))
+
+
+@app.get("/api/reference")
+def reference_listing():
+    session = require_session()
+    payload = reference_status()
+    release_type = payload.get("release_type") or session.get("release_type") or ""
+    if release_type in {"major", "minor", "patch", "rcc"}:
+        payload["checklist"] = current_checklist(release_type, filenames=[item["name"] for item in payload["files"]])
+    return jsonify(payload)
+
+
+@app.get("/api/reference/<name>")
+def reference_file(name):
+    require_session()
+    filename = safe_name(name)
+    path = DOCS_DIR / filename
+    if not path.is_file():
+        abort(404, "That reference document is not in the local folder.")
+    return send_file(path, as_attachment=False, download_name=filename)
 
 
 @app.get("/api/options")
@@ -290,11 +341,13 @@ def policy(flags):
 
 @app.post("/api/checklist")
 def get_checklist():
-    data = request.get_json()
+    data = request.get_json() or {}
     release_type = data.get("release_type")
     if release_type not in {"major", "minor", "patch", "rcc"}:
         raise PortalError("Select major, minor, patch or RCC.")
-    return jsonify(required=sorted(checklist(release_type, policy(data.get("conditions", {})))))
+    flags = policy(data.get("conditions", {}))
+    status = current_checklist(release_type, flags)
+    return jsonify(required=sorted(checklist(release_type, flags)), **status)
 
 
 @app.post("/api/attachments")
@@ -429,6 +482,7 @@ def start_build():
     directory.mkdir(mode=0o700, parents=True)
     try:
         config = validate_release(payload, directory)
+        save_release_data(payload)
         required = checklist(payload["release_type"], flags)
         staged = {}
         selected_ids = {value for value in choices.values() if isinstance(value, str) and value.isdigit()}
@@ -494,10 +548,6 @@ def build(job, config, choices, required, uploaded, source_key):
             field, label = doc[:2]
             choice = choices.get(field, "local")
             files, origin = [], ""
-            if field in {"version", "rollback"} and job["release"].get("approve_sql_version_replacement") is not True:
-                if field in uploaded or choice != "skip":
-                    warnings.append(f"{label}: not included because SQL replacement was not approved.")
-                continue
             if field in uploaded:
                 files, origin = [uploaded[field]], "Upload"
             elif isinstance(choice, str) and choice.isdigit():
@@ -546,7 +596,25 @@ def build(job, config, choices, required, uploaded, source_key):
         files = sorted(path for path in out.glob("*/*") if path.is_file() and not path.name.startswith("."))
         for filename in files:
             safe_name(filename.name)
+        used_names = {name for row in manifest for name in row.get("files") or []}
+        used_stems = {Path(name).stem.casefold() for name in used_names}
+        if base.is_dir():
+            for path in sorted(base.iterdir()):
+                if not path.is_file() or path.name in used_names:
+                    continue
+                if path.suffix.lower() == ".pdf" and path.stem.casefold() in used_stems:
+                    continue
+                target = evidence / "other" / path.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, target)
         extras = sorted(path for path in evidence.glob("*/*") if path.is_file())
+        release_dir = next((path for path in out.glob("*") if path.is_dir()), None)
+        if release_dir is not None:
+            for path in extras:
+                target = release_dir / path.name
+                if not target.exists():
+                    shutil.copy2(path, target)
+            files = sorted(path for path in release_dir.iterdir() if path.is_file() and not path.name.startswith("."))
         missing = [row["label"] for row in manifest if row["required"] and row["source"] == "Missing"]
         draft = bool(code or missing or not (files or extras))
         set_status(job, message="Creating download ZIP…")

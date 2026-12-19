@@ -7,6 +7,8 @@ import zipfile
 from copy import deepcopy
 from xml.etree import ElementTree as ET
 
+from pathlib import Path
+
 from version_manager import ReleaseData, version_forms
 from validator import Change
 
@@ -71,7 +73,7 @@ def _insert_srn_row(payload: bytes, release: ReleaseData, file_name: str) -> tup
             ]
         added = deepcopy(rows[1])
         added_cells = list(added.findall(WORD_CELL))
-        version_text = _swap_version(_cell_text(added_cells[0]), release)
+        version_text = _history_version(_cell_text(added_cells[0]), release)
         description = _history_description(_cell_text(added_cells[2]), release)
         _set_cell_text(added_cells[0], version_text)
         _set_cell_text(added_cells[1], release.release_date)
@@ -104,6 +106,20 @@ def _insert_srn_row(payload: bytes, release: ReleaseData, file_name: str) -> tup
 
 
 def current_history_date(path) -> str | None:
+    return current_release_date(path)
+
+
+def current_release_date(path) -> str | None:
+    """Prefer the active release date in the document body over a stale history row."""
+    text = _document_text(path)
+    for pattern in (
+        r"released on\s+(\d{2}-\d{2}-\d{4})",
+        r"date of release\s*:?\s*(\d{2}-\d{2}-\d{4})",
+        r"release date\s*:?\s*(\d{2}-\d{2}-\d{4})",
+    ):
+        match = re.search(pattern, text, re.I)
+        if match:
+            return match.group(1)
     if not zipfile.is_zipfile(path):
         return None
     with zipfile.ZipFile(path) as archive:
@@ -143,6 +159,47 @@ def _swap_version(text: str, release: ReleaseData) -> str:
     for old, new in version_forms(release.previous_version, release.version_no):
         text = text.replace(old, new)
     return text
+
+
+def _history_version(text: str, release: ReleaseData) -> str:
+    swapped = _swap_version(text, release)
+    if swapped != text:
+        return swapped
+    match = re.search(r"(?:vX\.?|X\.)?\d+(?:\.\d+){2,}", text, re.I)
+    if not match:
+        return release.version_no
+    return text[:match.start()] + _spell_like(match.group(0), release.version_no) + text[match.end():]
+
+
+def _spell_like(sample: str, version_no: str) -> str:
+    core = version_no.strip()
+    if core[:2].lower() == "vx":
+        core = core[2:].lstrip(".")
+    elif core[:1].lower() == "v":
+        core = core[1:].lstrip(".")
+    elif core[:2].lower() == "x.":
+        core = core[2:]
+    token = sample.strip()
+    if token.lower().startswith("vx"):
+        return "vX." + core
+    if token.lower().startswith("x."):
+        return "X." + core
+    if token.lower().startswith("v"):
+        return "v" + core
+    return core
+
+
+def _document_text(path) -> str:
+    if not zipfile.is_zipfile(path):
+        try:
+            return Path(path).read_text(encoding="utf-8")
+        except OSError:
+            return ""
+    with zipfile.ZipFile(path) as archive:
+        if "word/document.xml" not in archive.namelist():
+            return ""
+        root = ET.fromstring(archive.read("word/document.xml"))
+    return "".join(node.text or "" for node in root.iter(WORD_TEXT))
 
 
 def _is_srn_history(row: ET.Element) -> bool:

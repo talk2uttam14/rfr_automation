@@ -113,6 +113,7 @@ def _apply(payload: bytes, release: ReleaseData, file_name: str) -> tuple[bytes,
             body.insert(list(body).index(anchor) + 1, table)
             notes.extend(_updated(file_name, "modified features", item.feature, "Added a Module / Feature / Sub Feature table in the same format as the base table.") for item in release.modified_features.features)
             changed = True
+    modified_handled = False
     if release.mobile_applications or release.mobile_applications_configured:
         if mobile_table is None:
             notes.append(_missing(file_name, "mobile applications", "No table follows MOBILE_APPLICATIONS."))
@@ -121,9 +122,96 @@ def _apply(payload: bytes, release: ReleaseData, file_name: str) -> tuple[bytes,
             notes.extend(_updated(file_name, "mobile applications", name, "Updated the mobile application names and files from the release JSON.")
                          for name in ([item.file for item in release.mobile_applications] or ["None"]))
             changed = True
+    if "modified" in feature_tables and (release.modified_features.configured or release.modified_features.features):
+        modified_handled = True
+    elif release.modified_features.features and feature_table is not None and targets.get(("modified", "features")) is not None:
+        modified_handled = True
+    if feature_table is None and _fill_paragraph_section(body, "new", release.new_features, notes, file_name, "New features"):
+        notes = [note for note in notes if not (note.status == "NOT FOUND" and note.field.casefold() in {"new feature table", "new features apis"})]
+        changed = True
+    if not modified_handled and _fill_paragraph_section(body, "modified", release.modified_features, notes, file_name, "Modified features"):
+        notes = [note for note in notes if not (note.status == "NOT FOUND" and note.field.casefold() in {"modified feature table", "modified features apis"})]
+        changed = True
+    if mobile_table is None and (release.mobile_applications or release.mobile_applications_configured):
+        if _fill_mobile_paragraphs(body, release, notes, file_name):
+            notes = [note for note in notes if not (note.status == "NOT FOUND" and note.field.casefold() == "mobile applications")]
+            changed = True
     if not changed:
         return payload, False, notes
     return serialize_word_xml(root, payload), True, notes
+
+
+def _fill_paragraph_section(body, section: str, changes: FeatureChangeSet, notes: list[Change], file_name: str, label: str) -> bool:
+    if not changes.features and not changes.apis and not changes.configured:
+        return False
+    paragraphs = [child for child in list(body) if child.tag == WORD_PARAGRAPH]
+    start = None
+    content = []
+    for paragraph in paragraphs:
+        text = _paragraph_text(paragraph).strip()
+        if _is_toc(text):
+            continue
+        current = _section_name(text)
+        if current == section and start is None:
+            start = paragraph
+            content = []
+            continue
+        if start is None:
+            continue
+        if current or _is_major_heading(text) or "software file names" in text.casefold():
+            break
+        if text:
+            content.append(paragraph)
+    if start is None:
+        notes.append(_missing(file_name, f"{label} APIs", "The APIs line was not found."))
+        notes.append(_missing(file_name, f"{label.lower()} table" if section == "new" else "modified feature table",
+                              "No Module / Feature / Sub Feature table was found." if section == "new"
+                              else "The modified-features section has no place to add the table."))
+        return False
+    lines = []
+    for feature in changes.features:
+        parts = [part for part in (feature.module, feature.feature, feature.submodule) if part]
+        lines.append(" / ".join(parts) if parts else feature.feature)
+    for api in changes.apis:
+        lines.append(f"{api.name}: {api.description}" if api.description else api.name)
+    text = "\n".join(lines) or "None"
+    if content:
+        _set_paragraph_text(content[0], text)
+        for extra in content[1:]:
+            _set_paragraph_text(extra, "")
+    else:
+        paragraph = deepcopy(start)
+        _set_paragraph_text(paragraph, text)
+        body.insert(list(body).index(start) + 1, paragraph)
+    notes.append(_updated(file_name, label, text, "Updated the release-note section from the release JSON."))
+    return True
+
+
+def _fill_mobile_paragraphs(body, release: ReleaseData, notes: list[Change], file_name: str) -> bool:
+    lines = [f"{item.application}: {item.file}" if item.file else item.application for item in release.mobile_applications] or ["None"]
+    text = "\n".join(lines)
+    anchor = None
+    for child in list(body):
+        if child.tag == WORD_PARAGRAPH and "software file names" in _paragraph_text(child).casefold() and not _is_toc(_paragraph_text(child)):
+            anchor = child
+            break
+    if anchor is None:
+        notes.append(_missing(file_name, "mobile applications", "No table follows MOBILE_APPLICATIONS."))
+        return False
+    paragraph = deepcopy(anchor)
+    _set_paragraph_text(paragraph, text)
+    body.insert(list(body).index(anchor) + 1, paragraph)
+    notes.append(_updated(file_name, "mobile applications", text, "Updated the mobile application names and files from the release JSON."))
+    return True
+
+
+def _is_toc(text: str) -> bool:
+    return text.count(".") > 8
+
+
+def _is_major_heading(text: str) -> bool:
+    folded = text.casefold().strip()
+    return folded.startswith(("2.3", "2.4", "2.5", "2.6", "3 ", "3.", "4 ", "4.", "5 ", "5.", "6 ", "6.")) or "deprecated" in folded or folded.startswith("3 prerequisites")
 
 
 def _fill_api_line(paragraph: ET.Element | None, changes: FeatureChangeSet, notes: list[Change], file_name: str, section: str) -> bool:

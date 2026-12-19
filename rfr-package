@@ -55,6 +55,11 @@ def main_entry() -> int:
     install_libreoffice()
     if sys.argv[1:] == ["--web"]:
         os.execv(sys.executable, [sys.executable, str(ROOT / "web_app.py")])
+    if "--reference" in sys.argv[1:]:
+        sys.path.insert(0, str(ROOT / "src"))
+        from reference_pack import build_from_reference
+
+        return build_from_reference([item for item in sys.argv[1:] if item != "--reference"])
     sys.path.insert(0, str(ROOT / "src"))
     from main import main
 

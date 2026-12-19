@@ -151,7 +151,8 @@ def update_sql(source, destination, release: ReleaseData) -> list[Change]:
     newline = "\r\n" if b"\r\n" in raw else "\n"
     text = raw.decode("utf-8")
     is_version_script = "VERSION_TYPE" in text
-    if release.previous_version not in text and release.version_no in text:
+    forms = version_forms(release.previous_version, release.version_no)
+    if not any(old in text for old, _ in forms) and any(new in text for _, new in forms):
         shutil.copy2(source, destination)
         return [
             Change(
@@ -165,7 +166,7 @@ def update_sql(source, destination, release: ReleaseData) -> list[Change]:
                 "The SQL file already contains the target version.",
             )
         ]
-    if release.previous_version not in text:
+    if not any(old in text for old, _ in forms):
         shutil.copy2(source, destination)
         return [
             Change(
@@ -179,11 +180,13 @@ def update_sql(source, destination, release: ReleaseData) -> list[Change]:
                 "previous_version was not found. The SQL file was copied unchanged.",
             )
         ]
-    updated = text.replace(release.previous_version, release.version_no)
+    updated = text
+    for old, new in forms:
+        updated = updated.replace(old, new)
     remarks = "Only the version literal was replaced."
     if is_version_script:
         sql_type = release.release_type.upper()
-        updated, count = re.subn(r"'(MINOR|MAJOR|PATCH|ABANDONED)'", f"'{sql_type}'", updated, count=1)
+        updated, count = re.subn(r"'(MINOR|MAJOR|PATCH|RCC|ABANDONED)'", f"'{sql_type}'", updated, count=1, flags=re.I)
         remarks = f"Set VERSION_NAME to {release.version_no} and VERSION_TYPE to {sql_type}." if count else remarks
     payload = newline.join(updated.splitlines())
     if text.endswith(("\n", "\r\n")):

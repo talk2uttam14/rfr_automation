@@ -1,4 +1,5 @@
 import { api, byId, error } from "./api.js";
+import { renderChecklist } from "./checklist.js";
 
 const typeSelect = byId("release-type");
 const download = byId("download");
@@ -6,6 +7,24 @@ const status = byId("download-status");
 let project = "";
 let releaseType = "";
 let issues = [];
+
+function showDownloaded(names, folder) {
+  const files = byId("downloaded-files");
+  const path = byId("reference-folder");
+  files.hidden = !names.length;
+  path.hidden = !folder;
+  path.textContent = folder ? `Saved locally in ${folder}. Open a file to review it, or replace it in that folder before generating.` : "";
+  files.replaceChildren(...names.map((name) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `/api/reference/${encodeURIComponent(name)}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = name;
+    item.append(link);
+    return item;
+  }));
+}
 
 function renderIssues(lastApproved) {
   const banner = byId("release-banner");
@@ -31,9 +50,22 @@ function renderIssues(lastApproved) {
   }));
 }
 
+async function showChecklist(data) {
+  if (data && data.required_documents) {
+    renderChecklist(byId("document-checklist"), data);
+    return;
+  }
+  if (!releaseType) {
+    renderChecklist(byId("document-checklist"), null);
+    return;
+  }
+  renderChecklist(byId("document-checklist"), await api("/api/checklist", { release_type: releaseType, conditions: {} }));
+}
+
 typeSelect.addEventListener("change", () => {
   releaseType = typeSelect.value;
   download.disabled = !project || !releaseType;
+  showChecklist().catch((problem) => error(problem.message));
 });
 
 download.addEventListener("click", async () => {
@@ -45,14 +77,10 @@ download.addEventListener("click", async () => {
   try {
     const data = await api("/api/download", { project, release_type: releaseType });
     status.classList.remove("busy");
-    status.textContent = `${data.count} file${data.count === 1 ? "" : "s"} downloaded from ${data.sources.join(", ")}.${data.warning ? " " + data.warning : ""}`;
-    const files = byId("downloaded-files");
-    files.hidden = false;
-    files.replaceChildren(...data.files.map((name) => {
-      const item = document.createElement("li");
-      item.textContent = name;
-      return item;
-    }));
+    const carried = (data.carried || []).map((item) => `${item.name} from ${item.source}`).join(", ");
+    status.textContent = `${data.count} file${data.count === 1 ? "" : "s"} downloaded from ${data.sources.join(", ")}.${data.warning ? " " + data.warning : ""}${carried ? " Carried forward: " + carried + "." : ""}`;
+    showDownloaded(data.files, data.folder);
+    await showChecklist(data.checklist);
     byId("continue").hidden = false;
   } catch (problem) {
     status.classList.remove("busy");
@@ -94,13 +122,13 @@ async function init() {
   renderIssues(data.last_approved || "");
   if (session.downloaded) {
     byId("continue").hidden = false;
-    const files = byId("downloaded-files");
-    files.hidden = false;
-    files.replaceChildren(...(session.files || []).map((name) => {
-      const item = document.createElement("li");
-      item.textContent = name;
-      return item;
-    }));
+    const reference = await api("/api/reference");
+    const carried = (reference.carried || []).map((item) => `${item.name} from ${item.source}`).join(", ");
+    if (carried) status.textContent = `${status.textContent} Carried forward: ${carried}.`;
+    showDownloaded((reference.files || []).map((file) => file.name), reference.folder || session.reference_folder);
+    if (reference.checklist) renderChecklist(byId("document-checklist"), reference.checklist);
+  } else if (releaseType) {
+    await showChecklist();
   }
   download.disabled = !project || !releaseType;
 }

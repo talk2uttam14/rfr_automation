@@ -84,6 +84,11 @@ async function init() {
   }
   byId("who").textContent = session.display_name || session.email;
   byId("account").textContent = session.email;
+  if (session.downloaded) {
+    const ready = byId("reference-ready");
+    ready.hidden = false;
+    ready.textContent = `${session.files.length} downloaded document${session.files.length === 1 ? "" : "s"} are saved in ${session.reference_folder}.`;
+  }
   status.classList.add("busy");
   status.textContent = "Loading all projects from Jira…";
   const loading = document.createElement("p");

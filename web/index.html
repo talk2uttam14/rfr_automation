@@ -46,11 +46,11 @@
         <div class="repeat" data-group="modified_apis" data-fields="name:API name,description:Change description"><div class="repeat-head"><h3>Modified APIs</h3><button type="button" class="small" data-add>Add API +</button></div><div class="rows"></div></div>
         <div class="repeat" data-group="apps" data-fields="application:Application,file:File name"><div class="repeat-head"><h3>Mobile applications</h3><button type="button" class="small" data-add>Add app +</button></div><div class="rows"></div></div>
         <label>Release build filenames <small>One per line</small><textarea name="release_builds" rows="3" placeholder="app.apk"></textarea></label>
-        <details><summary>Advanced settings</summary><label class="check"><input name="sql_approval" type="checkbox"> Approve version replacement in the two SQL files</label><label>Filename overrides (JSON object)<textarea name="overrides" placeholder="{}" rows="2"></textarea></label></details>
+        <details><summary>Advanced settings</summary><label class="check"><input name="sql_approval" type="checkbox" checked> Approve version replacement in the two SQL files</label><label>Filename overrides (JSON object)<textarea name="overrides" placeholder="{}" rows="2"></textarea></label></details>
         <div class="actions"><button type="button" data-next="0">Back</button><button type="button" class="primary" data-next="2">Continue →</button></div>
       </section>
       <section class="panel" data-page="2" hidden>
-        <div class="section-head"><p class="eyebrow">03 / RELEASE EVIDENCE</p><h2>Document checklist</h2><p>Load the Jira attachment list, select a document or upload a file. Missing Jira files can fall back to the local reference pack.</p></div>
+        <div class="section-head"><p class="eyebrow">03 / RELEASE EVIDENCE</p><h2>Document checklist</h2><p>Required documents are listed first. Found files and missing files are shown separately so you can fill any gap before generating.</p></div>
         <label>Attachment source Jira issue <input name="source_issue" placeholder="RFR-6705 or https://comviva.atlassian.net/browse/RFR-6705"></label>
         <div class="inline"><button type="button" id="load-jira">Find Jira attachments</button><span id="jira-status" role="status"></span></div>
         <details open><summary>Conditions that affect the checklist</summary><div id="conditions" class="conditions">
@@ -62,6 +62,13 @@
           <label class="check"><input type="checkbox" name="critical_l3"> Critical / major L3 case</label>
         </div></details>
         <p class="notice">The request for release is tracked by the target Jira key. Verify approvals, smoke-test results and the currency of all copied evidence before delivery.</p>
+        <section id="document-checklist" class="doc-checklist" hidden></section>
+        <section id="downloaded-pack" class="reference-pack" hidden>
+          <h3>Downloaded documents</h3>
+          <p id="reference-folder" class="notice"></p>
+          <p>These files stay in the local folder. Replace a file there if a manual correction is needed, then generate again.</p>
+          <ul id="downloaded-files" class="results"></ul>
+        </section>
         <div id="document-list"></div>
         <div class="actions"><button type="button" data-next="1">Back</button><button type="button" class="primary" data-next="3">Review build →</button></div>
       </section>
@@ -72,6 +79,7 @@
         <div id="build-status" class="status" role="status"></div>
         <div id="build-result" hidden>
           <div class="actions"><a class="button primary" id="download">Download release ZIP ↓</a><a class="button" id="review-dqa">Open DQA review →</a></div>
+          <section id="build-checklist" class="doc-checklist" hidden></section>
           <h3>Document sources</h3><ul id="manifest" class="results"></ul>
           <h3>Files in the package</h3><ul id="files" class="results"></ul>
         </div>

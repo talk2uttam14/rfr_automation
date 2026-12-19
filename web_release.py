@@ -24,13 +24,13 @@ DOCS = (
     ("srn", "Software release notes", ".docx .pdf", "release_notes", "Software_Release_Notes", r"software.?release.?notes?|\bsrn\b"),
     ("readme", "Release readme", ".txt .md", "readme", "readme", r"readme"),
     ("mop", "Method of procedure (MOP)", ".pdf", "", "", r"\bmop\b|method.?of.?procedure"),
-    ("manual", "Installation manual", ".docx .pdf .zip", "installation_manuals", "Installation_Manual", r"installation.?manual|vm.based"),
+    ("manual", "Installation manual", ".docx .pdf .zip", "installation_manuals", "Installation_Manual", r"installation.?manuals?|vm.based"),
     ("impact", "Impact analysis", ".xlsx .xls", "impact", "Impact_Analysis", r"impact.?analysis"),
     ("oam", "Operations and maintenance (OAM)", ".docx .pdf", "oam", "Comviva_OAM", r"\boam\b|_oam"),
-    ("dod", "Definition of done (DOD)", ".xlsx .xls", "dod", "DOD", r"\bdod\b|dod_"),
+    ("dod", "Definition of done (DOD)", ".xlsx .xls", "dod", "DOD", r"\bdod\b|dod_|dod-"),
     ("rtm", "Requirements traceability matrix", ".xlsx .xls", "rtm", "RTM", r"\brtm\b|rtm_"),
     ("fsd", "Approved SRS / FSD / SOW", ".docx .pdf", "fsd", "FSD", r"\b(?:srs|fsd|sow)\b|(?:srs|fsd|sow)_"),
-    ("smoke", "Smoke report (100% pass)", ".pdf .xlsx .zip", "", "", r"smoke"),
+    ("smoke", "Smoke report (100% pass)", ".pdf .xlsx .xls .zip", "", "", r"smoke"),
     ("rca", "Root cause analysis", ".pdf .docx", "", "", r"\brca\b|root.?cause"),
     ("user_manual", "User manual / online help export", ".pdf .docx", "", "", r"user.?manual|online.?help"),
     ("coverage", "Code coverage report", ".zip .pdf .xlsx", "", "", r"code.?coverage"),
@@ -38,10 +38,26 @@ DOCS = (
     ("rrr", "Release readiness review (RRR)", ".pdf .docx .xlsx", "", "", r"\brrr\b|release.?readiness"),
     ("version", "Version SQL", ".sql", "version_sql", "", r"^version\.sql$"),
     ("rollback", "Rollback SQL", ".sql", "rollback_sql", "", r"rollback.*\.sql$"),
+    ("instructions", "Special instructions", ".txt", "instructions", "SpecialInstructions", r"special.?instruction"),
     ("security", "Security reports", ".zip .pdf", "", "", r"security.?reports?"),
-    ("tests", "Test cases", ".zip .xlsx", "", "", r"test.?cases"),
+    ("tests", "Test cases", ".zip .xlsx .xls", "", "", r"test.?cases"),
     ("artefacts", "Release artefacts", ".zip", "", "", r"art[ei]facts"),
 )
+
+PACKAGE_REPORTS = {
+    "oam": "Comviva_OAM",
+    "fsd": "FSD",
+    "smoke": "Smoke_Report",
+    "coverage": "Code_Coverage_Report",
+    "security": "Security_Reports",
+    "tests": "TestCases",
+    "artefacts": "Artefacts",
+    "mop": "MOP",
+    "rca": "RCA",
+    "rrr": "RRR",
+    "boq": "BOQ",
+    "user_manual": "User_Manual",
+}
 
 
 class PortalError(ValueError):
@@ -161,6 +177,38 @@ def copy_limited(stream, target):
             raise
 
 
+def document_status(filenames, release_type, conditions=None):
+    """Classify release documents as required, found, or missing from the given files."""
+    required_ids = checklist(release_type, conditions or {})
+    names = [str(name) for name in filenames]
+    required_rows, found_rows, missing_rows, matched = [], [], [], set()
+    for doc in DOCS:
+        files = [name for name in names if suggested(doc, name)]
+        matched.update(files)
+        row = {
+            "id": doc[0],
+            "label": doc[1],
+            "required": doc[0] in required_ids,
+            "files": files,
+            "status": "found" if files else "missing",
+        }
+        if row["required"]:
+            required_rows.append(row)
+            if not files:
+                missing_rows.append(row)
+        if files:
+            found_rows.append(row)
+    return {
+        "required_documents": required_rows,
+        "found": found_rows,
+        "missing": missing_rows,
+        "extra": [name for name in names if name not in matched],
+        "required_count": len(required_rows),
+        "found_count": sum(1 for row in required_rows if row["status"] == "found"),
+        "missing_count": len(missing_rows),
+    }
+
+
 def checklist(release_type, conditions):
     required = {"srn", "readme", "smoke", "rrr"}
     if release_type in {"major", "minor"}:
@@ -206,7 +254,11 @@ def local_candidates(doc, base, catalog):
         if path.is_file() and accepted(doc, path.name):
             return [path]
     matches = sorted(path for path in base.iterdir() if path.is_file() and suggested(doc, path.name)) if base.is_dir() else []
-    return sorted(matches, key=lambda path: path.suffix.lower() not in {".docx", ".xlsx", ".md"})[:1]
+    ranked = sorted(matches, key=lambda path: path.suffix.lower() not in {".docx", ".xlsx", ".md", ".txt"})
+    if doc[0] == "manual":
+        editable = [path for path in ranked if path.suffix.lower() in {".docx", ".zip"}]
+        return editable or ranked[:1]
+    return ranked[:1]
 
 
 def stage_document(doc, files, inputs, evidence, catalog):
@@ -225,6 +277,15 @@ def stage_document(doc, files, inputs, evidence, catalog):
         suffix = source.suffix.lower()
         editable = bool(doc[3]) and suffix not in {".pdf", ".xls"}
         if not editable:
+            if doc[0] in PACKAGE_REPORTS:
+                target = inputs / doc[0] / source.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
+                entry = {"path": str(target.relative_to(inputs)), "role": "supplied_report",
+                         "output_base": PACKAGE_REPORTS[doc[0]]}
+                if entry not in catalog:
+                    catalog.append(entry)
+                continue
             target = evidence / doc[0] / source.name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)

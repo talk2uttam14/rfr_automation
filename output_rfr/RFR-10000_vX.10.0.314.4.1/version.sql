@@ -1,5 +1,0 @@
-Insert into VERSION (VERSION_NAME, VERSION_TYPE, INSTALLATION_DATE) Values (''vX.10.0.314.4.1'', 'MINOR', SYSDATE);
-
-commit;
-
-

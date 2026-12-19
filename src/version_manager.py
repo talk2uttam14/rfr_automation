@@ -103,15 +103,15 @@ class TemplateFile:
 
 
 ROLE_GLOBS = {
-    "oam": "Comviva_OAM*.docx",
-    "dod": "DOD_*.xlsx",
+    "oam": "*OAM*.docx",
+    "dod": "*DOD*.xlsx",
     "fsd": "FSD.docx",
     "impact": "Impact Analysis*.xlsx",
-    "installation_manuals": "Installation_Manuals*",
-    "readme": "readme.vX*",
-    "rtm": "RTM_*.xlsx",
-    "release_notes": "Software_Release_Notes*.docx",
-    "instructions": "SpecialInstructionsToCMTeam.txt",
+    "installation_manuals": "Installation*Manual*",
+    "readme": "readme*",
+    "rtm": "*RTM*.xlsx",
+    "release_notes": "*Release_Notes*.docx",
+    "instructions": "Special*Instruction*.txt",
     "version_sql": "version.sql",
     "rollback_sql": "version_rollback.sql",
     "supplied_report": "*.zip",
@@ -286,9 +286,20 @@ def _tickets(value: object) -> list[JiraTicket]:
 
 def version_forms(old: str, new: str) -> list[tuple[str, str]]:
     """Exact forms of the active version. Historical versions are not derived."""
-    forms = [(old, new)]
+    forms: list[tuple[str, str]] = []
+
+    def add(left: str, right: str) -> None:
+        if left and right and (left, right) not in forms:
+            forms.append((left, right))
+
+    add(old, new)
     if old.startswith("v") and new.startswith("v") and len(old) > 1 and len(new) > 1:
-        forms.append((old[1:], new[1:]))
+        add(old[1:], new[1:])
+    old_core, new_core = normalize_version_key(old), normalize_version_key(new)
+    if old_core[:1].isdigit() and new_core[:1].isdigit():
+        add("vX." + old_core, "vX." + new_core)
+        add("X." + old_core, "X." + new_core)
+    forms.sort(key=lambda item: len(item[0]), reverse=True)
     return forms
 
 
@@ -366,6 +377,8 @@ def _find_reference(reference: Path, item: TemplateFile, release: ReleaseData) -
     if pattern is None:
         return None
     matches = [path for path in reference.glob(pattern) if path.name != "output" and "output" not in path.parts]
+    if not matches:
+        matches = [path for path in reference.iterdir() if path.name != "output" and _glob_match(path.name, pattern)]
     if item.role == "installation_manuals" and not matches:
         matches = [
             path
@@ -386,7 +399,12 @@ def _preferred_match(matches: list[Path], release: ReleaseData) -> Path:
             return (1, name)
         return (2, name)
 
-    return sorted(matches, key=rank)[0]
+    return sorted(matches, key=lambda path: (path.suffix.lower() not in {".docx", ".xlsx", ".md", ".txt"},) + rank(path))[0]
+
+
+def _glob_match(name: str, pattern: str) -> bool:
+    from fnmatch import fnmatch
+    return fnmatch(name.casefold(), pattern.casefold())
 
 
 def output_directory(output_root: Path, release: ReleaseData) -> Path:

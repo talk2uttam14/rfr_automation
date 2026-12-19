@@ -414,6 +414,35 @@ def test_split_version_run_is_updated(tmp_path: Path) -> None:
     assert document.paragraphs[1].runs[1].bold is True
 
 
+def test_paragraph_release_notes_are_filled_from_json(tmp_path: Path) -> None:
+    document = Document()
+    document.add_heading("2.1 New Features / Functionalities Added", level=2)
+    document.add_paragraph("Digital KYC feature")
+    document.add_heading("2.2 Existing Features / Functionalities Modified", level=2)
+    document.add_heading("NA", level=2)
+    document.add_heading("2.3 Deprecated Features", level=2)
+    document.add_paragraph("NA")
+    document.add_heading("5 Software File Names", level=1)
+    path = tmp_path / "gmec-notes.docx"
+    document.save(path)
+    release = _release(
+        new_features=FeatureChangeSet(
+            apis=[ApiChange("KYC API", "Starts digital KYC")],
+            features=[ReleaseFeature("Onboarding", "Digital KYC", "Oman")],
+        ),
+        modified_features=FeatureChangeSet(features=[ReleaseFeature("Channel", "KYC status", "")]),
+        mobile_applications=[MobileApplication("Android SDK", "sdk-android.apk")],
+    )
+    apply_srn_release_changes(path, release)
+    saved = Document(path)
+    body = "\n".join(paragraph.text for paragraph in saved.paragraphs)
+    assert "Onboarding / Digital KYC / Oman" in body
+    assert "KYC API: Starts digital KYC" in body
+    assert "Channel / KYC status" in body
+    assert "Android SDK: sdk-android.apk" in body
+    assert "Digital KYC feature" not in body
+
+
 def test_feature_table_uses_the_base_columns(tmp_path: Path) -> None:
     document = Document()
     document.add_heading("New Features / Functionalities/APIs Added", level=2)

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 import web_app as studio
-from web_release import DOCS, PortalError, checklist, issue_key, stage_document
+from web_release import DOCS, PortalError, checklist, document_status, issue_key, stage_document
 
 
 @pytest.fixture
@@ -20,6 +20,8 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(studio, "SESSIONS", {})
     monkeypatch.setattr(studio, "RUNS", tmp_path / "runs")
     monkeypatch.setattr(studio, "POOL", InlinePool())
+    monkeypatch.setattr(studio, "save_release_data", lambda payload: None)
+    monkeypatch.setattr(studio, "save_manifest", lambda payload: None)
     return studio.app.test_client()
 
 
@@ -54,6 +56,23 @@ def test_major_minor_and_patch_conditions():
     assert checklist("rcc", {}) == checklist("patch", {})
 
 
+def test_document_status_lists_required_found_and_missing():
+    status = document_status(
+        ["readme.txt", "Code Coverage-Sonar.zip", "DoD-Project_Engineering.xlsx", "UAT-closure.msg"],
+        "minor",
+        {},
+    )
+    found = {row["id"] for row in status["found"]}
+    missing = {row["id"] for row in status["missing"]}
+    required = {row["id"] for row in status["required_documents"]}
+    assert {"srn", "readme", "smoke", "rrr", "dod", "rtm", "fsd", "coverage"} <= required
+    assert {"readme", "coverage", "dod"} <= found
+    assert {"fsd", "rrr", "srn", "smoke", "rtm"} <= missing
+    assert "UAT-closure.msg" in status["extra"]
+    assert status["found_count"] == 3
+    assert status["missing_count"] == len(missing)
+
+
 def test_issue_input_restricted_to_comviva():
     assert issue_key("https://comviva.atlassian.net/browse/RFR-6705?focusedCommentId=1") == "RFR-6705"
     with pytest.raises(PortalError):
@@ -86,6 +105,19 @@ def test_portal_rejects_foreign_host_origin_and_missing_csrf(client):
                        headers=headers() | {"Origin": "http://example.com"}).status_code == 403
 
 
+def test_checklist_api_reports_found_and_missing_documents(client, monkeypatch):
+    monkeypatch.setattr(studio, "checklist_filenames", lambda: [
+        "readme.txt", "Code Coverage-Sonar.zip", "Software_Release_Notes.docx",
+    ])
+    data = client.post("/api/checklist", json={"release_type": "minor", "conditions": {}}, headers=headers()).get_json()
+    found = {row["id"] for row in data["found"]}
+    missing = {row["id"] for row in data["missing"]}
+    assert {"readme", "coverage", "srn"} <= found
+    assert {"fsd", "rrr", "dod", "rtm", "smoke"} <= missing
+    assert data["missing_count"] == len(data["missing"])
+    assert data["found_count"] == 3
+
+
 def test_failed_jira_attachment_falls_back_and_upload_overrides_source(client, monkeypatch, tmp_path):
     base = tmp_path / "base"
     base.mkdir()
@@ -110,8 +142,8 @@ def test_failed_jira_attachment_falls_back_and_upload_overrides_source(client, m
     response = client.get(f"/api/runs/{run}/download")
     assert "attachment" in response.headers["Content-Disposition"]
     with zipfile.ZipFile(io.BytesIO(response.data)) as archive:
-        assert archive.read("supplied/mop/MOP.pdf") == (base / "MOP.pdf").read_bytes()
-        assert archive.read("supplied/smoke/smoke.pdf") == b"%PDF-1.6 upload"
+        assert archive.read("documents/MOP_vX.10.0.314.4.1.pdf") == (base / "MOP.pdf").read_bytes()
+        assert archive.read("documents/Smoke_Report_vX.10.0.314.4.1.pdf") == b"%PDF-1.6 upload"
         manifest = json.loads(archive.read("release-manifest.json"))
     assert manifest["target"] == "RFR-999999"
     assert manifest["draft"]
@@ -239,6 +271,45 @@ def test_login_keeps_token_in_memory_and_lists_projects(client, monkeypatch):
     assert client.get("/api/projects").get_json()["projects"] == ["AGB Sudan", "Mobiquity"]
     assert client.post("/api/logout", json={}, headers=headers()).get_json() == {"authenticated": False}
     assert client.get("/dashboard").status_code == 302
+
+
+def test_saved_reference_documents_are_listed_after_login(client, monkeypatch, tmp_path):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "readme.txt").write_text("Product Version : Mobiquity_X.9.0.315.7.0\n", encoding="utf-8")
+    monkeypatch.setattr(studio, "DOCS_DIR", docs)
+    monkeypatch.setattr("reference_pack.DOCS_DIR", docs)
+    monkeypatch.setattr(studio, "reference_files", lambda: [docs / "readme.txt"])
+    monkeypatch.setattr(studio, "reference_status", lambda: {
+        "downloaded": True,
+        "folder": str(docs),
+        "files": [{"name": "readme.txt", "size": 42, "url": "/api/reference/readme.txt"}],
+        "project": "Global Money Exchange",
+        "release_type": "minor",
+        "source_issue": "RFR-8139",
+        "last_approved": "RFR-8139",
+        "release_saved": False,
+    })
+
+    class FakeJira:
+        def __init__(self, email=None, token=None):
+            pass
+
+        def myself(self):
+            return {"displayName": "Test User"}
+
+    monkeypatch.setattr(studio, "Jira", FakeJira)
+    signed = client.post("/api/login", json={"username": "user@comviva.com", "token": "secret-token"}, headers=headers())
+    assert signed.status_code == 200
+    session = client.get("/api/session").get_json()
+    assert session["downloaded"] is True
+    assert "readme.txt" in session["files"]
+    listing = client.get("/api/reference").get_json()
+    assert listing["files"][0]["name"] == "readme.txt"
+    opened = client.get("/api/reference/readme.txt")
+    assert opened.status_code == 200
+    assert b"Mobiquity_X.9.0.315.7.0" in opened.data
+    assert client.get("/api/reference/../readme.txt").status_code in {400, 404}
 
 
 def test_studio_identity_autofills_from_last_approved_ticket(client, monkeypatch):

@@ -1,4 +1,5 @@
 import { api, byId, error, watch } from "./api.js";
+import { renderChecklist } from "./checklist.js";
 
 const form = byId("release-form");
 const pages = [...document.querySelectorAll("[data-page]")];
@@ -44,7 +45,10 @@ function applySuggestedVersion(force = false) {
   const hint = byId("version-hint");
   if (hint) hint.textContent = `Current ${currentVersion} → suggested ${suggestedVersion} for this ${value("release_type")} release.`;
 }
-const defaultSource = (id) => required.has(id) || (["version", "rollback"].includes(id) && field("sql_approval").checked) ? "local" : "skip";
+const defaultSource = (id) => {
+  const record = rows.get(id);
+  return (record && record.doc.local.length) || required.has(id) ? "local" : "skip";
+};
 
 const node = (tag, text, classes) => {
   const element = document.createElement(tag);
@@ -134,11 +138,14 @@ async function refreshChecklist() {
   const data = await api("/api/checklist", {release_type: value("release_type"), conditions: conditions()});
   if (generation !== policyRequest) return;
   required = new Set(data.required);
+  renderChecklist(byId("document-checklist"), data);
+  const found = new Set((data.found || []).map((row) => row.id));
   for (const record of rows.values()) {
     const {doc, badge, select} = record;
     const isRequired = required.has(doc.id);
-    badge.textContent = isRequired ? "Required for this release" : "Optional";
-    badge.classList.toggle("required", isRequired);
+    const present = found.has(doc.id) || Boolean(doc.local.length);
+    badge.textContent = `${isRequired ? "Required" : "Optional"} · ${present ? "Found" : "Missing"}`;
+    badge.classList.toggle("required", isRequired && !present);
     if (!record.changed && !/^\d+$/.test(select.value)) select.value = defaultSource(doc.id);
   }
 }
@@ -195,13 +202,16 @@ async function init() {
     error(problem.message);
   }
   const {documents, jira} = await api("/api/options");
+  const reference = await api("/api/reference");
+  showDownloaded(reference);
   if (!jira) byId("jira-status").textContent = "Sign in with Jira to look up attachments. Uploads and local references are available.";
-  else if (session.downloaded) byId("jira-status").textContent = `Using ${session.files.length} downloaded file${session.files.length === 1 ? "" : "s"} from ${session.source_issue || session.project}.`;
+  else if (reference.downloaded) byId("jira-status").textContent = `Using ${reference.files.length} downloaded file${reference.files.length === 1 ? "" : "s"} from ${reference.source_issue || reference.project || "the local reference folder"}.`;
   await refreshChecklist();
   for (const doc of documents) {
     const element = node("article", "", "document");
     const info = node("div");
-    const badge = node("small", required.has(doc.id) ? "Required for this release" : "Optional", required.has(doc.id) ? "required" : "");
+    const present = Boolean(doc.local.length);
+    const badge = node("small", `${required.has(doc.id) ? "Required" : "Optional"} · ${present ? "Found" : "Missing"}`, required.has(doc.id) && !present ? "required" : "");
     info.append(node("h3", doc.label), badge);
     if (doc.local.length) info.append(node("small", `Reference: ${doc.local.join(", ")}`));
     const source = node("label", "Source");
@@ -231,6 +241,24 @@ async function init() {
   }
 }
 
+function showDownloaded(reference) {
+  const pack = byId("downloaded-pack");
+  if (!pack) return;
+  pack.hidden = !reference.downloaded;
+  if (!reference.downloaded) return;
+  const carried = (reference.carried || []).map((item) => `${item.name} from ${item.source}`).join(", ");
+  byId("reference-folder").textContent = `Local folder: ${reference.folder}${carried ? `. Carried forward: ${carried}.` : ""}`;
+  byId("downloaded-files").replaceChildren(...reference.files.map((file) => {
+    const item = node("li");
+    const link = node("a", file.name);
+    link.href = file.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    item.append(link, node("span", ` · ${Math.max(1, Math.round(file.size / 1024))} KB`));
+    return item;
+  }));
+}
+
 function watchRun(run) {
   const working = (state) => ["queued", "building"].includes(state.status);
   watch(`/api/runs/${run}`, (state) => {
@@ -245,6 +273,23 @@ function watchRun(run) {
     byId("download").href = `/api/runs/${run}/download`;
     byId("download").textContent = state.status === "draft" ? "Download draft ZIP ↓" : "Download release ZIP ↓";
     byId("review-dqa").href = `/dqa/${run}`;
+    const built = {
+      required_documents: (state.documents || []).filter((doc) => doc.required).map((doc) => ({
+        id: doc.label, label: doc.label, required: true, files: doc.files || [],
+        status: doc.source === "Missing" ? "missing" : "found",
+      })),
+      found: (state.documents || []).filter((doc) => doc.source !== "Missing").map((doc) => ({
+        id: doc.label, label: doc.label, files: doc.files || [], status: "found",
+      })),
+      missing: (state.documents || []).filter((doc) => doc.required && doc.source === "Missing").map((doc) => ({
+        id: doc.label, label: doc.label, files: [], status: "missing",
+      })),
+      extra: [],
+    };
+    built.required_count = built.required_documents.length;
+    built.found_count = built.required_documents.filter((doc) => doc.status === "found").length;
+    built.missing_count = built.missing.length;
+    renderChecklist(byId("build-checklist"), built);
     byId("manifest").replaceChildren(...state.documents.map((doc) =>
       node("li", `${doc.label} — ${doc.source}${doc.files.length ? `: ${doc.files.join(", ")}` : ""}`, doc.source === "Missing" ? "required" : "")));
     byId("files").replaceChildren(...state.files.map((file) => node("li", file)));

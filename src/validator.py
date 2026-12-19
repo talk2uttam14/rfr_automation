@@ -95,6 +95,17 @@ def document_reopens(path: Path) -> bool:
         return False
 
 
+def _contains_update(path: Path, expected: str) -> bool:
+    if text_contains(path, expected):
+        return True
+    lines = [line.strip() for line in expected.splitlines() if line.strip()]
+    if len(lines) > 1 and all(text_contains(path, line) for line in lines):
+        return True
+    from version_manager import version_forms
+
+    return any(text_contains(path, form) for form, _ in version_forms(expected, expected) if form != expected)
+
+
 def text_contains(path: Path, expected: str) -> bool:
     if not expected:
         return False
@@ -144,7 +155,7 @@ def confirm_updates(changes: list[Change], output_dir: Path) -> list[Change]:
         if not document_reopens(path):
             confirmed.append(_rewrite(change, "ERROR", "Saved file could not be reopened."))
             continue
-        if change.new_value and not text_contains(path, change.new_value):
+        if change.new_value and not _contains_update(path, change.new_value):
             confirmed.append(_rewrite(change, "ERROR", "Saved file does not contain the new value."))
             continue
         confirmed.append(_rewrite(change, "UPDATED", change.remarks or "Reopened and the new value is present."))

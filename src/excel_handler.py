@@ -39,6 +39,7 @@ def update_workbook(path, release: ReleaseData, role: str) -> list[Change]:
         changes.extend(version_changes)
         if role == "dod":
             changes.extend(_update_labels(workbook, release, path.name))
+            changes.extend(_update_cover_date(workbook, release, path.name))
             changes.extend(_update_labeled_date(workbook, release, path.name))
         if role == "rtm":
             changes.append(
@@ -152,6 +153,70 @@ def _update_labels(workbook, release: ReleaseData, file_name: str) -> list[Chang
     return changes
 
 
+def _date_forms(value: str) -> set[str]:
+    text = value.strip()
+    forms = {text}
+    parts = re.split(r"[-/]", text)
+    if len(parts) == 3 and all(part.isdigit() for part in parts):
+        if len(parts[0]) == 4:
+            year, month, day = parts
+        elif len(parts[2]) == 4 and int(parts[0]) > 12:
+            day, month, year = parts
+        elif len(parts[2]) == 4:
+            month, day, year = parts
+        else:
+            return forms
+        forms.update({
+            f"{day}-{month}-{year}",
+            f"{day}/{month}/{year}",
+            f"{month}/{day}/{year}",
+            f"{year}-{month}-{day}",
+        })
+    return {item for item in forms if item}
+
+
+def _update_cover_date(workbook, release: ReleaseData, file_name: str) -> list[Change]:
+    previous = ""
+    for sheet in workbook.worksheets:
+        for row in sheet.iter_rows(max_col=2):
+            if len(row) < 2 or not isinstance(row[0].value, str):
+                continue
+            if row[0].value.strip().casefold() == "date" and row[1].value not in (None, ""):
+                previous = str(row[1].value)
+                break
+        if previous:
+            break
+    if not previous or previous == release.release_date:
+        return []
+    old_forms = _date_forms(previous)
+    changes: list[Change] = []
+    for sheet in workbook.worksheets:
+        for row in sheet.iter_rows():
+            for cell in row:
+                if isinstance(cell, MergedCell) or not isinstance(cell.value, str):
+                    continue
+                if "release date" not in cell.value.casefold():
+                    continue
+                updated = cell.value
+                for old in sorted(old_forms, key=len, reverse=True):
+                    updated = updated.replace(old, release.release_date)
+                if updated != cell.value:
+                    cell.value = updated
+                    changes.append(
+                        Change(
+                            file_name,
+                            "xlsx",
+                            "release_date",
+                            previous,
+                            release.release_date,
+                            f"{sheet.title}!{cell.coordinate}",
+                            "UPDATED",
+                            "Cover release date updated. Revision-history rows were left unchanged.",
+                        )
+                    )
+    return changes
+
+
 def _update_labeled_date(workbook, release: ReleaseData, file_name: str) -> list[Change]:
     changes: list[Change] = []
     for sheet in workbook.worksheets:
@@ -223,7 +288,7 @@ def _replace_version_history(workbook, release: ReleaseData, file_name: str) -> 
         )
     if not changes:
         changes.append(
-            Change(file_name, "xlsx", "release history", "", "", "workbook", "NOT FOUND", "No Version/Date history header was found.")
+            Change(file_name, "xlsx", "release history", "", "", "workbook", "MANUAL REVIEW", "No Version/Date history header was found. The title version is still updated when it is present.")
         )
     return changes
 

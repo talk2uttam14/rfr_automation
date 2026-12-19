@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from web_release import MAX_FILE, PortalError, safe_name
+from web_release import DOCS, MAX_FILE, PortalError, safe_name, suggested
 
 RFR_PROJECT_KEY = "RFR"
 PROJECT_FIELD = "Project associated to Release"
@@ -291,22 +291,94 @@ def file_source_issues(issues: list[dict], release_type: str) -> tuple[list[dict
     return [preferred], warning
 
 
+def _usable_attachment(attachment: dict) -> str:
+    filename = Path(attachment.get("name") or "").name
+    if not filename or filename in {".", ".."}:
+        return ""
+    try:
+        safe_name(filename)
+    except PortalError:
+        return ""
+    if attachment.get("size", 0) > MAX_FILE:
+        return ""
+    return filename
+
+
+def _categories(filename: str) -> set[str]:
+    return {doc[0] for doc in DOCS if suggested(doc, filename)}
+
+
+def fill_missing_from_earlier_releases(jira, issues: list[dict], sources: list[dict], chosen: dict) -> list[dict]:
+    """Carry forward a last-release document when the approved ticket does not have that file.
+
+    Code coverage, FSD, test cases, and similar reports are kept even if that earlier
+    ticket is not DQA Go, because the new release can still require the file.
+    """
+    present = set()
+    for filename in chosen:
+        present.update(_categories(filename))
+    used = {issue["key"] for issue in sources}
+    carried = []
+    ordered = sorted(issues, key=lambda item: parse_when(item.get("updated") or ""), reverse=True)
+    for approved_only in (True, False):
+        for issue in ordered:
+            if issue["key"] in used:
+                continue
+            accepted = (issue.get("releaseAcceptance") or "").strip().lower() == ACCEPTANCE_VALUE
+            if approved_only != accepted:
+                continue
+            attachments = issue.get("attachments") or jira.attachments(issue["key"])
+            for attachment in attachments:
+                filename = _usable_attachment(attachment)
+                if not filename or filename in chosen:
+                    continue
+                missing = _categories(filename) - present
+                if not missing:
+                    continue
+                chosen[filename] = attachment
+                present.update(missing)
+                carried.append({
+                    "name": filename,
+                    "source": issue["key"],
+                    "approved": accepted,
+                    "categories": sorted(missing),
+                })
+    source_times = [parse_when(issue.get("updated") or "") for issue in sources]
+    baseline_time = min(source_times) if source_times else None
+    previous = next((issue for issue in ordered
+                     if issue["key"] not in used
+                     and (baseline_time is None or parse_when(issue.get("updated") or "") < baseline_time)), None)
+    if previous:
+        accepted = (previous.get("releaseAcceptance") or "").strip().lower() == ACCEPTANCE_VALUE
+        attachments = previous.get("attachments") or (jira.attachments(previous["key"]) if jira else [])
+        for attachment in attachments:
+            filename = _usable_attachment(attachment)
+            if not filename or filename in chosen or _categories(filename):
+                continue
+            chosen[filename] = attachment
+            carried.append({
+                "name": filename,
+                "source": previous["key"],
+                "approved": accepted,
+                "categories": ["extra"],
+            })
+    return carried
+
+
 def download_project_documents(jira, issues: list[dict], release_type: str, destination: Path) -> dict:
     sources, warning = file_source_issues(issues, release_type)
     chosen = {}
     for issue in sources:
         attachments = issue.get("attachments") or jira.attachments(issue["key"])
         for attachment in attachments:
-            filename = Path(attachment.get("name") or "").name
-            if not filename or filename in {".", ".."}:
-                continue
-            try:
-                safe_name(filename)
-            except PortalError:
-                continue
-            if attachment.get("size", 0) > MAX_FILE:
-                continue
-            chosen[filename] = attachment
+            filename = _usable_attachment(attachment)
+            if filename:
+                chosen[filename] = attachment
+    carried = fill_missing_from_earlier_releases(jira, issues, sources, chosen)
+    if carried:
+        names = ", ".join(f"{item['name']} from {item['source']}" for item in carried)
+        extra = "Added from earlier releases because the approved ticket did not include them: " + names + "."
+        warning = f"{warning} {extra}".strip()
     if not chosen:
         keys = ", ".join(issue["key"] for issue in sources)
         raise PortalError(f"{keys} have no files to download.")
@@ -325,5 +397,6 @@ def download_project_documents(jira, issues: list[dict], release_type: str, dest
         "sources": [issue["key"] for issue in sources],
         "source_issue": sources[-1]["key"] if release_type in {"patch", "rcc"} else sources[0]["key"],
         "warning": warning,
+        "carried": carried,
         "last_approved": (last_approved(issues) or {}).get("key", ""),
     }
