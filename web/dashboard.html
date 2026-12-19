@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="release-token" content="{{ token }}">
+  <title>Projects · Release Studio</title>
+  <link rel="stylesheet" href="/assets/studio.css"><script type="module" src="/assets/dashboard.js"></script>
+</head>
+<body>
+<header class="topbar"><a href="/dashboard" class="brand">comviva<span>.</span></a><span class="divider"></span><span class="product">RELEASE STUDIO</span><span class="session-chip" id="who"></span><button type="button" class="small" id="logout">Sign out</button></header>
+<main class="shell">
+  <section class="hero"><div><p class="eyebrow">ENGINEERING OPERATIONS <span>/</span> RFR</p><h1>Choose a project<span>.</span></h1><p>Search the full project list, select one project, then continue to choose the release type.</p></div><div class="hero-mark" aria-hidden="true">RFR<span>.</span></div></section>
+  <div class="layout">
+    <aside>
+      <nav aria-label="Release setup"><ol class="steps">
+        <li><span class="step" aria-current="step"><b>01</b><span>Project<small>Search and select</small></span></span></li>
+        <li><span class="step"><b>02</b><span>Release type<small>Major, minor, patch, RCC</small></span></span></li>
+      </ol></nav>
+      <div class="aside-note"><span class="eyebrow">SIGNED IN</span><p id="account">Loading Jira projects…</p><p>Credentials stay in memory for this portal process only.</p></div>
+    </aside>
+    <section class="panel">
+      <div class="section-head"><p class="eyebrow">01 / PROJECT</p><h2>Release projects</h2><p>These values come from <strong>Project associated to Release</strong> on RFR issues.</p></div>
+      <label>Project <em>*</em>
+        <div class="project-picker">
+          <input id="project-search" type="search" placeholder="Search and select a project" autocomplete="off">
+          <div id="project-list" class="project-list" role="listbox" aria-label="Release projects"></div>
+        </div>
+      </label>
+      <p class="notice" id="project-count">Loading projects…</p>
+      <p class="notice" id="project-selected" hidden></p>
+      <div class="actions">
+        <button type="button" class="primary" id="continue" disabled>Continue to release type →</button>
+      </div>
+      <div id="download-status" class="status" role="status"></div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+  </div>
+  <footer>COMVIVA <span>•</span> RELEASE OPERATIONS</footer>
+</main>
+</body>
+</html>

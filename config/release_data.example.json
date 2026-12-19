@@ -1,0 +1,34 @@
+{
+  "rfr_no": "RFR-9999",
+  "version_no": "vX.10.0.314.4.1",
+  "released_by": "",
+  "approved_by": "",
+  "release_date": "24-11-2026",
+  "project_name": "",
+  "customer_name": "",
+  "customer_location": "",
+  "release_type": "minor",
+  "purpose_of_delivery": "",
+  "jira_tickets": [
+    {"id": "EAP-19749", "description": ""}
+  ],
+  "release_builds": [],
+  "changes_in_this_release": {
+    "new_features": {
+      "apis": [],
+      "features": []
+    },
+    "modified_features": {
+      "apis": [],
+      "features": []
+    }
+  },
+  "mobile_applications": [
+    {"application": "Android Consumer SDUI app", "file": "app.apk"}
+  ],
+  "previous_version": "vX.10.0.314.4.0",
+  "approve_sql_version_replacement": false,
+  "filename_overrides": {
+    "Impact Analysis Document_vX.10.0.324.4.0.xlsx": ""
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.browser-profile/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+playwright-report/
+test-results/
+blob-report/

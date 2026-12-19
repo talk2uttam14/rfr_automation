@@ -1,0 +1,2061 @@
+# RFR document inventory
+
+Phase 1 inspection only. No source document was modified, and no update mapping has been approved.
+
+Source: `/Users/comviva/Downloads/RFR-6705_attachments`
+templates/ directory present: no
+
+The supplied files are in the workspace root and in zip archives. There is no `templates` directory.
+PDF files are not edited. A PDF is paired below only when an editable file with the same name exists in the supplied set.
+The summary table shows product-release tokens (`vX…` or five-part numbers). Dependency versions remain in each document section.
+Jira matching ignores technical tokens such as SHA, UTF, CWE, ORA, KAFKA, and TC.
+
+## Repeated release information
+
+| Document | Format | Editable source | Versions observed | Dates observed | Jira keys observed | History tables |
+| --- | --- | --- | --- | --- | --- | --- |
+| 128996_com.comviva.mobiquity.business_eb38b93f-54a4-4cad-ba3b-b34100a806f9_68582_en.pdf | pdf | none found | — | 26 Mar 2025 | — | 0 |
+| 130329_com.comviva.mobiquity.channeluser_3e01ee16-e211-47fd-9e8b-d5a880225efe_68648_en.pdf | pdf | none found | — | — | — | 0 |
+| Automation_Reports.txt | txt | Automation_Reports.txt | — | — | — | 0 |
+| Comviva_OAM_vX.10.0.314.4.0.docx | docx | Comviva_OAM_vX.10.0.314.4.0.docx | v10.0.314.4.0 | 2021-07-21, 2023-04-20, 2025-02-14, 1990-10-12, 2019-03-02, 2025-03-02, 2015-03-02, 2050-03-02, 2003-03-23, 2013-09-01, 2050-09-01, 2023-11-18, 2024-04-26, 2015-10-12, 2025-10-12, 1210-10-12, 2021-10-12, 2030-09-01, 2023-08-04, 1-19/19 | MON-106329, MCKL-20003238, MON-54899, SUBS-172317, HMER-171802, NWADM-160914, HMER-171801, MON-24139, MON-31505, MON-113412, MON-120654, MON-120724, MON-120725, MON-119117 | 1 |
+| Comviva_OAM_vX.10.0.314.4.0.pdf | pdf | Comviva_OAM_vX.10.0.314.4.0.docx | 10.0.314.4.0, v10.0.314.4.0 | 2023-08-04, 1-19/19, 2021-07-21, 2023-04-20, 2025-02-14, 1990-10-12, 2019-03-02, 2025-03-02, 2015-03-02, 2050-03-02, 2003-03-23, 2013-09-01, 2050-09-01 | MON-106329, MON-24139, MON-31505, MCKL-20003238, MON-54899, SUBS-172317 | 0 |
+| DOD_vX.10.0.314.4.0.xlsx | xlsx | DOD_vX.10.0.314.4.0.xlsx | 10.0.314.4.0 | 29/04/2026 | — | 1 |
+| FSD.docx | docx | FSD.docx | — | 16-04-2024, 23-04-2024, 01-05-2024, 03-05-2024, 21-05-2024, 28-05-2024 | — | 1 |
+| Impact Analysis Document_vX.10.0.324.4.0.xlsx | xlsx | Impact Analysis Document_vX.10.0.324.4.0.xlsx | 10.0.314.4.0 | 2026-04-29 | EAP-19749 | 0 |
+| Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay vX.10.0.314.4.0_K8s Installation Manual.docx | docx | Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay vX.10.0.314.4.0_K8s Installation Manual.docx | — | 2019-01-01, 2019-06-01, 2019-10-31, 2019-06-30, 2017-01-01, 2019-12-31, Sep 29, 2022, 2025-02-14, 29/01/2025, 2023-08-11, 2023-08-12 | — | 1 |
+| Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay vX.10.0.314.4.0_K8s Installation Manual.pdf | pdf | Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay vX.10.0.314.4.0_K8s Installation Manual.docx | — | 2019-01-01, 2019-06-01, 2019-10-31, 2019-06-30, 2017-01-01, 2019-12-31, Sep 29, 2022, 2023-08-11, 2023-08-12, 2025-02-14, 29/01/2025 | — | 0 |
+| Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay_vX.10.0.314.4.0_VM_Based.docx | docx | Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay_vX.10.0.314.4.0_VM_Based.docx | — | 2019-05-14, 2025-01-08, January 25, 2025, 29/01/2025, 2023-08-11, 2023-08-12 | — | 1 |
+| Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay_vX.10.0.314.4.0_VM_Based.pdf | pdf | Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay_vX.10.0.314.4.0_VM_Based.docx | — | 2019-05-14, 2023-08-11, 2023-08-12, 2025-01-08, January 25, 2025, 29/01/2025 | — | 0 |
+| README.md | md | README.md | — | — | — | 0 |
+| readme.vX10.0.314.4.0 (3fad046b-75d3-444d-8ef4-007dc9f44551).md | md | readme.vX10.0.314.4.0 (3fad046b-75d3-444d-8ef4-007dc9f44551).md | vX.10.0.314.4.0, 10.0.314.4.0 | 29-04-2026 | EAP-19749 | 0 |
+| RTM_vX.10.0.314.4.0.xlsx | xlsx | RTM_vX.10.0.314.4.0.xlsx | — | — | MON-102774, DFSMOB-581, MON-88685, MON-106896, MON-117216, MON-117326, MON-119825, MON-119828, MON-119844, MON-119846, MON-119849, MON-119851, MON-119853, MON-120002, MON-120136, MON-120139, MON-120144, MON-120152, MON-120766, MON-120770, MON-121433, MON-121434, MON-121587, MON-121584, MON-121585, MON-121583, MON-122797, MON-122807, MON-122869, MON-123013, MON-123279, MON-123362, MON-123916, MON-123921, MON-124513, MON-124520, MON-124515, MON-124531, MON-123850, MON-123432 | 0 |
+| Security_Reports.zip!Security_Reports/AppKnox/ADG_MobSF_etisalat_android_channel.pdf | pdf | none found | — | April 29, 2026, 2020-06-27, 2045-06-21, 2026-04-29 | — | 0 |
+| Security_Reports.zip!Security_Reports/AppKnox/ADG_MobSF_etisalat_ios_channel.pdf | pdf | none found | — | April 29, 2026, 2026-04-29 | — | 0 |
+| Security_Reports.zip!Security_Reports/Fortify/ADG-Etisalat-Channel-Android.pdf | pdf | none found | — | 29 Apr 2026 | COMV-9957 | 0 |
+| Security_Reports.zip!Security_Reports/Fortify/ADG-Etisalat-Channel-iOS.pdf | pdf | none found | — | 29 Apr 2026 | COMV-10055 | 0 |
+| Security_Reports.zip!Security_Reports/Mobsf/ADG_MobSF_etisalat_android_channel.pdf | pdf | none found | — | April 29, 2026, 2020-06-27, 2045-06-21, 2026-04-29 | — | 0 |
+| Security_Reports.zip!Security_Reports/Mobsf/ADG_MobSF_etisalat_ios_channel.pdf | pdf | none found | — | April 29, 2026, 2026-04-29 | — | 0 |
+| Software_Release_Notes_vX.10.0.314.4.0.docx | docx | Software_Release_Notes_vX.10.0.314.4.0.docx | 10.0.314.4.0, VX.10.0.314.3.0, 10.0.314.3.0, VX.10.0.314.2.0, 10.0.314.2.0, VX.10.0.314.1.41, VX.10.0.314.1.40, VX.10.0.314.1.39, VX.10.0.314.1.38, VX.10.0.314.1.37, VX.10.0.314.1.36, VX.10.0.314.1.35, VX.10.0.314.1.34, VX.10.0.314.1.33, VX.10.0.314.1.32, VX.10.0.314.1.31, VX.10.0.314.1.30, VX.10.0.314.1.29, VX.10.0.314.1.28, VX.10.0.314.1.27, VX.10.0.314.1.26, VX.10.0.314.1.25, VX.10.0.314.1.24, VX.10.0.314.1.23, VX.10.0.314.1.22, VX.10.0.314.1.21, VX.10.0.314.1.20, VX.10.0.314.1.19, VX.10.0.314.1.18, VX.10.0.314.1.17, VX.10.0.314.1.16, VX.10.0.314.1.15, VX.10.0.314.1.14, VX.10.0.314.1.13, VX.10.0.314.1.12, VX.10.0.314.1.11, VX.10.0.314.1.10, VX.10.0.314.1.9, VX.10.0.314.1.8, VX.10.0.314.1.7 | 16/09/10, 24/02/20, 29-04-2026, 13-02-2026, 11-04-2025, 24-01-2026, 24-11-2025, 21-11-2025, 07-11-2025, 04-11-2025, 29-10-2025, 22-10-2025, 16-10-2025, 13-10-2025, 07-10-2025, 22-09-2025, 18-09-2025, 16-09-2025, 14-09-2025, 09-09-2025, 04-09-2025, 03-09-2025, 06-08-2025, 03-08-2025, 31-07-2025, 29-07-2025, 24-07-2025, 23-07-2025, 16-07-2025, 09-07-2025, 01-07-2025, 24-06-2025, 18-06-2025, 11-06-2025, 26-05-2025, 21-05-2025, 19-05-2025, 05-05-2025, 03-05-2025, 27-04-2025 | DFSL3-29541, DFSL3-29003, DFSL3-29002, DFSL3-27555, DFSL3-25870, DFSL3-26487, DFSL3-27618, DFSL3-27619, DFSL3-26466, DFSL3-25026, DFSL3-27341, DFSL3-26284, DFSL3-26489, DFSL3-26674, DFSL3-26675, DFSL3-26055, DFSL3-26222, DFSL3-26224, DFSL3-26225, DFSL3-24237, DFSL3-26135, DFSL3-26032, DFSL3-25253, DFSL3-25825, DFSL3-23806, DFSL3-25252, DFSL3-24467, DFSL3-24616, DFSL3-24542, DFSL3-24543, DFSL3-24541, DFSL3-20686, DFSL3-22737, DFSL3-22738, DFSL3-22739, DFSL3-22968, DFSL3-23815, DFSL3-24333, DFSL3-24334, DFSL3-24335 | 1 |
+| Software_Release_Notes_vX.10.0.314.4.0.pdf | pdf | Software_Release_Notes_vX.10.0.314.4.0.docx | 10.0.314.4.0, VX.10.0.314.3.0, 10.0.314.3.0, VX.10.0.314.2.0, 10.0.314.2.0, VX.10.0.314.1.41, VX.10.0.314.1.40, VX.10.0.314.1.39, VX.10.0.314.1.38, VX.10.0.314.1.37, VX.10.0.314.1.36, VX.10.0.314.1.35, VX.10.0.314.1.34, VX.10.0.314.1.33, VX.10.0.314.1.32, VX.10.0.314.1.31, VX.10.0.314.1.30, VX.10.0.314.1.29, VX.10.0.314.1.28, VX.10.0.314.1.27, VX.10.0.314.1.26, VX.10.0.314.1.25, VX.10.0.314.1.24, VX.10.0.314.1.23, VX.10.0.314.1.22, VX.10.0.314.1.21, VX.10.0.314.1.20, VX.10.0.314.1.19, VX.10.0.314.1.18, VX.10.0.314.1.17, VX.10.0.314.1.16, VX.10.0.314.1.15, VX.10.0.314.1.14, VX.10.0.314.1.13, VX.10.0.314.1.12, VX.10.0.314.1.11, VX.10.0.314.1.10, VX.10.0.314.1.9, VX.10.0.314.1.8, VX.10.0.314.1.7 | 29-04-2026, 13-02-2026, 11-04-2025, 24-01-2026, 24-11-2025, 21-11-2025, 07-11-2025, 04-11-2025, 29-10-2025, 22-10-2025, 16-10-2025, 13-10-2025, 07-10-2025, 22-09-2025, 18-09-2025, 16/09/10, 24/02/20, 16-09-2025, 14-09-2025, 09-09-2025, 04-09-2025, 03-09-2025, 06-08-2025, 03-08-2025, 31-07-2025, 29-07-2025, 24-07-2025, 23-07-2025, 16-07-2025, 09-07-2025, 01-07-2025, 24-06-2025, 18-06-2025, 11-06-2025, 26-05-2025, 21-05-2025, 19-05-2025, 05-05-2025, 03-05-2025, 27-04-2025 | DFSL3-29541, DFSL3-29003, DFSL3-29002, DFSL3-27555, DFSL3-25870, DFSL3-27618, DFSL3-27619, DFSL3-26466, DFSL3-25026, DFSL3-27341, DFSL3-26284, DFSL3-26489, DFSL3-26674, DFSL3-26675, DFSL3-26055, DFSL3-26222, DFSL3-26224, DFSL3-26225, DFSL3-24237, DFSL3-26135, DFSL3-26032, DFSL3-25253, DFSL3-25825, DFSL3-23806, DFSL3-25252, DFSL3-24467, DFSL3-24616, DFSL3-24542, DFSL3-24543, DFSL3-24541, DFSL3-20686, DFSL3-22737, DFSL3-22738, DFSL3-22739, DFSL3-22968, DFSL3-23815, DFSL3-24333, DFSL3-24334, DFSL3-24335, DFSL3-24336 | 0 |
+| SpecialInstructionsToCMTeam.txt | txt | SpecialInstructionsToCMTeam.txt | 10.0.314.4.0 | — | — | 0 |
+| TestCases.zip!TestCases/API.csv | csv | TestCases.zip!TestCases/API.csv | — | 12/5/2025, 12/7/2025, 12/12/2025, 11/11/2025, 11/10/2025, 11/7/2025, 10/29/2025, 10/28/2025, 12/02/2024, 10/17/2025, 10/16/2025, 10/7/2025, 9/30/2025, 10/8/2025, 11/27/2025, 10/1/2025, 10/15/2025, 9/29/2025, 9/26/2025, 9/24/2025, 9/5/2025, 8/29/2025, 8/13/2025, 8/8/2025, 9/4/2025, 8/5/2025, 9/19/2025, 7/31/2025, 7/30/2025, 7/29/2025, 8/4/2025, 7/28/2025, 7/27/2025, 7/26/2025, 7/25/2025, 7/22/2025, 7/16/2025, 7/10/2025, 7/8/2025 | MON-125103, MON-123481, PVGA-102, MON-125102, MON-125101, MON-125100, MON-123418, MON-122899, MON-123417, MON-123416, MON-123414, MON-123413, MON-123412, MON-123410, MON-123409, MON-123408, MON-123406, MON-123299, MON-123405, MON-123298, MON-123404, MON-123297, MON-123403, MON-123296, MON-123402, MON-123295, MON-123400, MON-123399, MON-123398, MON-123388, MON-122990, MON-123387, MON-123386, MON-123385, MON-123334, MON-123333, MON-123332, MON-123301, MON-123300, MON-123268 | 0 |
+| TestCases.zip!TestCases/Mobile.xlsx | xlsx | TestCases.zip!TestCases/Mobile.xlsx | — | — | MON-121476, MON-121480, SDUI-1209, SDUI-1152, SDUI-1062, SDUI-1038, SDUI-1317, MON-104134, SDUI-1120, SDUI-1178, SDUI-1119, MON-121930, MON-121595, MON-121664, MON-121594, MON-121603, MON-121665, MON-121705, MON-121710, MON-122652, MON-122696, MON-122702, MON-122705 | 17 |
+| TestCases.zip!TestCases/WEB.csv | csv | TestCases.zip!TestCases/WEB.csv | — | 12/11/2025, 12/12/2025, 11/19/2025, 11/12/2025, 12/7/2025, 11/20/2025, 11/6/2025, 10/29/2025, 10/28/2025, 12/5/2025, 10/17/2025, 10/6/2025, 10/1/2025, 10/31/2025, 9/26/2025, 10/15/2025, 9/15/2025, 9/16/2025, 9/4/2025, 8/13/2025, 8/11/2025, 10/27/2025, 7/30/2025, 7/25/2025, 7/21/2025, 7/22/2025, 7/18/2025, 12/8/2025, 7/9/2025, 8/14/2025, 7/8/2025, 7/23/2025, 7/7/2025, 7/4/2025 | MON-125588, MON-125367, MON-125587, MON-125586, MON-125585, MON-125584, MON-125583, MON-125582, MON-125581, MON-125580, MON-125579, MON-125578, MON-125577, MON-125576, MON-125575, MON-125574, MON-125573, MON-125572, MON-125571, MON-125570, MON-125569, MON-125568, MON-125567, MON-125566, MON-125565, MON-125564, MON-125563, MON-125562, MON-125561, MON-125560, MON-125559, MON-125558, MON-125557, MON-125556, MON-125555, MON-125554, MON-125553, MON-125552, MON-125551, MON-125550 | 0 |
+| version.sql | sql | version.sql | vX.10.0.314.4.0 | — | — | 0 |
+| version_rollback.sql | sql | version_rollback.sql | vX.10.0.314.4.0 | — | — | 0 |
+
+## Inconsistencies observed
+
+- More than one release-version token was found across the supplied documents:
+- `128996_com.comviva.mobiquity.business_eb38b93f-54a4-4cad-ba3b-b34100a806f9_68582_en.pdf` has no editable source with the same name in the supplied files. It was not reconstructed.
+- `130329_com.comviva.mobiquity.channeluser_3e01ee16-e211-47fd-9e8b-d5a880225efe_68648_en.pdf` has no editable source with the same name in the supplied files. It was not reconstructed.
+- `Impact Analysis Document_vX.10.0.324.4.0.xlsx` filename contains 10.0.324.4.0, which was not found in the document body. Body release tokens: 10.0.314.4.0.
+- `RTM_vX.10.0.314.4.0.xlsx` filename contains 10.0.314.4.0, which was not found in the document body. Body release tokens: none.
+- `Security_Reports.zip!Security_Reports/AppKnox/ADG_MobSF_etisalat_android_channel.pdf` has no editable source with the same name in the supplied files. It was not reconstructed.
+- `Security_Reports.zip!Security_Reports/AppKnox/ADG_MobSF_etisalat_ios_channel.pdf` has no editable source with the same name in the supplied files. It was not reconstructed.
+- `Security_Reports.zip!Security_Reports/Fortify/ADG-Etisalat-Channel-Android.pdf` has no editable source with the same name in the supplied files. It was not reconstructed.
+- `Security_Reports.zip!Security_Reports/Fortify/ADG-Etisalat-Channel-iOS.pdf` has no editable source with the same name in the supplied files. It was not reconstructed.
+- `Security_Reports.zip!Security_Reports/Mobsf/ADG_MobSF_etisalat_android_channel.pdf` has no editable source with the same name in the supplied files. It was not reconstructed.
+- `Security_Reports.zip!Security_Reports/Mobsf/ADG_MobSF_etisalat_ios_channel.pdf` has no editable source with the same name in the supplied files. It was not reconstructed.
+- `Software_Release_Notes_vX.10.0.314.4.0.docx` filename matches 10.0.314.4.0, and the body also contains VX.10.0.314.3.0, 10.0.314.3.0, VX.10.0.314.2.0, 10.0.314.2.0, VX.10.0.314.1.41, VX.10.0.314.1.40 and 33 more.
+- `Software_Release_Notes_vX.10.0.314.4.0.pdf` filename matches 10.0.314.4.0, and the body also contains VX.10.0.314.3.0, 10.0.314.3.0, VX.10.0.314.2.0, 10.0.314.2.0, VX.10.0.314.1.41, VX.10.0.314.1.40 and 33 more.
+  - `10.0.314.1.10` in 2 document(s).
+  - `10.0.314.1.11` in 2 document(s).
+  - `10.0.314.1.12` in 2 document(s).
+  - `10.0.314.1.13` in 2 document(s).
+  - `10.0.314.1.14` in 2 document(s).
+  - `10.0.314.1.15` in 2 document(s).
+  - `10.0.314.1.16` in 2 document(s).
+  - `10.0.314.1.17` in 2 document(s).
+  - `10.0.314.1.18` in 2 document(s).
+  - `10.0.314.1.19` in 2 document(s).
+  - `10.0.314.1.20` in 2 document(s).
+  - `10.0.314.1.21` in 2 document(s).
+  - `10.0.314.1.22` in 2 document(s).
+  - `10.0.314.1.23` in 2 document(s).
+  - `10.0.314.1.24` in 2 document(s).
+  - `10.0.314.1.25` in 2 document(s).
+  - `10.0.314.1.26` in 2 document(s).
+  - `10.0.314.1.27` in 2 document(s).
+  - `10.0.314.1.28` in 2 document(s).
+  - `10.0.314.1.29` in 2 document(s).
+  - `10.0.314.1.30` in 2 document(s).
+  - `10.0.314.1.31` in 2 document(s).
+  - `10.0.314.1.32` in 2 document(s).
+  - `10.0.314.1.33` in 2 document(s).
+  - `10.0.314.1.34` in 2 document(s).
+  - `10.0.314.1.35` in 2 document(s).
+  - `10.0.314.1.36` in 2 document(s).
+  - `10.0.314.1.37` in 2 document(s).
+  - `10.0.314.1.38` in 2 document(s).
+  - `10.0.314.1.39` in 2 document(s).
+  - `10.0.314.1.40` in 2 document(s).
+  - `10.0.314.1.41` in 2 document(s).
+  - `10.0.314.1.7` in 2 document(s).
+  - `10.0.314.1.8` in 2 document(s).
+  - `10.0.314.1.9` in 2 document(s).
+  - `10.0.314.2.0` in 2 document(s).
+  - `10.0.314.3.0` in 2 document(s).
+  - `10.0.314.4.0` in 10 document(s).
+- These are observations. They are not approved field mappings.
+
+## Documents
+
+### 128996_com.comviva.mobiquity.business_eb38b93f-54a4-4cad-ba3b-b34100a806f9_68582_en.pdf
+
+- Format: pdf
+- Role: release-document
+- Size: 129851 bytes
+- SHA-256: `d52af6e69ffd7bb0faa30dd495b072efe417db51bca36121b727f445b73f80e4`
+- Editable: no
+- Editable source: none found
+- Date locations:
+  - `26 Mar 2025` x2: page 4; page 5
+- Note: PDF page count: 14. Text was extracted for inspection only.
+- Note: No release-version token was found in the extracted PDF text. The PDF may be image-based.
+
+### 130329_com.comviva.mobiquity.channeluser_3e01ee16-e211-47fd-9e8b-d5a880225efe_68648_en.pdf
+
+- Format: pdf
+- Role: release-document
+- Size: 236491 bytes
+- SHA-256: `562ffb2bdda73b341c211bcb3a2e38e8928133434aed3d6750733f79748cfb86`
+- Editable: no
+- Editable source: none found
+- Note: The PDF is encrypted. Text was not extracted and the file was not modified.
+
+### Artefacts_vX.10.0.314.4.0.zip
+
+- Format: zip
+- Role: archive
+- Size: 801684 bytes
+- SHA-256: `98bbe1bd28e92cc45be2ba214a6675b83c867bfaf973248ea84b83eed38e8726`
+- Editable: no
+- Editable source: none found
+- Note: Archive was not extracted into the source folder. Members: mp4=1, png=7. Office and text members are inventoried separately.
+
+### Automation_Reports.txt
+
+- Format: txt
+- Role: release-document
+- Size: 387 bytes
+- SHA-256: `530e8f15f062e4b063ce40292d4ab2cf1231a347ea4c4031604b28d32bf41f10`
+- Editable: yes
+- Editable source: Automation_Reports.txt
+- Note: Read as text. The file was not modified.
+
+### Code Coverage Report.zip
+
+- Format: zip
+- Role: supporting-report
+- Size: 498597 bytes
+- SHA-256: `de06ba1075dbb44935a83d49ead8aef717e60c96718540a02b9bf2b84a097726`
+- Editable: no
+- Editable source: none found
+- Note: Archive was not extracted into the source folder. Members: html=16, png=2. Office and text members are inventoried separately.
+
+### Comviva_OAM_vX.10.0.314.4.0.docx
+
+- Format: docx
+- Role: release-document
+- Size: 36113148 bytes
+- SHA-256: `980d5c9718aac047718b350b924eed3bb7cfce9cfc55f03b7ae242be089bc262`
+- Editable: yes
+- Editable source: Comviva_OAM_vX.10.0.314.4.0.docx
+- Page setup:
+  - Section 1: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 2: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 3: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 4: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 5: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 6: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.019
+  - Section 7: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 8: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 9: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 10: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 11: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 12: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 13: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 14: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 15: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 16: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 17: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 18: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 19: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 20: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 21: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 22: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 23: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 24: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 25: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 26: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 27: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 28: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 29: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 30: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 31: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 32: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 33: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 34: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 35: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+  - Section 36: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+- Headers:
+  - section 6 header: OAM Manual: Etisalat Channel v10.0.314.4.0
+  - section 7 header: OAM Manual: Etisalat Channel v10.0.314.4.0
+  - section 8 header: OAM Manual: Etisalat Channel v10.0.314.4.0
+  - section 9 header: OAM Manual: Etisalat Channel v10.0.314.4.0
+  - section 10 header: OAM Manual: Etisalat Channel v10.0.314.4.0
+  - section 11 header: OAM Manual: Etisalat Channel v10.0.314.4.0
+  - section 12 header: OAM Manual: Etisalat Channel v10.0.314.4.0
+  - section 13 header: OAM Manual: Etisalat Channel v10.0.314.4.0
+- Footers:
+  - section 1 footer: v
+  - section 2 footer: v
+  - section 2 first footer: i
+  - section 3 footer: v
+  - section 3 first footer: i
+  - section 4 footer: v
+  - section 4 first footer: vii
+  - section 5 footer: v
+- Headings:
+  - body paragraph 501 [Heading 1]: Document Overview
+  - body paragraph 510 [Heading 2]: Scope
+  - body paragraph 513 [Heading 2]: Audience
+  - body paragraph 515 [Heading 2]: Organization
+  - body paragraph 535 [Heading 2]: Conventions
+  - body paragraph 538 [Heading 2]: Acronyms and Abbreviations
+  - body paragraph 544 [Heading 2]: Feedback
+  - body paragraph 548 [Heading 1]: Introduction
+  - body paragraph 574 [Heading 2]: Overview
+  - body paragraph 584 [Heading 2]: System Architecture
+  - body paragraph 685 [Heading 2]: Platform Architecture
+  - body paragraph 690 [Heading 3]: Input Channels/Client-side components
+  - body paragraph 694 [Heading 3]: KrakenD – API Gateway
+  - body paragraph 696 [Heading 3]: Front Proxy – Synchronous API Layer
+  - body paragraph 698 [Heading 3]: Service Orchestrator Engine (SOE)
+  - body paragraph 700 [Heading 3]: Amalgamation of Services
+  - body paragraph 704 [Heading 3]: OLTP Database & Reporting Functionality
+  - body paragraph 706 [Heading 3]: Financial Data: Based on Application Events
+  - body paragraph 715 [Heading 3]: Non-Financial Data Flow - Based on Database Changes
+  - body paragraph 723 [Heading 3]: Centralized Logging & Aggregation
+- Change-related sections:
+  - body paragraph 11897: Event Data Pipeline Enhancement
+  - body paragraph 13492: Document Change History
+- Labeled fields:
+  - body paragraph 2254: Version = X.11
+  - body paragraph 2496: Version = X.10
+- Version locations:
+  - `v10.0.314.4.0` x31: section 6 header paragraph 2; section 7 header paragraph 2; section 8 header paragraph 2; section 9 header paragraph 2; section 10 header paragraph 2; section 11 header paragraph 2
+  - `v11.3.0` x2: body paragraph 1345; body table 33 R14C2
+  - `v2.53.3` x1: body paragraph 1345
+  - `19.3.0.0.0` x2: body table 33 R3C2; body table 33 R28C2
+  - `v3.9.18` x1: body table 33 R7C2
+  - `v1.2.3` x2: body table 33 R10C2; body table 79 R2C2
+  - `v3.2.2` x2: body table 33 R11C2; body table 79 R8C2
+  - `v7.17.3` x1: body table 33 R12C2
+  - `v3.0.1` x1: body table 33 R13C2
+  - `v2.7.2` x1: body table 33 R15C2
+  - `v3.1.5` x1: body table 33 R17C2
+  - `v3.8.1` x1: body table 33 R18C2
+  - `v2.3.6` x1: body table 33 R21C2
+  - `v3.4.1` x1: body table 33 R23C2
+  - `V8.0.1` x1: body table 33 R24C2
+  - `v7.17.25` x1: body table 33 R26C2
+  - `V7.0.1` x1: body table 33 R27C2
+  - `v1.15.0` x2: body table 33 R30C2; body table 48 R11C3
+  - `v1.14.3` x1: body table 33 R31C2
+  - `2.41.0.7.0.0` x1: body table 65 R2C3
+  - `v1.15.4` x1: body table 67 R11C3
+  - `v6.2.4` x1: body table 79 R3C2
+  - `v7.6.2` x1: body table 79 R4C2
+  - `v2.41.0` x1: body table 102 R9C4
+  - `v0.25.0` x1: body table 102 R10C4
+  - `v0.15.1` x1: body table 102 R11C4
+  - `v2.6.0` x1: body table 102 R15C4
+  - `v0.2.2` x1: body table 102 R16C4
+  - `v11.0.0` x1: body table 124 R22C4
+- Date locations:
+  - `2021-07-21` x2: body paragraph 1798; body paragraph 1818
+  - `2023-04-20` x2: body paragraph 1994; body paragraph 4521
+  - `2025-02-14` x1: body paragraph 2719
+  - `1990-10-12` x18: body paragraph 5436; body paragraph 5437; body paragraph 5639; body paragraph 5640; body paragraph 6170; body paragraph 6171
+  - `2019-03-02` x2: body paragraph 5518; body paragraph 5521
+  - `2025-03-02` x1: body paragraph 5522
+  - `2015-03-02` x9: body paragraph 5605; body paragraph 5608; body paragraph 5702; body paragraph 5705; body paragraph 5706; body paragraph 6098
+  - `2050-03-02` x3: body paragraph 5609; body paragraph 6102; body paragraph 6312
+  - `2003-03-23` x2: body paragraph 6078; body paragraph 6288
+  - `2013-09-01` x18: body paragraph 6217; body paragraph 6220; body paragraph 7056; body paragraph 7059; body paragraph 11825; body paragraph 11849
+  - `2050-09-01` x11: body paragraph 6221; body paragraph 7060; body paragraph 11825; body paragraph 11849; body paragraph 11863; body paragraph 11877
+  - `2023-11-18` x1: body paragraph 7814
+  - `2024-04-26` x2: body paragraph 7918; body paragraph 7919
+  - `2015-10-12` x3: body paragraph 11819; body paragraph 12362; body paragraph 12363
+  - `2025-10-12` x1: body paragraph 11819
+  - `1210-10-12` x3: body paragraph 11825; body paragraph 11965; body paragraph 11966
+  - `2021-10-12` x1: body paragraph 11871
+  - `2030-09-01` x1: body paragraph 11871
+  - `2023-08-04` x2: body table 18 R2C2; body table 21 R3C2
+  - `1-19/19` x1: body table 18 R2C2
+- Jira locations:
+  - `MON-106329` x1: body paragraph 1210
+  - `MCKL-20003238` x2: body paragraph 3515; body table 82 R4C4
+  - `MON-54899` x1: body paragraph 4309
+  - `SUBS-172317` x1: body paragraph 7317
+  - `HMER-171802` x2: body paragraph 8720; body paragraph 8789
+  - `NWADM-160914` x1: body paragraph 8968
+  - `HMER-171801` x6: body paragraph 9169; body paragraph 9181; body paragraph 9193; body paragraph 9231; body paragraph 9242; body paragraph 9253
+  - `MON-24139` x1: body table 78 R7C2
+  - `MON-31505` x1: body table 78 R9C2
+  - `MON-113412` x1: body table 124 R23C3
+  - `MON-120654` x1: body table 124 R23C3
+  - `MON-120724` x1: body table 124 R23C3
+  - `MON-120725` x1: body table 124 R23C3
+  - `MON-119117` x1: body table 124 R23C3
+- Tables:
+  - body table 1: 13 rows x 2 columns (table); header: Information | Convention
+    - Last row preview: Prerequisites | Prerequisites Prerequisite 1 Prerequisite 2
+  - body table 2: 5 rows x 2 columns (table); header: Acronym | Full Form
+    - Last row preview: SMSC | Short Message Service Center
+  - body table 3: 2 rows x 4 columns (table); header: S. No. | Reference Type | File Name | Description
+    - Last row preview: 1 | Installation Manual | Comviva_mobiquity pay_X.10 _IM | This manual explains the activities that need to be carried out to install and …
+  - body table 4: 14 rows x 1 columns (table); header: List of Services
+    - Last row preview: autopay-service
+  - body table 5: 31 rows x 6 columns (table); header: S No. | Service Name | S No. | Service Name | Service Name
+    - Last row preview: 60 | PAS | PAS |  |  | 
+  - body table 6: 96 rows x 11 columns (table); header: Pod Name | Category | Category | Sub Category | Sub Category | Criticality | Criticality | Criticality
+    - Last row preview: workflowmanagementui | workflowmanagementui | Application | Application | UI | UI | Medium | Manages workflows and approvals via an intuitive UI.
+  - body table 7: 25 rows x 2 columns (table); header: Components | Port
+    - Last row preview: Pas | 7065
+  - body table 8: 23 rows x 2 columns (table); header: Components | Port
+    - Last row preview: Pasui | 7066
+  - body table 9: 20 rows x 2 columns (table); header: Components | Port
+    - Last row preview: snmp_notifier | 9464
+  - body table 10: 7 rows x 2 columns (table); header: Components | Port
+    - Last row preview: Vault | 8200
+  - body table 11: 15 rows x 2 columns (table); header: S.No | Components
+    - Last row preview: 14 | circles-managemen-tui
+  - body table 12: 2 rows x 2 columns (table); header: S.No | Components
+    - Last row preview: 1 | admin-transaction-ui
+  - body table 13: 9 rows x 5 columns (table); header: User Roles | Servers | Servers | Servers | Servers
+    - Last row preview: Oracle Backup Operator | None | None | None | Read
+  - body table 14: 6 rows x 2 columns (table); header: Step | Action
+    - Last row preview:  | Change the directory owner: # chown –R <username> <dir name>
+  - body table 15: 7 rows x 2 columns (table); header: Interface | Description
+    - Last row preview: APP | This interface provides app access to subscribers
+  - body table 16: 3 rows x 2 columns (table); header: Step | Action
+    - Last row preview: 2 | Run the following commands: $ sudo systemctl start service_name The webservice …
+  - body table 17: 2 rows x 2 columns (table); header: 1 | Log on to the server as a root user.
+    - Last row preview: 2 | Run the following commands: $ sudo systemctl stop service_name The webservice c…
+  - body table 18: 2 rows x 2 columns (table); header: 1 | Log on to the server as a root user.
+    - Dates in table: 2023-08-04, 1-19/19
+    - Last row preview: 2 | Run the following command: $ sudo systemctl status webserver Sample Output If t…
+  - body table 19: 3 rows x 2 columns (table); header: Step | Action
+    - Last row preview: 2 | Run the following commands: $sudo systemctl start nginx The UI can be started u…
+  - body table 20: 3 rows x 2 columns (table); header: Step | Action
+    - Last row preview:  | Run the following commands: $sudo systemctl stop nginx The UI can be stopped us…
+  - body table 21: 3 rows x 2 columns (table); header: Step | Action
+    - Dates in table: 2023-08-04
+    - Last row preview:  | Run the following command: $ sudo systemctl status webserver Sample Output If t…
+  - body table 22: 1 rows x 2 columns (table); header: Step | Action
+  - body table 23: 3 rows x 2 columns (table); header: 1 | Log on to the server as a root user.
+    - Last row preview: 3 | Run the following command: $ sudo netstat -ntlp|grep 9999 In case jigsaw servic…
+  - body table 24: 5 rows x 2 columns (table); header: Step | Action
+    - Last row preview: OLTP | Online Transaction Processing; refers to the primary database
+  - body table 25: 3 rows x 2 columns (table); header: Component | Description
+    - Last row preview: RedissonDbClientConfiguration (new) | Bean name: redissonDbClient Reads redis.db.* properties and instantiates a Sent…
+- Version tokens split across Word runs: 31 paragraph(s). A later update must not replace the whole paragraph.
+- Note: Additional tables after the first 60 were scanned for tokens but are not listed individually.
+- Note: Opened read-only with python-docx. The file was not saved.
+
+### Comviva_OAM_vX.10.0.314.4.0.pdf
+
+- Format: pdf
+- Role: release-document
+- Size: 17308713 bytes
+- SHA-256: `151e2a9d21ea0d57cc2f354239e6a37d39fc98647a872952cb1f1faf145c0986`
+- Editable: no
+- Editable source: Comviva_OAM_vX.10.0.314.4.0.docx
+- Change-related sections:
+  - page 24:  Chapter 1 3 –UMS 2.0 : This chapter details UMS 2.0 enhancements,
+  - page 63: Examples of this enhancement include:
+  - page 82: 7. Resilience and Fallback Enhancements
+  - page 85:  The existing threshold evaluation logic needs enhancement to support scenarios
+  - page 115: is instrumental in elucidating how these enhancements bolster the overall functionality and
+  - page 314: Common Workflow Enhancements:
+  - page 332: To realize these enhancements, we will modify the database schema to enforce one-to-one User-
+  - page 335:  API Enhancements:
+- Labeled fields:
+  - page 151: Version = X.11
+  - page 181: Version = X.10
+- Version locations:
+  - `10.0.314.4.0` x1: page 1
+  - `v10.0.314.4.0` x341: page 24; page 25; page 26; page 28; page 29; page 30
+  - `v11.3.0` x2: page 94; page 141
+  - `v2.53.3` x1: page 94
+  - `19.3.0.0.0` x2: page 141; page 142
+  - `v3.9.18` x1: page 141
+  - `v1.2.3` x2: page 141; page 226
+  - `v3.2.2` x2: page 141; page 226
+  - `v7.17.3` x1: page 141
+  - `v3.0.1` x1: page 141
+  - `v2.7.2` x1: page 141
+  - `v3.1.5` x1: page 142
+  - `v3.8.1` x1: page 142
+  - `v2.3.6` x1: page 142
+  - `v3.4.1` x1: page 142
+  - `V8.0.1` x1: page 142
+  - `v7.17.25` x1: page 142
+  - `V7.0.1` x1: page 142
+  - `v1.15.0` x2: page 142; page 159
+  - `v1.14.3` x1: page 142
+  - `v1.15.4` x1: page 185
+  - `v6.2.4` x1: page 226
+  - `v7.6.2` x1: page 226
+  - `v2.41.0` x1: page 276
+  - `v0.25.0` x1: page 276
+  - `v0.15.1` x1: page 276
+  - `v2.6.0` x1: page 276
+  - `v0.2.2` x1: page 276
+- Date locations:
+  - `2023-08-04` x2: page 72; page 74
+  - `1-19/19` x1: page 72
+  - `2021-07-21` x1: page 118
+  - `2023-04-20` x2: page 128; page 293
+  - `2025-02-14` x1: page 201
+  - `1990-10-12` x4: page 338; page 342; page 361; page 389
+  - `2019-03-02` x1: page 340
+  - `2025-03-02` x1: page 340
+  - `2015-03-02` x4: page 342; page 344; page 359; page 364
+  - `2050-03-02` x3: page 342; page 359; page 364
+  - `2003-03-23` x2: page 359; page 363
+  - `2013-09-01` x2: page 362; page 387
+  - `2050-09-01` x2: page 362; page 387
+- Jira locations:
+  - `MON-106329` x1: page 85
+  - `MON-24139` x1: page 223
+  - `MON-31505` x1: page 224
+  - `MCKL-20003238` x2: page 228; page 229
+  - `MON-54899` x1: page 281
+  - `SUBS-172317` x1: page 393
+- Note: PDF page count: 627. Text was extracted for inspection only.
+- Note: PDF text scan stopped after 400 pages.
+
+### DOD_vX.10.0.314.4.0.xlsx
+
+- Format: xlsx
+- Role: release-document
+- Size: 18821 bytes
+- SHA-256: `64cb26d9e8ed86e78344c1bd1abf267bbcfb922abb8035b8d98700fb676b9ebd`
+- Editable: yes
+- Editable source: DOD_vX.10.0.314.4.0.xlsx
+- Version locations:
+  - `10.0.314.4.0` x1: sheet DoD - Project Engg R5C2
+- Date locations:
+  - `29/04/2026` x1: sheet DoD - Project Engg R6C2
+- Tables:
+  - sheet DoD - Project Engg: 12 rows x 5 columns (history candidate); header: Document Description | Definition of Done (Project Engineering) version 1.0 |  |  | 
+    - First rows:
+      - Client Name | Etisalat |  | 
+      - Country | Afghanistan |  | 
+      - Product Name | Mobiquity |  | 
+      - Version | MobiquityPay_vX.10.0.314.4.0 |  | 
+      - Date | 29/04/2026 |  | 
+    - Versions in table: 10.0.314.4.0
+    - Dates in table: 29/04/2026
+    - Last row preview: CM Release | CM release to be done as per Comviva CM Release Process. | CM Release accepted by CM team and tagged with release number | Done | RFR contains the required package & documentation
+- Note: Opened read-only with openpyxl. The workbook was not saved.
+
+### FSD.docx
+
+- Format: docx
+- Role: release-document
+- Size: 11083673 bytes
+- SHA-256: `39007d11a6c2959bfac831800bed4feefc3bee7069c10cdf385597db8337efe0`
+- Editable: yes
+- Editable source: FSD.docx
+- Page setup:
+  - Section 1: 8.5 x 11.0 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 2: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 0.787
+  - Section 3: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 0.787
+  - Section 4: 8.5 x 11.0 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 5: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 0.787
+  - Section 6: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 0.787
+  - Section 7: 8.5 x 11.0 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 8: 8.5 x 11.0 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 9: 8.5 x 11.0 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 10: 8.5 x 11.0 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 11: 8.5 x 11.0 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 12: 8.5 x 11.0 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+- Headings:
+  - body paragraph 360 [Heading 1]: Document Information
+  - body paragraph 362 [Heading 2]: Document Scope
+  - body paragraph 365 [Heading 2]: Intended Audience
+  - body paragraph 370 [Heading 2]: Limits of the Document
+  - body paragraph 375 [Heading 1]: About mobiquityPay
+  - body paragraph 387 [Heading 1]: mobiquityPay Functional Overview
+  - body paragraph 390 [Heading 1]: mobiquityPay Components
+  - body paragraph 392 [Heading 2]: Actors
+  - body paragraph 395 [Heading 3]: Administrators Workspace
+  - body paragraph 397 [Heading 4]: Master Admin
+  - body paragraph 404 [Heading 4]: System Admin
+  - body paragraph 417 [Heading 4]: Business Admin
+  - body paragraph 424 [Heading 4]: Customer Care Admin
+  - body paragraph 434 [Heading 3]: Business Workspace
+  - body paragraph 455 [Heading 4]: Enterprise Users
+  - body paragraph 457 [Heading 4]: Distributors
+  - body paragraph 459 [Heading 4]: Merchants
+  - body paragraph 461 [Heading 4]: Billers
+  - body paragraph 463 [Heading 4]: Recharge Partners
+  - body paragraph 465 [Heading 4]: Agents
+- Version locations:
+  - `5.11.2.1.1` x1: body paragraph 144
+  - `5.11.2.1.2` x1: body paragraph 145
+  - `5.11.2.1.3` x1: body paragraph 146
+  - `5.11.2.1.4` x1: body paragraph 147
+  - `5.11.2.1.5` x1: body paragraph 148
+  - `5.11.2.8.1` x1: body paragraph 156
+  - `5.11.3.7.1` x1: body paragraph 166
+  - `5.11.3.7.2` x1: body paragraph 167
+  - `5.11.3.7.3` x1: body paragraph 168
+  - `5.11.3.7.4` x1: body paragraph 169
+  - `5.14.2.1.1` x1: body paragraph 193
+  - `5.14.2.1.2` x1: body paragraph 194
+  - `5.14.2.1.3` x1: body paragraph 195
+  - `5.14.2.1.4` x1: body paragraph 196
+  - `5.14.2.1.5` x1: body paragraph 197
+  - `5.14.2.1.6` x1: body paragraph 198
+  - `5.14.2.1.7` x1: body paragraph 199
+  - `5.14.2.1.8` x1: body paragraph 200
+  - `5.14.2.3.1` x1: body paragraph 203
+  - `5.14.2.3.2` x1: body paragraph 204
+  - `5.14.2.3.3` x1: body paragraph 205
+  - `5.14.2.5.1` x1: body paragraph 208
+  - `5.14.3.8.1` x1: body paragraph 219
+  - `5.14.3.10.1` x1: body paragraph 222
+  - `5.14.3.10.2` x1: body paragraph 223
+  - `5.14.4.1.1` x1: body paragraph 229
+  - `5.14.4.1.2` x1: body paragraph 230
+  - `5.14.4.1.3` x1: body paragraph 231
+  - `5.14.4.1.4` x1: body paragraph 232
+  - `5.14.4.4.1` x1: body paragraph 236
+  - `5.14.4.4.2` x1: body paragraph 237
+  - `5.14.4.7.1` x1: body paragraph 241
+  - `5.14.4.11.1` x1: body paragraph 246
+  - `5.14.9.1.1` x1: body paragraph 256
+  - `5.14.9.1.2` x1: body paragraph 257
+  - `5.14.9.1.3` x1: body paragraph 258
+  - `5.14.9.2.1` x1: body paragraph 260
+  - `5.14.9.2.2` x1: body paragraph 261
+  - `5.14.9.2.3` x1: body paragraph 262
+  - `5.14.9.2.4` x1: body paragraph 263
+- Date locations:
+  - `16-04-2024` x1: body table 1 R2C2
+  - `23-04-2024` x1: body table 1 R3C2
+  - `01-05-2024` x1: body table 1 R4C2
+  - `03-05-2024` x1: body table 1 R5C2
+  - `21-05-2024` x1: body table 1 R6C2
+  - `28-05-2024` x1: body table 1 R7C2
+- Tables:
+  - body table 1: 9 rows x 6 columns (history candidate); header: Version Number | Date | Description of Changes | Author | Reviewer | Comments
+    - First rows:
+      - 1.0 | 16-04-2024 | Initial Draft | Fayez Qureshi
+      - 1.1 | 23-04-2024 | Updated as per review comments: Added details of User Access Channels Attached … | Fayez Qureshi
+      - 1.2 | 01-05-2024 | Below points are updated: APS integration Dowjones integration IAM integration … | Fayez Qureshi
+      - 1.2.1 | 03-05-2024 | Added Integration with Etisalat Mobile App through APIs Below points are added … | Fayez Qureshi
+      - 1.2.2 | 21-05-2024 | Updated as per review comments | Fayez Qureshi
+    - Dates in table: 16-04-2024, 23-04-2024, 01-05-2024, 03-05-2024, 21-05-2024, 28-05-2024
+    - Last row preview:  |  | Source: Comviva | Source: Comviva | Source: Comviva | Source: Comviva
+  - body table 2: 68 rows x 2 columns (table); header: Term | Full Form
+    - Last row preview: UPI | Unified payment interface
+  - body table 3: 5 rows x 4 columns (table); header: Module Name | Role Name | Attribute Type | Attribute Value
+    - Last row preview: User management | Modification | Channel Types | Web, Mobile Application, API
+  - body table 4: 28 rows x 4 columns (table); header: Domain | Category | Parent Category | User profile
+    - Last row preview: Customer | Customer | Owner | Silver
+  - body table 5: 19 rows x 4 columns (table); header: Account Name | Account Code | Description | Allowed Type of Transactions
+    - Last row preview: Banks | Bank Account Number | There are accounts assigned to each registered bank. Account no. would be the c… | Any Transaction where Bank is involved
+  - body table 6: 8 rows x 4 columns (table); header: Charge Rule Settings | Exclusive | Charge Rule Settings | Inclusive
+    - Last row preview: Net credit | 100 | Net Credit | 93.14
+  - body table 7: 4 rows x 4 columns (table); header: Workspace | Channels | Available Categories (Standard) | Details
+    - Last row preview: Customers | Mobile App, Web UI by Admin and Agent assisted | Customers | Basic, KYC, Profile, Bank Account
+  - body table 8: 4 rows x 2 columns (table); header: Login Identifier | Authentication value
+    - Last row preview: [omitted]
+  - body table 9: 3 rows x 3 columns (table); header: Access Identifier | Authentication value | Access Channel
+    - Last row preview: [omitted]
+  - body table 10: 4 rows x 3 columns (table); header: Access Identifier | Access Channel | Authentication Value
+    - Last row preview: [omitted]
+  - body table 11: 5 rows x 2 columns (table); header: Login Identifier | Authentication value
+    - Last row preview: [omitted]
+  - body table 12: 13 rows x 6 columns (table); header: User Type | Profile Name | Module Name | Role Name | Attribute Type | Attribute Value
+    - Last row preview:  |  |  | Recharge | Channel Types | USSD, Mobile Application, API
+  - body table 13: 5 rows x 3 columns (table); header: Type Of Transaction Correction | Report Visibility | Rolled back transaction
+    - Last row preview: Transaction Status | Transaction successful | Original transaction shows in transaction report. There has been no change in t…
+  - body table 14: 37 rows x 4 columns (table); header: Service Name | Explanation | mobiquity | mobiquity
+    - Last row preview: Stock Deallocation | Customer/business user can withdraw money from their Account to their bank acco… | Customer/Business User Account | IND04 trust
+  - body table 15: 9 rows x 3 columns (table); header: User / Account | Credit | Debit
+    - Last row preview: IND03 | Y | 
+  - body table 16: 13 rows x 3 columns (table); header: User / Account | Credit | Debit
+    - Last row preview: IND03 | Y | 
+  - body table 17: 9 rows x 3 columns (table); header: User / Account | Credit | Debit
+    - Last row preview: IND03 | Y | 
+  - body table 18: 10 rows x 4 columns (table); header: User / Account | User / Account | Credit | Debit
+    - Last row preview: IND03 |  |  | 
+  - body table 19: 6 rows x 3 columns (table); header: User / Account | Credit | Debit
+    - Last row preview: IND03 | Y | 
+  - body table 20: 13 rows x 10 columns (table); header: Accounting- Method1 | Accounting- Method1 |  |  |  |  |  | Accounting – Method 2
+    - Last row preview: IND03 | Y | Y | Y |  |  |  | IND03
+  - body table 21: 9 rows x 4 columns (table); header: User / Account | User / Account | Credit | Debit
+    - Last row preview: IND03 | Y | Y | 
+  - body table 22: 9 rows x 4 columns (table); header: User / Account | User / Account | Credit | Debit
+    - Last row preview: IND03 | Y | Y | 
+  - body table 23: 6 rows x 4 columns (table); header: User / Account | User / Account | Credit | Debit
+    - Last row preview: IND03 | Y | Y | 
+  - body table 24: 3 rows x 3 columns (table); header: User / Account | Credit | Debit
+    - Last row preview: Business user Normal Wallet | Y | 
+  - body table 25: 10 rows x 1 columns (table); header: Services
+    - Last row preview: Merchant Refund
+- Version tokens split across Word runs: 51 paragraph(s). A later update must not replace the whole paragraph.
+- Note: Token lists are capped. Omitted extra versions=11, dates=0, Jira keys=0.
+- Note: Opened read-only with python-docx. The file was not saved.
+
+### Impact Analysis Document_vX.10.0.324.4.0.xlsx
+
+- Format: xlsx
+- Role: release-document
+- Size: 27760 bytes
+- SHA-256: `5113b79e5c93025b9c96c2ad38653096621465029e4931df24808df10764e7c3`
+- Editable: yes
+- Editable source: Impact Analysis Document_vX.10.0.324.4.0.xlsx
+- Change-related sections:
+  - sheet IA Form R6C3: Explain or show example of how defect has caused failure
+- Version locations:
+  - `10.0.314.4.0` x2: sheet Version History R5C2; sheet IA Form R4C1
+- Date locations:
+  - `2026-04-29` x1: sheet Version History R5C3
+- Jira locations:
+  - `EAP-19749` x1: sheet IA Form R7C3
+- Tables:
+  - sheet Version History: 5 rows x 8 columns (table); header:  |  |  | Impact Analysis Template |  | COMIAT-1.0 |  | 
+    - Versions in table: 10.0.314.4.0
+    - Dates in table: 2026-04-29
+    - Last row preview:  | MobiquityPay_vX.10.0.314.4.0 | 2026-04-29 00:00:00 | Uttam Kumar Dey | Sathish Kumar | Sathish Kumar | App side changes | 
+  - sheet IA Form: 4 rows x 10 columns (table); header: Impact Analysis Template |  |  |  |  |  |  | 
+    - Versions in table: 10.0.314.4.0
+    - Last row preview: 1 | Etisalat CHANNEL APP features integration | EAP-19749 | integrate channel to channel transfer, air time pop up, electricity payment and… | Etisalat Channel App | Updated Test Cases have been attached with the RFR. Kindly refer. |  | 
+- Note: Sheet 'Version History' has 2 merged range(s).
+- Note: Sheet 'IA Form' has 3 merged range(s).
+- Note: Opened read-only with openpyxl. The workbook was not saved.
+
+### Installation_Manuals_vX.10.0.314.4.0.zip
+
+- Format: zip
+- Role: archive
+- Size: 23435981 bytes
+- SHA-256: `5512c67a90a72c37825387c7002c020271fda953c49a61070081a34e8b69f350`
+- Editable: no
+- Editable source: none found
+- Note: Archive was not extracted into the source folder. Members: docx=2, pdf=2. Office and text members are inventoried separately.
+
+### Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay vX.10.0.314.4.0_K8s Installation Manual.docx
+
+- Format: docx
+- Role: release-document
+- Size: 2819686 bytes
+- SHA-256: `fe086bcd596b5923ef43f01040ce7ba8c7f71b840a935bcfcdeda0e75f4833f1`
+- Editable: yes
+- Editable source: Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay vX.10.0.314.4.0_K8s Installation Manual.docx
+- Inside archive: Installation_Manuals_vX.10.0.314.4.0.zip
+- Page setup:
+  - Section 1: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 2: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 3: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 4: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 5: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 6: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 7: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 8: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 9: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 10: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 11: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 12: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 13: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 14: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 15: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 16: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 17: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 18: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 19: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 20: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 21: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 22: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 23: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 24: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 25: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+- Headers:
+  - section 6 header: Installation Manual: mobiquityPay vX.10-K8
+  - section 7 header: Installation Manual: mobiquityPay vX.10-K8
+  - section 8 header: Installation Manual: mobiquityPay vX.10-K8
+  - section 9 header: Installation Manual: mobiquityPay vX.10-K8
+  - section 10 header: Installation Manual: mobiquityPay vX.10-K8
+  - section 11 header: Installation Manual: mobiquityPay vX.10-K8
+  - section 12 header: Installation Manual: mobiquityPay vX.10-K8
+  - section 13 header: Installation Manual: mobiquityPay vX.10-K8
+- Footers:
+  - section 1 footer: v
+  - section 2 footer: v
+  - section 3 footer: v
+  - section 4 footer: v
+  - section 5 footer: v
+  - section 6 footer: 4-25
+  - section 6 first footer: 5-1
+  - section 7 footer: 4-25
+- Headings:
+  - body paragraph 184 [Heading 1]: Introduction
+  - body paragraph 193 [Heading 2]: Document Overview
+  - body paragraph 195 [Heading 2]: Audience
+  - body paragraph 197 [Heading 2]: Organization
+  - body paragraph 215 [Heading 2]: Conventions
+  - body paragraph 220 [Heading 2]: References
+  - body paragraph 223 [Heading 2]: Feedback
+  - body paragraph 225 [Heading 1]: Installation Prerequisites
+  - body paragraph 321 [Heading 2]: System Requirements
+  - body paragraph 323 [Heading 3]: Hardware Requirements
+  - body paragraph 328 [Heading 3]: Software Requirements
+  - body paragraph 331 [Heading 3]: Application Ports
+  - body paragraph 343 [Heading 2]: Pre-Installation Activities
+  - body paragraph 380 [Heading 3]: Pre-requisite for k8s
+  - body paragraph 410 [Heading 3]: Jenkins Master-Slave Configuration
+  - body paragraph 418 [Heading 3]: Create Application User
+  - body paragraph 425 [Heading 3]: SSH Connectivity
+  - body paragraph 440 [Heading 3]: Firewall Service
+  - body paragraph 448 [Heading 3]: Configure SE Linux
+  - body paragraph 456 [Heading 3]: Configure Yum Proxy (If Required)
+- Change-related sections:
+  - body paragraph 5670: Document Change History
+- Labeled fields:
+  - body paragraph 2905: version = specific updates, new features, bug fixes, and known issues.
+  - body paragraph 3558: version = 0.1.0
+  - body paragraph 3971: version = 7.2.5
+  - body paragraph 4278: version = 7.2.5
+  - body paragraph 4324: version = 7.2.5
+  - body paragraph 4340: version = 7.2.5
+  - body paragraph 4381: version = 7.2.5
+  - body paragraph 4399: version = 7.2.5
+  - body paragraph 4416: version = 7.2.5
+  - body paragraph 4442: version = 7.2.5
+  - body paragraph 4724: version = 7.2.5
+- Version locations:
+  - `v3.6.8` x1: body paragraph 363
+  - `V1.3.0` x3: body paragraph 1084; body paragraph 1421; body paragraph 1971
+  - `V1.0.0` x3: body paragraph 1964; body table 5 R13C2; body table 5 R15C2
+  - `v1.26.5` x2: body table 5 R2C2; body table 5 R4C2
+  - `v1.7.1` x1: body table 5 R5C2
+  - `v2.21.0` x1: body table 5 R6C2
+  - `v1.13.2` x1: body table 5 R7C2
+  - `v3.12.3` x1: body table 5 R8C2
+  - `v1.3.1` x1: body table 5 R9C2
+  - `V2.41.0` x1: body table 5 R10C2
+  - `v0.25.0` x1: body table 5 R11C2
+  - `v0.15.1` x1: body table 5 R12C2
+  - `v1.0.5` x1: body table 5 R14C2
+  - `v2.6.0` x1: body table 5 R16C2
+  - `v0.2.2` x1: body table 5 R17C2
+  - `v3.9.18` x1: body table 5 R18C2
+  - `v1.2.3` x1: body table 5 R21C2
+  - `v6.2.4` x1: body table 5 R22C2
+  - `v7.6.2` x1: body table 5 R23C2
+  - `v2.23.0` x1: body table 5 R24C2
+  - `v7.3.6` x1: body table 5 R25C2
+  - `v3.1.5` x1: body table 5 R27C2
+  - `v2.3.6` x1: body table 5 R31C2
+  - `v3.4.1` x1: body table 5 R33C2
+  - `v4.4.6` x1: body table 5 R34C2
+  - `v7.11.2` x1: body table 5 R36C2
+  - `V7.0.1` x1: body table 5 R37C2
+  - `19.3.0.0.0` x1: body table 5 R38C2
+  - `V8.0.0` x1: body table 5 R41C2
+  - `vX.10.0.314.4` x2: text box 1; text box 2
+- Date locations:
+  - `2019-01-01` x2: body paragraph 561; body paragraph 614
+  - `2019-06-01` x2: body paragraph 1161; body paragraph 1164
+  - `2019-10-31` x1: body paragraph 1161
+  - `2019-06-30` x1: body paragraph 1164
+  - `2017-01-01` x1: body paragraph 1167
+  - `2019-12-31` x1: body paragraph 1167
+  - `Sep 29, 2022` x2: body paragraph 2427; body paragraph 2432
+  - `2025-02-14` x1: body paragraph 5048
+  - `29/01/2025` x3: body paragraph 5345; body paragraph 5346; body paragraph 5347
+  - `2023-08-11` x1: body table 20 R19C3
+  - `2023-08-12` x1: body table 20 R19C3
+- Tables:
+  - body table 1: 11 rows x 2 columns (table); header: Information | Convention
+    - Last row preview: Warnings | Warning
+  - body table 2: 8 rows x 4 columns (table); header: Synod. | Reference Type | File Name/Link | Description
+    - Last row preview: 7 | Android Channel App Tag | [link] | 
+  - body table 3: 10 rows x 3 columns (table); header: Node | Count | Configuration
+    - Last row preview: Pentaho | 1 | 4vCPU, 16Gb ram
+  - body table 4: 19 rows x 6 columns (table); header: S. No. | Node | Type | Instances | VCPU | RAM
+    - Last row preview: 18 | Dashboard | dedicated workernode | 1 | 2 | 4
+  - body table 5: 42 rows x 2 columns (table); header: Software | Specification
+    - Versions in table: v1.26.5, v1.7.1, v2.21.0, v1.13.2, v3.12.3, v1.3.1, V2.41.0, v0.25.0, v0.15.1, v1.0.0, v1.0.5, v2.6.0, v0.2.2, v3.9.18, v1.2.3, v6.2.4, v7.6.2, v2.23.0, v7.3.6, v3.1.5
+    - Last row preview: Node.js | v18.x(18.12.0)
+  - body table 6: 3 rows x 5 columns (table); header: Optional Components | K8s Service Name | Port | Namespace | Node
+    - Last row preview: Extensibility | svc-extensibility | 7373 | PLATFORM_NAME-application | Application Worker Node
+  - body table 7: 22 rows x 5 columns (table); header: Default Components | K8s Service Name | Port | Namespace | Node
+    - Last row preview: [omitted]
+  - body table 8: 13 rows x 5 columns (table); header: Infra | K8s Service Name | Port | Namespace | Node
+    - Last row preview: Vault | vault-server.{{ infra_namespace_name }}.svc.cluster.local | 8200 | PLATFORM_NAME-application | Application Worker Node
+  - body table 9: 22 rows x 5 columns (table); header: UI | K8s Service Name | Port | Namespace | Node
+    - Last row preview: node-red | svc-node-red-deploy | 1880 | PLATFORM_NAME-ui | Application Worker Node
+  - body table 10: 85 rows x 5 columns (table); header: S No | Component | Playbook file | Ansible tag | Ansible tag
+    - Last row preview: 5 | bms_schema_creation | db_installer.yml | db_installer.yml | bms_schema_creation_mon
+  - body table 11: 28 rows x 4 columns (table); header: Plugin Name | Plugin Name | Plugin Name | Plugin Name
+    - Last row preview: blueocean-git-pipeline | jdk-tool | pipeline-build-step | workflow-support
+  - body table 12: 85 rows x 3 columns (table); header: Components | Playbook file | Tags
+    - Last row preview: Reporting | deploy_k8s.yml | k8s-reporting-deploy
+  - body table 13: 4 rows x 3 columns (table); header: Components | Minimum Requirements | Recommended Requirements
+    - Last row preview: Kibana |  | - CPU: 2 cores<br>- RAM: 4GB<br>- Disk: As needed
+  - body table 14: 7 rows x 3 columns (table); header: Document Name | Description | Link
+    - Last row preview: Mobiquity - AIOps Pod level layout | This diagram Provides overview of the Mobiquity - AIOps Integration Flow. | [link]
+  - body table 15: 10 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: forecastModelData | Directory path for forecast model data | "/prd/aiops/data/models/forecastModelData/"
+  - body table 16: 7 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: time_zone_mint | Time zone offset in minutes | 30
+  - body table 17: 7 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: kafka_broker | Full Kafka broker URL including port | "kafka-headless.k8s-dev.svc.cluster.local:9092"
+  - body table 18: 4 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: [omitted]
+  - body table 19: 5 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: directory | Directory where logs are stored | "/prd/aiops/data/ml/"
+  - body table 20: 35 rows x 3 columns (table); header: Field | Description | Example Value
+    - Dates in table: 2023-08-11, 2023-08-12
+    - Last row preview: dtw_model_status | Flag indicating if Dynamic Time Warping (DTW) model is active | "false"
+  - body table 21: 12 rows x 3 columns (table); header: Description | Example Configuration | Path/Structure
+    - Last row preview:  | TIMEZONE | Timezone for email scheduling.
+  - body table 22: 3 rows x 3 columns (table); header: Section | Parameter | Description
+    - Last row preview: Uses domain knowledge and graph databases combined with Bayesian inference to d… | mobiquity_pay_tps_1min_domain_knowledge. yaml | RootNodes: mobiquity_pay_transaction_successful_percentage_1min, mobiquity_pay_…
+  - body table 23: 16 rows x 2 columns (table); header: Column Name | Description
+    - Last row preview: TagString | A string representing the tag, usually identifying the relevant operational com…
+  - body table 24: 8 rows x 2 columns (table); header: Column Name | Description
+    - Last row preview: Model Name | The name of the model generating the prediction (e.g., "momo_total_traffic_coun…
+  - body table 25: 5 rows x 2 columns (table); header: Term | Meaning
+    - Last row preview: OLTP | Online Transaction Processing primary database
+- Note: Opened read-only with python-docx. The file was not saved.
+
+### Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay vX.10.0.314.4.0_K8s Installation Manual.pdf
+
+- Format: pdf
+- Role: release-document
+- Size: 4315386 bytes
+- SHA-256: `702b0b3969150d55046e7fff27d672fd82e1b8e5a3b42f4b8258c36017653f3b`
+- Editable: no
+- Editable source: Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay vX.10.0.314.4.0_K8s Installation Manual.docx
+- Inside archive: Installation_Manuals_vX.10.0.314.4.0.zip
+- Change-related sections:
+  - page 6: 16 Document Change History .................................................................................................... 16-1
+  - page 11: & Chapter 15 – Document Change History: This chapter outlines the version
+  - page 11: the version history table, which tracks updates and modifications made to
+  - page 46: to the below commit link for the change history
+  - page 47: - Removed: USER_MANAGEMENT, RECORD_ENHANCEMENT, ADMIN_SERVICES,
+  - page 49: - Minor bug fixes in ansible roles to avoid deployment errors.
+  - page 54: #is_ticketgenerator_enabled: true
+  - page 54: #Ticketgenerator is deprecated, No need to change
+  - page 54: is_ticketgenerator_enabled:
+  - page 55: #https mode enable for security enhancements. Default value is 'false'. Make it 'true' to
+  - page 58: IS_TICKET_SERVER_ENABLED:
+  - page 117: § Software Release Notes (SRN): Summarizes version-specific updates, new features,
+  - page 117: bug fixes, and known issues.
+  - page 118: Lists the new features, enhancements,
+  - page 118: bug fixes, and known issues in this
+  - page 223: 16 Document Change History
+- Labeled fields:
+  - page 60: version = tomcat_version_major:
+  - page 117: version = specific updates, new features,
+  - page 148: version = 0.1.0
+  - page 159: version = 7.2.5
+  - page 168: version = 7.2.5
+  - page 169: version = 7.2.5
+  - page 170: version = 7.2.5
+  - page 171: version = 7.2.5
+  - page 172: version = 7.2.5
+  - page 178: version = 7.2.5
+  - page 196: previous version = § Revert the Grafana Deployment Image Version:
+  - page 196: previous version = § Yaml
+  - page 207: version = Ensure your Node.js version is either 16 or 18.
+- Version locations:
+  - `v1.26.5` x1: page 18
+  - `v1.7.1` x1: page 18
+  - `v2.21.0` x1: page 18
+  - `v1.13.2` x1: page 18
+  - `v3.12.3` x1: page 18
+  - `v1.3.1` x1: page 18
+  - `V2.41.0` x1: page 18
+  - `v0.25.0` x1: page 18
+  - `v0.15.1` x1: page 18
+  - `v1.0.0` x2: page 19; page 82
+  - `v1.0.5` x1: page 19
+  - `v2.6.0` x1: page 19
+  - `v0.2.2` x1: page 19
+  - `v3.9.18` x1: page 19
+  - `v1.2.3` x1: page 19
+  - `v6.2.4` x1: page 19
+  - `v7.6.2` x1: page 19
+  - `v2.23.0` x1: page 19
+  - `v7.3.6` x1: page 19
+  - `v3.1.5` x1: page 19
+  - `v2.3.6` x1: page 19
+  - `v3.4.1` x1: page 19
+  - `v4.4.6` x1: page 19
+  - `v7.11.2` x1: page 19
+  - `V7.0.1` x1: page 19
+  - `19.3.0.0.0` x1: page 19
+  - `V8.0.0` x1: page 19
+  - `v3.6.8` x1: page 28
+  - `V1.3.0` x3: page 59; page 68; page 82
+- Date locations:
+  - `2019-01-01` x2: page 38; page 39
+  - `2019-06-01` x1: page 61
+  - `2019-10-31` x1: page 61
+  - `2019-06-30` x1: page 61
+  - `2017-01-01` x1: page 61
+  - `2019-12-31` x1: page 61
+  - `Sep 29, 2022` x1: page 96
+  - `2023-08-11` x1: page 130
+  - `2023-08-12` x1: page 130
+  - `2025-02-14` x1: page 199
+  - `29/01/2025` x1: page 209
+- Note: PDF page count: 223. Text was extracted for inspection only.
+
+### Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay_vX.10.0.314.4.0_VM_Based.docx
+
+- Format: docx
+- Role: release-document
+- Size: 8248368 bytes
+- SHA-256: `0fe45068af804a3a0c05a55075d6b21c9ec558fb3b4c7968cbcd6085f238f2b6`
+- Editable: yes
+- Editable source: Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay_vX.10.0.314.4.0_VM_Based.docx
+- Inside archive: Installation_Manuals_vX.10.0.314.4.0.zip
+- Page setup:
+  - Section 1: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 2: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 3: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 4: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 5: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 6: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 7: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 8: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 9: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 10: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 11: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 12: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 13: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 14: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 15: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 16: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 17: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 18: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 19: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 20: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 21: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.02
+  - Section 22: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 23: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 24: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 25: 8.268 x 11.693 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+- Headers:
+  - section 1 header: Installation Manual: mobiquityPay vX.10-VM Based
+  - section 2 header: Installation Manual: mobiquityPay vX.10-VM Based
+  - section 3 header: Installation Manual: mobiquityPay vX.10-VM Based
+  - section 4 header: Installation Manual: mobiquityPay vX.10-VM Based
+  - section 5 header: Installation Manual: mobiquityPay vX.10-VM Based
+  - section 6 header: Installation Manual: mobiquityPay vX.10-VM Based
+  - section 7 header: Installation Manual: mobiquityPay vX.10-VM Based
+  - section 8 header: Installation Manual: mobiquityPay vX.10-VM Based
+- Footers:
+  - section 1 footer: viii
+  - section 2 footer: viii
+  - section 2 first footer: iii
+  - section 3 footer: viii
+  - section 3 first footer: iii
+  - section 4 footer: viii
+  - section 4 first footer: v
+  - section 5 footer: viii
+- Headings:
+  - body paragraph 160 [Heading 1]: Document Overview
+  - body paragraph 168 [Heading 2]: Scope
+  - body paragraph 170 [Heading 2]: Overview
+  - body paragraph 172 [Heading]: Deployment Tools
+  - body paragraph 176 [Heading 2]: Audience
+  - body paragraph 182 [Heading 2]: Conventions
+  - body paragraph 185 [Heading 2]: References
+  - body paragraph 189 [Heading 2]: Feedback
+  - body paragraph 191 [Heading 1]: Installation Prerequisites
+  - body paragraph 199 [Heading 2]: Software Requirements
+  - body paragraph 203 [Heading 2]: VM’s Required
+  - body paragraph 209 [Heading]: Optional Services:
+  - body paragraph 214 [Heading]: Default Services:
+  - body paragraph 216 [Heading]: Other Services:
+  - body paragraph 220 [Heading 2]: Pre-Requisites for Oracle Server
+  - body paragraph 230 [Heading]: Error in SFM logs:
+  - body paragraph 232 [Heading]: Query that runs in SFM:
+  - body paragraph 240 [Heading 2]: Pre-Requisites for Postgres DB
+  - body paragraph 250 [Heading 2]: Pre-Requisites for all the Servers
+  - body paragraph 254 [Heading]: Task 1. Mobiquity users must be present on all VMs with sudo access.
+- Change-related sections:
+  - body paragraph 3131: Document Change History
+- Labeled fields:
+  - body paragraph 870: version = specific updates, new features, bug fixes, and known issues.
+- Version locations:
+  - `v3.6.8` x1: body paragraph 1911
+  - `vX.0.2` x1: body paragraph 1916
+  - `vX.04.01` x2: body paragraph 1962; body paragraph 1963
+  - `v3.9.7` x1: body table 3 R2C2
+  - `v1.2.3` x1: body table 3 R5C2
+  - `v6.2.4` x1: body table 3 R6C2
+  - `v7.6.2` x1: body table 3 R7C2
+  - `v2.41.0` x1: body table 3 R8C2
+  - `v7.3.6` x1: body table 3 R9C2
+  - `v2.7.2` x1: body table 3 R10C2
+  - `v3.1.5` x1: body table 3 R12C2
+  - `v8.0.0` x1: body table 3 R13C2
+  - `v3.8.1` x1: body table 3 R14C2
+  - `v2.3.6` x1: body table 3 R17C2
+  - `v3.4.1` x1: body table 3 R19C2
+  - `V8.0.1` x1: body table 3 R20C2
+  - `v7.17.25` x1: body table 3 R22C2
+  - `V7.0.1` x1: body table 3 R23C2
+  - `19.3.0.0.0` x1: body table 3 R24C2
+  - `v1.15.4` x1: body table 3 R26C2
+  - `v1.14.3` x1: body table 3 R27C2
+  - `vX.10.0.314.4` x2: text box 1; text box 2
+- Date locations:
+  - `2019-05-14` x1: body paragraph 234
+  - `2025-01-08` x1: body paragraph 1607
+  - `January 25, 2025` x1: body paragraph 1964
+  - `29/01/2025` x3: body paragraph 2746; body paragraph 2747; body paragraph 2748
+  - `2023-08-11` x1: body table 21 R19C3
+  - `2023-08-12` x1: body table 21 R19C3
+- Tables:
+  - body table 1: 11 rows x 2 columns (table); header: Information | Convention
+    - Last row preview: Warnings | Warning
+  - body table 2: 2 rows x 4 columns (table); header: S.No. | Reference Type | File Name | Description
+    - Last row preview: 1 | Installation Manual | Comviva_mobiquity pay_X.9 _IM | This manual explains the activities that need to be carried out to install and …
+  - body table 3: 31 rows x 2 columns (table); header: Software | Type
+    - Versions in table: v3.9.7, v1.2.3, v6.2.4, v7.6.2, v2.41.0, v7.3.6, v2.7.2, v3.1.5, v8.0.0, v3.8.1, v2.3.6, v3.4.1, V8.0.1, v7.17.25, V7.0.1, 19.3.0.0.0, v1.15.4, v1.14.3
+    - Last row preview: Node.js | v18.x(18.12.0)
+  - body table 4: 27 rows x 4 columns (table); header:  | Resources | Resources | Resources
+    - Last row preview: Consul3 | 4 | 4 | 50
+  - body table 5: 3 rows x 2 columns (table); header: Components | Ports
+    - Last row preview: menuManagement | 7176, 7172
+  - body table 6: 29 rows x 2 columns (table); header: Components | Ports
+    - Last row preview: Consul | 8500
+  - body table 7: 24 rows x 2 columns (table); header: Components | Port
+    - Last row preview: node-red | 1880
+  - body table 8: 20 rows x 2 columns (table); header: Component | Port
+    - Last row preview: snmp_notifier | 9464
+  - body table 9: 7 rows x 3 columns (table); header: Parameter | Purpose | Can Be Changed To
+    - Last row preview: systemctl reload vault | Reload service after rotation | May change to vault audit reload (CLI-based) if applicable
+  - body table 10: 59 rows x 4 columns (table); header: S.No | Columns | Usage | Example Value
+    - Last row preview: 58 | isBatchProcess | identifier for bulk records processing. | True
+  - body table 11: 5 rows x 2 columns (table); header: Term | Meaning
+    - Last row preview: OLTP | Online Transaction Processing primary database
+  - body table 12: 3 rows x 2 columns (table); header: Component | Description
+    - Last row preview: RedissonDbClientConfiguration (new) | Bean name redissonDbClient; reads redis.db.* properties and instantiates a Sent…
+  - body table 13: 3 rows x 3 columns (table); header: Layer | Current | Target
+    - Last row preview: Access | redissonClient.getBucket(key) | redissonDbClient.getBucket(key)
+  - body table 14: 5 rows x 3 columns (table); header: Parameter | Value | Description
+    - Last row preview: redis.db.retry-interval | 50 | Interval between retries (ms)
+  - body table 15: 7 rows x 3 columns (table); header: Document Name | Description | Link
+    - Last row preview: Mobiquity - AIOps Pod level layout | This diagram Provides overview of the Mobiquity - AIOps Integration Flow. | [link]
+  - body table 16: 10 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: forecastModelData | Directory path for forecast model data | "/prd/aiops/data/models/forecastModelData/"
+  - body table 17: 7 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: time_zone_mint | Time zone offset in minutes | 30
+  - body table 18: 7 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: kafka_broker | Full Kafka broker URL including port | "kafka-headless.k8s-dev.svc.cluster.local:9092"
+  - body table 19: 4 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: [omitted]
+  - body table 20: 5 rows x 3 columns (table); header: Field | Description | Example Value
+    - Last row preview: directory | Directory where logs are stored | "/prd/aiops/data/ml/"
+  - body table 21: 35 rows x 3 columns (table); header: Field | Description | Example Value
+    - Dates in table: 2023-08-11, 2023-08-12
+    - Last row preview: dtw_model_status | Flag indicating if Dynamic Time Warping (DTW) model is active | "false"
+  - body table 22: 12 rows x 3 columns (table); header: Description | Example Configuration | Path/Structure
+    - Last row preview:  | TIMEZONE | Timezone for email scheduling.
+  - body table 23: 3 rows x 3 columns (table); header: Section | Parameter | Description
+    - Last row preview: Uses domain knowledge and graph databases combined with Bayesian inference to d… | mobiquity_pay_tps_1min_domain_knowledge. yaml | RootNodes: mobiquity_pay_transaction_successful_percentage_1min, mobiquity_pay_…
+  - body table 24: 16 rows x 2 columns (table); header: Column Name | Description
+    - Last row preview: TagString | A string representing the tag, usually identifying the relevant operational com…
+  - body table 25: 8 rows x 2 columns (table); header: Column Name | Description
+    - Last row preview: Model Name | The name of the model generating the prediction (e.g., "momo_total_traffic_coun…
+- Version tokens split across Word runs: 1 paragraph(s). A later update must not replace the whole paragraph.
+- Note: Opened read-only with python-docx. The file was not saved.
+
+### Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay_vX.10.0.314.4.0_VM_Based.pdf
+
+- Format: pdf
+- Role: release-document
+- Size: 9300452 bytes
+- SHA-256: `db7ded47bd84aa2a307f5684a85a373877c3f35c920c115bb6eb4f4ec4f5d8e2`
+- Editable: no
+- Editable source: Installation_Manuals_vX.10.0.314.4.0.zip!Installation_Manuals_vX.10.0.314.4.0/Comviva_mobiquityPay_vX.10.0.314.4.0_VM_Based.docx
+- Inside archive: Installation_Manuals_vX.10.0.314.4.0.zip
+- Change-related sections:
+  - page 6: 20 Document Change History .......................................................................................................... 20-1
+  - page 30: Refer to the below commit link for the change history
+  - page 31: - Removed: USER_MANAGEMENT, RECORD_ENHANCEMENT,
+  - page 55: § Software Release Notes (SRN): Summarizes version-specific updates, new
+  - page 55: features, bug fixes, and known issues.
+  - page 56: Lists the new features, enhancements,
+  - page 56: bug fixes, and known issues in this
+  - page 118: Bug Fixes in Ansible Roles
+  - page 191: 20 Document Change History
+- Labeled fields:
+  - page 35: version = [link]
+  - page 55: version = specific updates, new
+  - page 174: Version = § Old: Java 8
+  - page 175: version = Open the URL:
+- Version locations:
+  - `v3.9.7` x1: page 13
+  - `v1.2.3` x1: page 13
+  - `v6.2.4` x1: page 13
+  - `v7.6.2` x1: page 13
+  - `v2.41.0` x1: page 13
+  - `v7.3.6` x1: page 13
+  - `v2.7.2` x1: page 13
+  - `v3.1.5` x1: page 13
+  - `v8.0.0` x1: page 13
+  - `v3.8.1` x1: page 13
+  - `v2.3.6` x1: page 14
+  - `v3.4.1` x1: page 14
+  - `V8.0.1` x1: page 14
+  - `v7.17.25` x1: page 14
+  - `V7.0.1` x1: page 14
+  - `19.3.0.0.0` x1: page 14
+  - `v1.15.4` x1: page 14
+  - `v1.14.3` x1: page 14
+  - `v3.6.8` x1: page 137
+  - `vX.0.2` x1: page 137
+  - `vX.04.01` x1: page 139
+- Date locations:
+  - `2019-05-14` x1: page 19
+  - `2023-08-11` x1: page 69
+  - `2023-08-12` x1: page 69
+  - `2025-01-08` x1: page 112
+  - `January 25, 2025` x1: page 139
+  - `29/01/2025` x1: page 169
+- Note: PDF page count: 192. Text was extracted for inspection only.
+
+### README.md
+
+- Format: md
+- Role: release-document
+- Size: 2740 bytes
+- SHA-256: `835c33d02d726d5ba89d6dc31fd4b3d30160ae840d98e7a174814a1621680715`
+- Editable: yes
+- Editable source: README.md
+- Note: Read as text. The file was not modified.
+
+### readme.vX10.0.314.4.0 (3fad046b-75d3-444d-8ef4-007dc9f44551).md
+
+- Format: md
+- Role: release-document
+- Size: 3155 bytes
+- SHA-256: `3b1a850fd0e248d68cd24272087b22a0a28843fbcea3d5f79f60ec0bb8913c7a`
+- Editable: yes
+- Editable source: readme.vX10.0.314.4.0 (3fad046b-75d3-444d-8ef4-007dc9f44551).md
+- Labeled fields:
+  - line 8: Product Name = Etisalat Consumer
+  - line 9: Product Version = vX.10.0.314.4.0
+  - line 10: Date of release = 29-04-2026
+  - line 48: Version = Tomcat 9.0.65
+  - line 50: Version = 3.9.7
+  - line 52: Version = openjdk version "21.0.1"
+- Version locations:
+  - `vX.10.0.314.4.0` x1: line 9
+  - `10.0.314.4.0` x3: line 24; line 37; line 38
+  - `vX.10.0.314.4` x3: line 43; line 67; line 76
+  - `v7.11.2` x1: line 51
+  - `v11.1.0` x1: line 55
+- Date locations:
+  - `29-04-2026` x1: line 10
+- Jira locations:
+  - `EAP-19749` x1: line 91
+- Note: Read as text. The file was not modified.
+
+### RTM_vX.10.0.314.4.0.xlsx
+
+- Format: xlsx
+- Role: release-document
+- Size: 25705 bytes
+- SHA-256: `5043b9b94b6db2becaa9fd41d21c5f33efcfabe8efd179bbaba68466761f71fd`
+- Editable: yes
+- Editable source: RTM_vX.10.0.314.4.0.xlsx
+- Change-related sections:
+  - sheet Page_1 R10C4: Miscellaneous CRs/Tasks/Defects for X.11 Release
+  - sheet Page_1 R15C5: Workflow enhancement
+  - sheet Page_1 R17C5: Approval Management - UI enhancement and Performance Testing
+  - sheet Page_1 R17C6: [link] UI Design DOC link - [link]
+- Version locations:
+  - `v19.2.15` x1: sheet Page_1 R39C5
+  - `v11.1.0` x1: sheet Page_1 R48C5
+- Jira locations:
+  - `MON-102774` x6: sheet Page_1 R2C1; sheet Page_1 R3C12; sheet Page_1 R30C6; sheet Page_1 R30C12; sheet Page_1 R31C6; sheet Page_1 R31C12
+  - `DFSMOB-581` x4: sheet Page_1 R2C12; sheet Page_1 R3C12; sheet Page_1 R4C12; sheet Page_1 R5C12
+  - `MON-88685` x4: sheet Page_1 R2C12; sheet Page_1 R3C12; sheet Page_1 R4C12; sheet Page_1 R5C12
+  - `MON-106896` x4: sheet Page_1 R2C12; sheet Page_1 R3C1; sheet Page_1 R3C6; sheet Page_1 R5C6
+  - `MON-117216` x2: sheet Page_1 R2C12; sheet Page_1 R30C1
+  - `MON-117326` x2: sheet Page_1 R2C12; sheet Page_1 R31C1
+  - `MON-119825` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-119828` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-119844` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-119846` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-119849` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-119851` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-119853` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-120002` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-120136` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-120139` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-120144` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-120152` x2: sheet Page_1 R2C12; sheet Page_1 R30C12
+  - `MON-120766` x1: sheet Page_1 R2C12
+  - `MON-120770` x1: sheet Page_1 R2C12
+  - `MON-121433` x1: sheet Page_1 R2C12
+  - `MON-121434` x1: sheet Page_1 R2C12
+  - `MON-121587` x1: sheet Page_1 R2C12
+  - `MON-121584` x1: sheet Page_1 R2C12
+  - `MON-121585` x1: sheet Page_1 R2C12
+  - `MON-121583` x1: sheet Page_1 R2C12
+  - `MON-122797` x2: sheet Page_1 R2C12; sheet Page_1 R3C12
+  - `MON-122807` x1: sheet Page_1 R2C12
+  - `MON-122869` x1: sheet Page_1 R2C12
+  - `MON-123013` x1: sheet Page_1 R2C12
+  - `MON-123279` x1: sheet Page_1 R2C12
+  - `MON-123362` x1: sheet Page_1 R2C12
+  - `MON-123916` x1: sheet Page_1 R2C12
+  - `MON-123921` x2: sheet Page_1 R2C12; sheet Page_1 R3C12
+  - `MON-124513` x1: sheet Page_1 R2C12
+  - `MON-124520` x1: sheet Page_1 R2C12
+  - `MON-124515` x1: sheet Page_1 R2C12
+  - `MON-124531` x2: sheet Page_1 R2C12; sheet Page_1 R5C12
+  - `MON-123850` x1: sheet Page_1 R2C12
+  - `MON-123432` x1: sheet Page_1 R2C12
+- Tables:
+  - sheet Page_1: 50 rows x 13 columns (table); header: Issue Key | Issue Type | Market Requirement ( AHA ID) | Epic Name | Summary | Design document link | GIT Commit ID | Labels
+    - Versions in table: v19.2.15
+    - Last row preview: MON-80154 | Story | NA | Continuous Performance | 250,500, 1000 TPS performance for v11.1 | - | [link] | Released_v11.1.0 X.10-Drop-3
+- Note: Token lists are capped. Omitted extra versions=0, dates=0, Jira keys=1001.
+- Note: Opened read-only with openpyxl. The workbook was not saved.
+
+### Security_Reports.zip
+
+- Format: zip
+- Role: archive
+- Size: 2007606 bytes
+- SHA-256: `e8839e4ac2e7f870138cb504c38a0d09f13ccd197e8b732c74ae4aebe912f0a0`
+- Editable: no
+- Editable source: none found
+- Note: Archive was not extracted into the source folder. Members: pdf=6. Office and text members are inventoried separately.
+
+### Security_Reports.zip!Security_Reports/AppKnox/ADG_MobSF_etisalat_android_channel.pdf
+
+- Format: pdf
+- Role: supporting-report
+- Size: 272905 bytes
+- SHA-256: `51d90c368a142cc0bee292e711336feb83eabc51a6d85cb5065b9508c851d491`
+- Editable: no
+- Editable source: none found
+- Inside archive: Security_Reports.zip
+- Version locations:
+  - `v4.5.0` x1: page 54
+- Date locations:
+  - `April 29, 2026` x1: page 2
+  - `2020-06-27` x1: page 4
+  - `2045-06-21` x1: page 4
+  - `2026-04-29` x6: page 49; page 50; page 51; page 52; page 53; page 54
+- Note: PDF page count: 54. Text was extracted for inspection only.
+
+### Security_Reports.zip!Security_Reports/AppKnox/ADG_MobSF_etisalat_ios_channel.pdf
+
+- Format: pdf
+- Role: supporting-report
+- Size: 329413 bytes
+- SHA-256: `3a00cbedaa22d7669ac8dcf4d137284cfcdecfe430a71b3b686b61f18d9774cc`
+- Editable: no
+- Editable source: none found
+- Inside archive: Security_Reports.zip
+- Labeled fields:
+  - page 3: Version = Version:
+  - page 3: Version = Platform Version:
+  - page 3: Version = Min OS Version:
+- Version locations:
+  - `v4.5.0` x1: page 56
+- Date locations:
+  - `April 29, 2026` x1: page 1
+  - `2026-04-29` x4: page 53; page 54; page 55; page 56
+- Note: PDF page count: 56. Text was extracted for inspection only.
+
+### Security_Reports.zip!Security_Reports/Fortify/ADG-Etisalat-Channel-Android.pdf
+
+- Format: pdf
+- Role: release-document
+- Size: 160959 bytes
+- SHA-256: `74c2121e0a6fc0362f3fd0a04db71d5ae8bae34b1c39bc642a685c81054204c9`
+- Editable: no
+- Editable source: none found
+- Inside archive: Security_Reports.zip
+- Labeled fields:
+  - page 3: Version = SCA: Results Present
+  - page 4: Version = 25.3.0.0014
+- Date locations:
+  - `29 Apr 2026` x20: page 2; page 3; page 4; page 5; page 6; page 7
+- Jira locations:
+  - `COMV-9957` x1: page 4
+- Note: PDF page count: 21. Text was extracted for inspection only.
+
+### Security_Reports.zip!Security_Reports/Fortify/ADG-Etisalat-Channel-iOS.pdf
+
+- Format: pdf
+- Role: release-document
+- Size: 1007883 bytes
+- SHA-256: `97d3e495c859b80b2f22b03fc9c76951daaf2823b0078cd93ccbf583e6bb9f40`
+- Editable: no
+- Editable source: none found
+- Inside archive: Security_Reports.zip
+- Labeled fields:
+  - page 3: Version = SCA: Results Present
+  - page 4: Version = 25.3.0.0014
+- Date locations:
+  - `29 Apr 2026` x229: page 2; page 3; page 4; page 5; page 6; page 7
+- Jira locations:
+  - `COMV-10055` x1: page 4
+- Note: PDF page count: 230. Text was extracted for inspection only.
+
+### Security_Reports.zip!Security_Reports/Mobsf/ADG_MobSF_etisalat_android_channel.pdf
+
+- Format: pdf
+- Role: supporting-report
+- Size: 272905 bytes
+- SHA-256: `51d90c368a142cc0bee292e711336feb83eabc51a6d85cb5065b9508c851d491`
+- Editable: no
+- Editable source: none found
+- Inside archive: Security_Reports.zip
+- Version locations:
+  - `v4.5.0` x1: page 54
+- Date locations:
+  - `April 29, 2026` x1: page 2
+  - `2020-06-27` x1: page 4
+  - `2045-06-21` x1: page 4
+  - `2026-04-29` x6: page 49; page 50; page 51; page 52; page 53; page 54
+- Note: PDF page count: 54. Text was extracted for inspection only.
+
+### Security_Reports.zip!Security_Reports/Mobsf/ADG_MobSF_etisalat_ios_channel.pdf
+
+- Format: pdf
+- Role: supporting-report
+- Size: 329413 bytes
+- SHA-256: `3a00cbedaa22d7669ac8dcf4d137284cfcdecfe430a71b3b686b61f18d9774cc`
+- Editable: no
+- Editable source: none found
+- Inside archive: Security_Reports.zip
+- Labeled fields:
+  - page 3: Version = Version:
+  - page 3: Version = Platform Version:
+  - page 3: Version = Min OS Version:
+- Version locations:
+  - `v4.5.0` x1: page 56
+- Date locations:
+  - `April 29, 2026` x1: page 1
+  - `2026-04-29` x4: page 53; page 54; page 55; page 56
+- Note: PDF page count: 56. Text was extracted for inspection only.
+
+### Software_Release_Notes_vX.10.0.314.4.0.docx
+
+- Format: docx
+- Role: release-document
+- Size: 221373 bytes
+- SHA-256: `c2634bf1e4218dc9790f0e43249f49d73be77bec30615efb69ab460735a300b0`
+- Editable: yes
+- Editable source: Software_Release_Notes_vX.10.0.314.4.0.docx
+- Page setup:
+  - Section 1: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.0, right 1.0
+  - Section 2: 8.269 x 11.694 in; margins top 1.062, bottom 1.0, left 1.0, right 1.0
+  - Section 3: 8.269 x 11.694 in; margins top 1.0, bottom 1.0, left 1.25, right 1.25
+- Footers:
+  - section 1 footer: Issue No.: A, Date: 16/09/10 Confidential
+  - section 1 footer: Rev. No.: 04, Date: 24/02/20 Form Id.:SWSRNF00
+  - section 2 footer: Issue No.: A, Date: 16/09/10 Confidential
+  - section 2 footer: Rev. No.: 04, Date: 24/02/20 Form Id.:SWSRNF00
+  - section 3 footer: Issue No.: A, Date: 16/09/10 Confidential
+  - section 3 footer: Rev. No.: 04, Date: 24/02/20 Form Id.:SWSRNF00
+  - section 3 first footer: Issue No.: A, Date: 16/09/10 Confidential
+  - section 3 first footer: Rev. No.: 04, Date: 24/02/20 Form Id.:SWSRNF00
+- Headings:
+  - body paragraph 37 [Heading 1]: 1. Introduction
+  - body paragraph 41 [Heading 1]: 2. Changes in this Release
+  - body paragraph 43 [Heading 2]: New Features / Functionalities/APIs Added
+  - body paragraph 53 [Heading 2]: Existing Features/Functionalities Modified
+  - body paragraph 63 [Heading 2]: Deprecated Features
+  - body paragraph 65 [Heading 2]: Out of Scope Features
+  - body paragraph 68 [Heading 2]: Defects fixed in this Release.
+  - body paragraph 70 [Heading 2]: Technical Changes in this release
+  - body paragraph 72 [Heading 1]: 3. Prerequisites for this Release to Operate Successfully
+  - body paragraph 74 [Heading 2]: 3.1 Prerequisite Hardware for this Release to Operate Successfully
+  - body paragraph 77 [Heading 2]: 3.2 Prerequisite Software and the Components for this Release to Operate Successfully –
+  - body paragraph 93 [Heading 1]: 4. Open Issues & Known Issues
+  - body paragraph 95 [Heading 2]: 4.1 Open issues
+  - body paragraph 97 [Heading 2]: 4.2 Known issues
+  - body paragraph 100 [Heading 1]: 5. Software File Names – To be updated by Architect/DevOps after release completion
+  - body paragraph 118 [Heading 1]: 6. Help on this Release
+- Change-related sections:
+  - body paragraph 68: Defects fixed in this Release.
+  - body paragraph 93: 4. Open Issues & Known Issues
+  - body paragraph 97: 4.2 Known issues
+- Version locations:
+  - `10.0.314.4.0` x7: body paragraph 38; body paragraph 111; body paragraph 112; body table 1 R2C1; body table 1 R2C3; text box 3
+  - `VX.10.0.314.3.0` x1: body table 1 R3C1
+  - `10.0.314.3.0` x1: body table 1 R3C3
+  - `VX.10.0.314.2.0` x1: body table 1 R4C1
+  - `10.0.314.2.0` x1: body table 1 R4C3
+  - `VX.10.0.314.1.41` x1: body table 1 R5C1
+  - `VX.10.0.314.1.40` x1: body table 1 R6C1
+  - `VX.10.0.314.1.39` x1: body table 1 R7C1
+  - `VX.10.0.314.1.38` x1: body table 1 R8C1
+  - `VX.10.0.314.1.37` x1: body table 1 R9C1
+  - `VX.10.0.314.1.36` x1: body table 1 R10C1
+  - `VX.10.0.314.1.35` x1: body table 1 R11C1
+  - `VX.10.0.314.1.34` x1: body table 1 R12C1
+  - `VX.10.0.314.1.33` x1: body table 1 R13C1
+  - `VX.10.0.314.1.32` x1: body table 1 R14C1
+  - `VX.10.0.314.1.31` x1: body table 1 R15C1
+  - `VX.10.0.314.1.30` x1: body table 1 R16C1
+  - `VX.10.0.314.1.29` x1: body table 1 R17C1
+  - `VX.10.0.314.1.28` x1: body table 1 R18C1
+  - `VX.10.0.314.1.27` x1: body table 1 R19C1
+  - `VX.10.0.314.1.26` x1: body table 1 R20C1
+  - `VX.10.0.314.1.25` x1: body table 1 R21C1
+  - `VX.10.0.314.1.24` x1: body table 1 R22C1
+  - `VX.10.0.314.1.23` x1: body table 1 R23C1
+  - `VX.10.0.314.1.22` x1: body table 1 R24C1
+  - `VX.10.0.314.1.21` x1: body table 1 R25C1
+  - `VX.10.0.314.1.20` x1: body table 1 R26C1
+  - `VX.10.0.314.1.19` x1: body table 1 R27C1
+  - `VX.10.0.314.1.18` x1: body table 1 R28C1
+  - `VX.10.0.314.1.17` x1: body table 1 R29C1
+  - `VX.10.0.314.1.16` x1: body table 1 R30C1
+  - `VX.10.0.314.1.15` x1: body table 1 R31C1
+  - `VX.10.0.314.1.14` x1: body table 1 R32C1
+  - `VX.10.0.314.1.13` x1: body table 1 R33C1
+  - `VX.10.0.314.1.12` x1: body table 1 R34C1
+  - `VX.10.0.314.1.11` x1: body table 1 R35C1
+  - `VX.10.0.314.1.10` x1: body table 1 R36C1
+  - `VX.10.0.314.1.9` x1: body table 1 R37C1
+  - `VX.10.0.314.1.8` x1: body table 1 R38C1
+  - `VX.10.0.314.1.7` x1: body table 1 R39C1
+- Date locations:
+  - `16/09/10` x4: section 1 footer paragraph 1; section 2 footer paragraph 1; section 3 footer paragraph 1; section 3 first footer paragraph 1
+  - `24/02/20` x4: section 1 footer paragraph 2; section 2 footer paragraph 2; section 3 footer paragraph 2; section 3 first footer paragraph 2
+  - `29-04-2026` x2: body paragraph 38; body table 1 R2C2
+  - `13-02-2026` x1: body table 1 R3C2
+  - `11-04-2025` x1: body table 1 R4C2
+  - `24-01-2026` x1: body table 1 R5C2
+  - `24-11-2025` x1: body table 1 R6C2
+  - `21-11-2025` x1: body table 1 R7C2
+  - `07-11-2025` x1: body table 1 R8C2
+  - `04-11-2025` x1: body table 1 R9C2
+  - `29-10-2025` x1: body table 1 R10C2
+  - `22-10-2025` x1: body table 1 R11C2
+  - `16-10-2025` x1: body table 1 R12C2
+  - `13-10-2025` x1: body table 1 R13C2
+  - `07-10-2025` x1: body table 1 R14C2
+  - `22-09-2025` x1: body table 1 R15C2
+  - `18-09-2025` x1: body table 1 R16C2
+  - `16-09-2025` x1: body table 1 R17C2
+  - `14-09-2025` x1: body table 1 R18C2
+  - `09-09-2025` x1: body table 1 R19C2
+  - `04-09-2025` x1: body table 1 R20C2
+  - `03-09-2025` x1: body table 1 R21C2
+  - `06-08-2025` x1: body table 1 R22C2
+  - `03-08-2025` x1: body table 1 R23C2
+  - `31-07-2025` x1: body table 1 R24C2
+  - `29-07-2025` x1: body table 1 R25C2
+  - `24-07-2025` x1: body table 1 R26C2
+  - `23-07-2025` x1: body table 1 R27C2
+  - `16-07-2025` x1: body table 1 R28C2
+  - `09-07-2025` x1: body table 1 R29C2
+  - `01-07-2025` x1: body table 1 R30C2
+  - `24-06-2025` x1: body table 1 R31C2
+  - `18-06-2025` x1: body table 1 R32C2
+  - `11-06-2025` x1: body table 1 R33C2
+  - `26-05-2025` x1: body table 1 R34C2
+  - `21-05-2025` x1: body table 1 R35C2
+  - `19-05-2025` x1: body table 1 R36C2
+  - `05-05-2025` x1: body table 1 R37C2
+  - `03-05-2025` x1: body table 1 R38C2
+  - `27-04-2025` x1: body table 1 R39C2
+- Jira locations:
+  - `DFSL3-29541` x1: body table 1 R5C3
+  - `DFSL3-29003` x1: body table 1 R5C3
+  - `DFSL3-29002` x1: body table 1 R5C3
+  - `DFSL3-27555` x1: body table 1 R6C3
+  - `DFSL3-25870` x1: body table 1 R7C3
+  - `DFSL3-26487` x1: body table 1 R7C3
+  - `DFSL3-27618` x1: body table 1 R8C3
+  - `DFSL3-27619` x1: body table 1 R8C3
+  - `DFSL3-26466` x1: body table 1 R10C3
+  - `DFSL3-25026` x1: body table 1 R11C3
+  - `DFSL3-27341` x1: body table 1 R11C3
+  - `DFSL3-26284` x1: body table 1 R12C3
+  - `DFSL3-26489` x1: body table 1 R13C3
+  - `DFSL3-26674` x1: body table 1 R14C3
+  - `DFSL3-26675` x1: body table 1 R14C3
+  - `DFSL3-26055` x1: body table 1 R15C3
+  - `DFSL3-26222` x1: body table 1 R16C3
+  - `DFSL3-26224` x1: body table 1 R16C3
+  - `DFSL3-26225` x1: body table 1 R16C3
+  - `DFSL3-24237` x1: body table 1 R17C3
+  - `DFSL3-26135` x1: body table 1 R18C3
+  - `DFSL3-26032` x1: body table 1 R19C3
+  - `DFSL3-25253` x1: body table 1 R20C3
+  - `DFSL3-25825` x1: body table 1 R20C3
+  - `DFSL3-23806` x1: body table 1 R21C3
+  - `DFSL3-25252` x1: body table 1 R21C3
+  - `DFSL3-24467` x1: body table 1 R22C3
+  - `DFSL3-24616` x1: body table 1 R22C3
+  - `DFSL3-24542` x1: body table 1 R23C3
+  - `DFSL3-24543` x1: body table 1 R23C3
+  - `DFSL3-24541` x1: body table 1 R23C3
+  - `DFSL3-20686` x1: body table 1 R24C3
+  - `DFSL3-22737` x1: body table 1 R24C3
+  - `DFSL3-22738` x1: body table 1 R24C3
+  - `DFSL3-22739` x1: body table 1 R24C3
+  - `DFSL3-22968` x1: body table 1 R24C3
+  - `DFSL3-23815` x1: body table 1 R25C3
+  - `DFSL3-24333` x1: body table 1 R26C3
+  - `DFSL3-24334` x1: body table 1 R26C3
+  - `DFSL3-24335` x1: body table 1 R26C3
+- Tables:
+  - body table 1: 85 rows x 3 columns (history candidate); header: Release version | Release Date | Description of the release
+    - First rows:
+      - MobiquityPay_vX.10.0.314.4.0 | 29-04-2026 | Mobiquity_vX.10.0.314.4.0
+      - VX.10.0.314.3.0 (Abandoned) | 13-02-2026 | Mobiquity_vX.10.0.314.3.0
+      - VX.10.0.314.2.0 (abandoned) | 11-04-2025 | Mobiquity_vX.10.0.314.2.0
+      - VX.10.0.314.1.41 | 24-01-2026 | DFSL3-29541 | PAYMENT ID NOT AVAILABLE IN THE SYSTEM FOR NEW CREATE USER FOR AG…
+      - VX.10.0.314.1.40 | 24-11-2025 | DFSL3-27555 Enterprise account modification
+    - Versions in table: 10.0.314.4.0, VX.10.0.314.3.0, 10.0.314.3.0, VX.10.0.314.2.0, 10.0.314.2.0, VX.10.0.314.1.41, VX.10.0.314.1.40, VX.10.0.314.1.39, VX.10.0.314.1.38, VX.10.0.314.1.37, VX.10.0.314.1.36, VX.10.0.314.1.35, VX.10.0.314.1.34, VX.10.0.314.1.33, VX.10.0.314.1.32, VX.10.0.314.1.31, VX.10.0.314.1.30, VX.10.0.314.1.29, VX.10.0.314.1.28, VX.10.0.314.1.27
+    - Dates in table: 29-04-2026, 13-02-2026, 11-04-2025, 24-01-2026, 24-11-2025, 21-11-2025, 07-11-2025, 04-11-2025, 29-10-2025, 22-10-2025, 16-10-2025, 13-10-2025, 07-10-2025, 22-09-2025, 18-09-2025, 16-09-2025, 14-09-2025, 09-09-2025, 04-09-2025, 03-09-2025
+    - Last row preview: V4.9.0 | 12/08/2016 | mobiquity® Money 4.9.0
+  - body table 2: 27 rows x 3 columns (table); header: Module | Feature | Sub Feature
+    - Last row preview:  | Logout | 
+  - body table 3: 1 rows x 2 columns (table); header: Software | Installable file names that complete the product.
+  - body table 4: 1 rows x 2 columns (table); header: Software | Docker Tag
+  - body table 5: 2 rows x 2 columns (table); header: IOS SDUI Core app | pvg_channel_fs5.ipa
+    - Last row preview: Android Consumer SDUI app | pvg_channel_fs5.apk
+- Note: Token lists are capped. Omitted extra versions=44, dates=46, Jira keys=29.
+- Note: Opened read-only with python-docx. The file was not saved.
+
+### Software_Release_Notes_vX.10.0.314.4.0.pdf
+
+- Format: pdf
+- Role: release-document
+- Size: 609983 bytes
+- SHA-256: `2cf878b6da16f94e5b4a9562d385f24b5d6fa40db6572305ddaee0392f778794`
+- Editable: no
+- Editable source: Software_Release_Notes_vX.10.0.314.4.0.docx
+- Change-related sections:
+  - page 1: Software Release Notes
+  - page 6: Bug fixing
+  - page 6: V5.3.3_HF1 13-04-2021 UMS Defects and Reports
+  - page 6: V5.3.1 19-03-2021 Bug fixing
+  - page 9: enhancement
+  - page 10: • Balance Enquiry API enhancement to show all required wallet
+  - page 12: 4. Open Issues & Known Issues ........................................................................................................ XVI
+  - page 13: This release note describes MobiquityPay_vX.10.0.314.4.0 released on 29-04-2026.
+  - page 15: 2.5 Defects fixed in this Release.
+  - page 16: 4. Open Issues & Known Issues
+  - page 17: 4.2 Known issues
+- Version locations:
+  - `10.0.314.4.0` x4: page 1; page 3; page 13; page 17
+  - `VX.10.0.314.3.0` x1: page 3
+  - `10.0.314.3.0` x1: page 3
+  - `VX.10.0.314.2.0` x1: page 3
+  - `10.0.314.2.0` x1: page 3
+  - `VX.10.0.314.1.41` x1: page 3
+  - `VX.10.0.314.1.40` x1: page 3
+  - `VX.10.0.314.1.39` x1: page 3
+  - `VX.10.0.314.1.38` x1: page 3
+  - `VX.10.0.314.1.37` x1: page 3
+  - `VX.10.0.314.1.36` x1: page 3
+  - `VX.10.0.314.1.35` x1: page 3
+  - `VX.10.0.314.1.34` x1: page 3
+  - `VX.10.0.314.1.33` x1: page 3
+  - `VX.10.0.314.1.32` x1: page 3
+  - `VX.10.0.314.1.31` x1: page 3
+  - `VX.10.0.314.1.30` x1: page 3
+  - `VX.10.0.314.1.29` x1: page 4
+  - `VX.10.0.314.1.28` x1: page 4
+  - `VX.10.0.314.1.27` x1: page 4
+  - `VX.10.0.314.1.26` x1: page 4
+  - `VX.10.0.314.1.25` x1: page 4
+  - `VX.10.0.314.1.24` x1: page 4
+  - `VX.10.0.314.1.23` x1: page 4
+  - `VX.10.0.314.1.22` x1: page 4
+  - `VX.10.0.314.1.21` x1: page 4
+  - `VX.10.0.314.1.20` x1: page 4
+  - `VX.10.0.314.1.19` x1: page 4
+  - `VX.10.0.314.1.18` x1: page 4
+  - `VX.10.0.314.1.17` x1: page 5
+  - `VX.10.0.314.1.16` x1: page 5
+  - `VX.10.0.314.1.15` x1: page 5
+  - `VX.10.0.314.1.14` x1: page 5
+  - `VX.10.0.314.1.13` x1: page 5
+  - `VX.10.0.314.1.12` x1: page 5
+  - `VX.10.0.314.1.11` x1: page 5
+  - `VX.10.0.314.1.10` x1: page 5
+  - `VX.10.0.314.1.9` x1: page 5
+  - `VX.10.0.314.1.8` x1: page 5
+  - `VX.10.0.314.1.7` x1: page 5
+- Date locations:
+  - `29-04-2026` x2: page 3; page 13
+  - `13-02-2026` x1: page 3
+  - `11-04-2025` x1: page 3
+  - `24-01-2026` x1: page 3
+  - `24-11-2025` x1: page 3
+  - `21-11-2025` x1: page 3
+  - `07-11-2025` x1: page 3
+  - `04-11-2025` x1: page 3
+  - `29-10-2025` x1: page 3
+  - `22-10-2025` x1: page 3
+  - `16-10-2025` x1: page 3
+  - `13-10-2025` x1: page 3
+  - `07-10-2025` x1: page 3
+  - `22-09-2025` x1: page 3
+  - `18-09-2025` x1: page 3
+  - `16/09/10` x13: page 4; page 5; page 6; page 7; page 8; page 9
+  - `24/02/20` x13: page 4; page 5; page 6; page 7; page 8; page 9
+  - `16-09-2025` x1: page 4
+  - `14-09-2025` x1: page 4
+  - `09-09-2025` x1: page 4
+  - `04-09-2025` x1: page 4
+  - `03-09-2025` x1: page 4
+  - `06-08-2025` x1: page 4
+  - `03-08-2025` x1: page 4
+  - `31-07-2025` x1: page 4
+  - `29-07-2025` x1: page 4
+  - `24-07-2025` x1: page 4
+  - `23-07-2025` x1: page 4
+  - `16-07-2025` x1: page 4
+  - `09-07-2025` x1: page 5
+  - `01-07-2025` x1: page 5
+  - `24-06-2025` x1: page 5
+  - `18-06-2025` x1: page 5
+  - `11-06-2025` x1: page 5
+  - `26-05-2025` x1: page 5
+  - `21-05-2025` x1: page 5
+  - `19-05-2025` x1: page 5
+  - `05-05-2025` x1: page 5
+  - `03-05-2025` x1: page 5
+  - `27-04-2025` x1: page 5
+- Jira locations:
+  - `DFSL3-29541` x1: page 3
+  - `DFSL3-29003` x1: page 3
+  - `DFSL3-29002` x1: page 3
+  - `DFSL3-27555` x1: page 3
+  - `DFSL3-25870` x1: page 3
+  - `DFSL3-27618` x1: page 3
+  - `DFSL3-27619` x1: page 3
+  - `DFSL3-26466` x1: page 3
+  - `DFSL3-25026` x1: page 3
+  - `DFSL3-27341` x1: page 3
+  - `DFSL3-26284` x1: page 3
+  - `DFSL3-26489` x1: page 3
+  - `DFSL3-26674` x1: page 3
+  - `DFSL3-26675` x1: page 3
+  - `DFSL3-26055` x1: page 3
+  - `DFSL3-26222` x1: page 3
+  - `DFSL3-26224` x1: page 3
+  - `DFSL3-26225` x1: page 4
+  - `DFSL3-24237` x1: page 4
+  - `DFSL3-26135` x1: page 4
+  - `DFSL3-26032` x1: page 4
+  - `DFSL3-25253` x1: page 4
+  - `DFSL3-25825` x1: page 4
+  - `DFSL3-23806` x1: page 4
+  - `DFSL3-25252` x1: page 4
+  - `DFSL3-24467` x1: page 4
+  - `DFSL3-24616` x1: page 4
+  - `DFSL3-24542` x1: page 4
+  - `DFSL3-24543` x1: page 4
+  - `DFSL3-24541` x1: page 4
+  - `DFSL3-20686` x1: page 4
+  - `DFSL3-22737` x1: page 4
+  - `DFSL3-22738` x1: page 4
+  - `DFSL3-22739` x1: page 4
+  - `DFSL3-22968` x1: page 4
+  - `DFSL3-23815` x1: page 4
+  - `DFSL3-24333` x1: page 4
+  - `DFSL3-24334` x1: page 4
+  - `DFSL3-24335` x1: page 4
+  - `DFSL3-24336` x1: page 4
+- Note: PDF page count: 19. Text was extracted for inspection only.
+
+### SpecialInstructionsToCMTeam.txt
+
+- Format: txt
+- Role: release-document
+- Size: 790 bytes
+- SHA-256: `38f1580cd944ce5ebb9e5c288fd8b55538b4712f82136f10eb1680a9f7e8b91d`
+- Editable: yes
+- Editable source: SpecialInstructionsToCMTeam.txt
+- Labeled fields:
+  - line 10: version = [link]
+- Version locations:
+  - `10.0.314.4.0` x3: line 10; line 26; line 28
+- Note: Read as text. The file was not modified.
+
+### TestCases.zip
+
+- Format: zip
+- Role: archive
+- Size: 559856 bytes
+- SHA-256: `603f54df637bce2ad71470fb57b969eef9de55e250544c2eceb2fbdc849056e9`
+- Editable: no
+- Editable source: none found
+- Note: Archive was not extracted into the source folder. Members: csv=2, xlsx=1. Office and text members are inventoried separately.
+
+### TestCases.zip!TestCases/API.csv
+
+- Format: csv
+- Role: release-document
+- Size: 3804847 bytes
+- SHA-256: `2d9ef1c0be42b2881829184c855b204221ba90c8628c0cdbe856821aeea2991e`
+- Editable: yes
+- Editable source: TestCases.zip!TestCases/API.csv
+- Inside archive: TestCases.zip
+- Date locations:
+  - `12/5/2025` x8: line 2; line 26; line 27; line 51; line 52; line 75
+  - `12/7/2025` x217: line 2; line 27; line 52; line 76; line 101; line 116
+  - `12/12/2025` x2: line 2; line 11645
+  - `11/11/2025` x43: line 101; line 115; line 116; line 131; line 132; line 147
+  - `11/10/2025` x6: line 353; line 361; line 362; line 370; line 371; line 379
+  - `11/7/2025` x44: line 380; line 388; line 389; line 397; line 398; line 406
+  - `10/29/2025` x280: line 585; line 593; line 594; line 602; line 603; line 614
+  - `10/28/2025` x1127: line 991; line 1004; line 1005; line 1016; line 1017; line 1038
+  - `12/02/2024` x2: line 7082; line 8209
+  - `10/17/2025` x36: line 9815; line 9824; line 9826; line 9835; line 9837; line 9845
+  - `10/16/2025` x56: line 9994; line 10002; line 10003; line 10011; line 10012; line 10020
+  - `10/7/2025` x30: line 10246; line 10255; line 10256; line 10267; line 10268; line 10277
+  - `9/30/2025` x162: line 10405; line 10413; line 10414; line 10422; line 10423; line 10431
+  - `10/8/2025` x156: line 10558; line 10569; line 10580; line 10591; line 10602; line 10613
+  - `11/27/2025` x1: line 10822
+  - `10/1/2025` x1: line 10855
+  - `10/15/2025` x11: line 11138; line 11147; line 11156; line 11165; line 11174; line 11183
+  - `9/29/2025` x35: line 11229; line 11240; line 11251; line 11262; line 11273; line 11284
+  - `9/26/2025` x44: line 11372; line 11384; line 11385; line 11397; line 11398; line 11410
+  - `9/24/2025` x46: line 11658; line 11667; line 11668; line 11678; line 11679; line 11688
+  - `9/5/2025` x31: line 11941; line 11951; line 11952; line 11963; line 11964; line 11975
+  - `8/29/2025` x16: line 12076; line 12088; line 12089; line 12101; line 12102; line 12115
+  - `8/13/2025` x69: line 12183; line 12191; line 12192; line 12200; line 12201; line 12209
+  - `8/8/2025` x52: line 12593; line 12601; line 12602; line 12618; line 12619; line 12627
+  - `9/4/2025` x26: line 12593; line 12602; line 12619; line 12628; line 12637; line 12646
+  - `8/5/2025` x31: line 12837; line 12852; line 12867; line 12879; line 12891; line 12901
+  - `9/19/2025` x31: line 12851; line 12866; line 12878; line 12890; line 12900; line 12910
+  - `7/31/2025` x18: line 13258; line 13266; line 13267; line 13275; line 13276; line 13284
+  - `7/30/2025` x36: line 13339; line 13347; line 13348; line 13356; line 13357; line 13365
+  - `7/29/2025` x224: line 13501; line 13509; line 13510; line 13518; line 13519; line 13527
+  - `8/4/2025` x4: line 13501; line 13510; line 13519; line 13528
+  - `7/28/2025` x63: line 14524; line 14534; line 14535; line 14546; line 14547; line 14558
+  - `7/27/2025` x42: line 14697; line 14705; line 14706; line 14714; line 14715; line 14723
+  - `7/26/2025` x138: line 14886; line 14894; line 14895; line 14903; line 14904; line 14912
+  - `7/25/2025` x11: line 15507; line 15518; line 15529; line 15540; line 15551; line 15562
+  - `7/22/2025` x19: line 15628; line 15639; line 15650; line 15661; line 15672; line 15683
+  - `7/16/2025` x48: line 15837; line 15845; line 15846; line 15854; line 15855; line 15863
+  - `7/10/2025` x48: line 16053; line 16061; line 16062; line 16070; line 16071; line 16079
+  - `7/8/2025` x3: line 16269; line 16280; line 16291
+- Jira locations:
+  - `MON-125103` x1: line 2
+  - `MON-123481` x4: line 2; line 27; line 52; line 76
+  - `PVGA-102` x375: line 2; line 27; line 52; line 76; line 101; line 116
+  - `MON-125102` x1: line 27
+  - `MON-125101` x1: line 52
+  - `MON-125100` x1: line 76
+  - `MON-123418` x1: line 101
+  - `MON-122899` x9: line 101; line 116; line 132; line 148; line 164; line 180
+  - `MON-123417` x1: line 116
+  - `MON-123416` x1: line 132
+  - `MON-123414` x1: line 148
+  - `MON-123413` x1: line 164
+  - `MON-123412` x1: line 180
+  - `MON-123410` x1: line 196
+  - `MON-123409` x1: line 211
+  - `MON-123408` x1: line 228
+  - `MON-123406` x2: line 245; line 398
+  - `MON-123299` x5: line 245; line 290; line 353; line 380; line 398
+  - `MON-123405` x1: line 254
+  - `MON-123298` x1: line 254
+  - `MON-123404` x1: line 263
+  - `MON-123297` x1: line 263
+  - `MON-123403` x1: line 272
+  - `MON-123296` x4: line 272; line 299; line 362; line 389
+  - `MON-123402` x1: line 281
+  - `MON-123295` x4: line 281; line 308; line 371; line 398
+  - `MON-123400` x2: line 290; line 398
+  - `MON-123399` x1: line 299
+  - `MON-123398` x1: line 308
+  - `MON-123388` x1: line 317
+  - `MON-122990` x4: line 317; line 326; line 335; line 344
+  - `MON-123387` x1: line 326
+  - `MON-123386` x1: line 335
+  - `MON-123385` x1: line 344
+  - `MON-123334` x2: line 353; line 398
+  - `MON-123333` x1: line 362
+  - `MON-123332` x1: line 371
+  - `MON-123301` x2: line 380; line 398
+  - `MON-123300` x1: line 389
+  - `MON-123268` x2: line 407; line 567
+- Note: Read as text. The file was not modified.
+
+### TestCases.zip!TestCases/Mobile.xlsx
+
+- Format: xlsx
+- Role: release-document
+- Size: 308818 bytes
+- SHA-256: `9f90c9bc0927bfeb659e0564160b83f33800279c5e86ccd864e223128bac3077`
+- Editable: yes
+- Editable source: TestCases.zip!TestCases/Mobile.xlsx
+- Inside archive: TestCases.zip
+- Change-related sections:
+  - sheet Receieve Payment R2C4: Defect
+  - sheet Receieve Payment R2C7: Defect
+  - sheet Receieve Payment R2C10: Defect
+  - sheet Receieve Payment R2C13: Defect
+  - sheet TransferStockNew R2C4: Defect Id
+  - sheet Login R1C10: DEfect
+  - sheet App Version R1C15: DEfect
+  - sheet Standing Instruction R1C9: Defects
+  - sheet Account  R1C9: Consumer Defect list
+  - sheet Account  R1C12: Channel defect list
+- Version locations:
+  - `v4.3.1` x1: sheet App Version R2C9
+- Jira locations:
+  - `MON-121476` x1: sheet Recall Stock R3C11
+  - `MON-121480` x1: sheet Recall Stock R6C11
+  - `SDUI-1209` x1: sheet AddGroup R2C9
+  - `SDUI-1152` x1: sheet AddGroup R3C9
+  - `SDUI-1062` x1: sheet AddGroup R4C9
+  - `SDUI-1038` x1: sheet AddGroup R5C9
+  - `SDUI-1317` x1: sheet AddGroup R6C9
+  - `MON-104134` x1: sheet AddGroup R7C9
+  - `SDUI-1120` x1: sheet DeleteGroup R2C13
+  - `SDUI-1178` x1: sheet DeleteGroup R3C13
+  - `SDUI-1119` x1: sheet DeleteGroup R4C13
+  - `MON-121930` x1: sheet Standing Instruction R28C9
+  - `MON-121595` x6: sheet Account R2C9; sheet Account R2C12; sheet Account R21C9; sheet Account R21C12; sheet Account R23C9; sheet Account R23C12
+  - `MON-121664` x1: sheet Account R11C11
+  - `MON-121594` x32: sheet Account R22C9; sheet Account R22C12; sheet Account R26C9; sheet Account R26C12; sheet Account R29C9; sheet Account R29C12
+  - `MON-121603` x6: sheet Account R30C9; sheet Account R30C12; sheet Account R31C9; sheet Account R31C12; sheet Account R32C9; sheet Account R32C12
+  - `MON-121665` x2: sheet Account R53C9; sheet Account R53C12
+  - `MON-121705` x2: sheet Account R54C9; sheet Account R54C12
+  - `MON-121710` x2: sheet Account R55C9; sheet Account R55C12
+  - `MON-122652` x1: sheet Account R56C15
+  - `MON-122696` x1: sheet Account R57C15
+  - `MON-122702` x1: sheet Account R58C15
+  - `MON-122705` x1: sheet Account R59C15
+- Tables:
+  - sheet Receieve Payment: 49 rows x 15 columns (table); header: S.No | Test Scenario | Android |  |  | iOS |  | 
+    - Last row preview: 47 | Verify that on transaction page, Go to home button should be displayed and when… | Pass |  |  |  |  | 
+  - sheet SendMoney: 111 rows x 11 columns (table); header: TC_ID | Feature Name | Test Case Description | Pre-Condition | Steps | Expected Result | Test Polarity | iOS Status
+    - Last row preview: [omitted]
+  - sheet SendMoneyReversal: 5 rows x 10 columns (table); header: S.No | Module | Description | Prerequsities | Steps to Test | Expected Result | Polarity | Priority
+    - Last row preview: TC_04 | Send money_Reversal | To verify that Receiver should be able to approve/reject the reversal request s… | App must be up and running Customer should be regsitered in the system Reversal… | 1. Login to app as receiver 2. Click on pending transactions 2. Click on approv… | Receiver should be able to approve/reject the reversal request successfully | Positive | Medium
+  - sheet TransferStockNew: 63 rows x 6 columns (table); header:  |  | Android |  |  | 
+    - Last row preview: 61 | Verify that proper error should be displayed if payee is barred as Payee or both | Pass |  |  | Pass
+  - sheet Registration: 85 rows x 14 columns (table); header: Sl No. | Accounts | Module Name | Test Case Description | Pre-Requisistes | Steps to Execute | Expected Result | Test Polarity
+    - Last row preview: [omitted]
+  - sheet Login: 45 rows x 10 columns (table); header: TC_ID | Project | Module Name | Test Case Description | Steps | Pre-Condition | Expected Result | Status
+    - Last row preview: [omitted]
+  - sheet Assisted registration: 72 rows x 10 columns (table); header: Sl No. | Module Name | Test Case Description | Pre-Requisistes | Steps to Execute | Expected Result | Test Polarity | Android Status
+    - Last row preview: 73 | Assisted Registration | To verify the authorized user is shown near groups after successful registration | User need to approve the request from portal | 1.login to app 2.perform authorized user registration | Created Authorized user is shown near the group which user have selected |  | PASS
+  - sheet Assisted KYC: 32 rows x 10 columns (table); header: TC_ID | Description | Pre-Conditions | Steps | Expected Result | IOS STATUS | IOS ISSUES | Android status
+    - Last row preview: TC_31 | To verify Channel user should be restricted to proceed with KYC upgradation fro… |  |  | The validation pop up "Unable to create workflow record as same record is alrea… | PASS |  | PASS
+  - sheet MON-103087|Lock&Unlock: 81 rows x 21 columns (table); header: TC Id | Summary | Custom field (Initiated By) | Description | Custom field (Prerequisite) | Custom field (Test Steps) | Custom field (Test Data) | Custom field (Expected Test Result)
+    - Last row preview:  | Outgoing Locked (Specific Group) | Unlock via "All Accounts" | Account Groups → All Accounts Unlock | Attempt Unlock | Accounts Already Unlocked pop-up |  | 
+  - sheet Help&Support: 6 rows x 10 columns (table); header: Sl. no. | Module | Description | Prerequsities | Steps to Test | Expected Result | Polarity | Priority
+    - Last row preview: [omitted]
+  - sheet 109716 | MultiTenancy: 19 rows x 12 columns (table); header: TC_ID | Description | Pre-Conditions | Steps | Test Data | Expected Result | iOS_Consumer | iOS_Merchant
+    - Last row preview: [omitted]
+  - sheet CommaSeparatedValue: 10 rows x 8 columns (table); header: Test Case Id | User | Module Name | Test Case Description | Pre-requisite to Execute | Steps to Execute | Expected Result | iOS Status
+    - Last row preview: TC 12 | Mobiquity Channel user | Comma/dot separated values | Verify system shows separator based on currency code and locale code. | API response returns correct currency code and locale code | 1. Make sure the API response provides the correct currency code and locale cod… | The amount displayed on the UI should use the correct separator (comma, dot, or… | PASS
+  - sheet ModuleHistory: 30 rows x 8 columns (table); header: TC_ID | Project | Module Name | Test Case Description | Steps | Pre-Condition | Expected Result | 
+    - Last row preview: TC_54 | Mobiquity Pay SDUI | History | To verify that user is able the see the history successfully |  | Login>History | User should be able to see the history successfully. | Pass
+  - sheet Transfer Stock: 43 rows x 13 columns (history candidate); header: TC_ID | Project | Product Version | Release | Module Name | Test Case Description | Steps | Pre-Condition
+    - First rows:
+      - TC_01 | Mobiquity Pay SDUI |  | 
+      - TC_02 | Mobiquity Pay SDUI |  | 
+      - TC_03 | Mobiquity Pay SDUI |  | 
+      - TC_04 | Mobiquity Pay SDUI |  | 
+      - TC_05 | Mobiquity Pay SDUI |  | 
+    - Last row preview: TC_42 | Mobiquity Pay SDUI |  |  | Transfer stock | To verify that after scan the receiver's QR code user will be able to transfer … |  | 1.Open the application 2.Go to the transfer stock 3.Click on transfer stock 4.A…
+  - sheet Pending Requests: 16 rows x 10 columns (history candidate); header: TC_ID | Project | Product Version | Release | Module Name | Test Case Description | Steps | Pre-Condition
+    - First rows:
+      - TC_01 | Mobiquity Pay SDUI |  | 
+      - TC_02 | Mobiquity Pay SDUI |  | 
+      - TC_03 | Mobiquity Pay SDUI |  | 
+      - TC_04 | Mobiquity Pay SDUI |  | 
+      - TC_05 | Mobiquity Pay SDUI |  | 
+    - Last row preview: [omitted]
+  - sheet Inter Wallet Transfer: 14 rows x 10 columns (history candidate); header: TC_ID | Project | Product Version | Release | Module Name | Test Case Description | Steps | Pre-Condition
+    - First rows:
+      - TC_01 | Mobiquity Pay SDUI |  | 
+      - TC_02 | Mobiquity Pay SDUI |  | 
+      - TC_03 | Mobiquity Pay SDUI |  | 
+      - TC_04 | Mobiquity Pay SDUI |  | 
+      - TC_05 | Mobiquity Pay SDUI |  | 
+    - Last row preview: [omitted]
+  - sheet Fund and Pay: 27 rows x 12 columns (history candidate); header: TC_ID | Project | Product Version | Release | Module Name | Test Case Description |  | Steps
+    - First rows:
+      - TC_01 | Mobiquity Pay SDUI |  | 
+      - TC_02 | Mobiquity Pay SDUI |  | 
+      - TC_03 | Mobiquity Pay SDUI |  | 
+      - TC_04 | Mobiquity Pay SDUI |  | 
+      - TC_05 | Mobiquity Pay SDUI |  | 
+    - Last row preview: TC_26 | Mobiquity Pay SDUI |  |  | Add and Pay | Verify the notification after a succesfull tranasction | Pass | 1. Initiate a transaction 2. Select an account with insufficient balance 3. Tap…
+  - sheet Login with other user: 11 rows x 10 columns (table); header: Sl. no. | Module | Description | Prerequsities | Steps to Test | Expected Result | Polarity | Priority
+    - Last row preview: [omitted]
+  - sheet AddCoUser: 75 rows x 11 columns (table); header: Sl No. | Accounts | Module Name | Test Case Description | Steps | Pre-Condition | Expected Result | iOS Satus
+    - Last row preview: TC_76 | Mobiquity_SDUI | Add authorize user | To verify that in the Group screen, user is able to see the newly added co-user | In the Group screen, check that the new user is added or not | User should be logged in User should have started the Group Creation flow | In the Group screen, user is able to see the newly added co-user | PASS
+  - sheet EditCoUser: 34 rows x 11 columns (table); header: TCID | Project | ModuleName | Test Case Description | Steps | Pre-Condition | Expected Result | iOS Satus
+    - Last row preview: TC_35 | Mobiquity_SDUI | Edit Authorize User | To verify user is able to view the documents |  |  |  | PASS
+  - sheet RemoveCoUser: 17 rows x 10 columns (table); header: TC_ID | Project | Test Case Category | Test Case Description | Steps | Pre-Condition | Expected Result | iOS Satus
+    - Last row preview: TC_16 | Mobiquity Pay UMS 2.0 | Smoke | To verify that the removed co-user is not visible in the Group Details of the p… | 1. Login into the app 2. Click on the three lines at the top left corner in Hom… | User should be logged in User should have started the Operator Removal flow | The removed co-user is not visible in the Group Details of the particular Group | PASS
+  - sheet GroupPaymentHandle: 36 rows x 9 columns (table); header: TCID | Project | ModuleName | Test Case Description | Steps | Pre-Condition | Expected Result | 
+    - Last row preview: TC_35 | Mobiquity_SDUI | PaymentHandle | To verify that when the user clicks on Cancel button, the Payment ID is not rem… | 1. Login into the app 2. Click on the three lines at the top left corner in Hom… | User should be logged in User should have Groups created | When the user clicks on Cancel button, the Payment ID is not removed | PASS
+  - sheet Recall Stock: 51 rows x 13 columns (history candidate); header: TC_ID | Project | Product Version | Release | Module Name | Test Case Description | Steps | Pre-Condition
+    - First rows:
+      - TC_01 | Mobiquity Pay SDUI |  | 
+      - TC_02 | Mobiquity Pay SDUI |  | 
+      - TC_03 | Mobiquity Pay SDUI |  | 
+      - TC_04 | Mobiquity Pay SDUI |  | 
+      - TC_05 | Mobiquity Pay SDUI |  | 
+    - Last row preview: TC_50 |  |  |  | RecallStock7 | Verify another transaction functionality |  | 
+  - sheet Home: 7 rows x 13 columns (history candidate); header: TC_ID | Project | Product Version | Release | Module Name | Test Case Description | Android Consumer App | iOS Consumer App
+    - First rows:
+      - TC_03 | Mobiquity Pay SDUI |  | 
+      - TC_04 | Mobiquity Pay SDUI |  | 
+      - TC_05 | Mobiquity Pay SDUI |  | 
+      - TC_06 | Mobiquity Pay SDUI |  | 
+      - TC_07 | Mobiquity Pay SDUI |  | 
+    - Last row preview: TC_08 | Mobiquity Pay SDUI |  |  | Home | Verify that all interactive elements are accessible via keyboard navigation | Pass | Pass
+  - sheet MerchantLocator: 9 rows x 21 columns (table); header: TC Id | Summary | Initiated By | Description | Prerequisite | Test Steps | Test Data | Expected Result
+    - Last row preview: TC_010 | Validate registered merchants with lat/long are shown as markers on map | Customer | Verify map shows markers for merchants with coordinates | Map enabled; merchant data has lat/long | 1. Open app2. Go to Merchant Locator3. Observe markers on map | Valid merchant | Map displays all merchants with lat/long as markers
+- Note: Sheet 'Receieve Payment' has 5 merged range(s).
+- Note: Sheet 'MON-103087|Lock&Unlock' has 3 merged range(s).
+- Note: Opened read-only with openpyxl. The workbook was not saved.
+
+### TestCases.zip!TestCases/WEB.csv
+
+- Format: csv
+- Role: release-document
+- Size: 3633395 bytes
+- SHA-256: `88bafd2873b5bfe6a147ddf9e5e32941d55bda011bd5bbdf01755fbf72feee1f`
+- Editable: yes
+- Editable source: TestCases.zip!TestCases/WEB.csv
+- Inside archive: TestCases.zip
+- Date locations:
+  - `12/11/2025` x440: line 2; line 13; line 14; line 25; line 26; line 37
+  - `12/12/2025` x1: line 2
+  - `11/19/2025` x486: line 3086; line 3108; line 3109; line 3130; line 3131; line 3153
+  - `11/12/2025` x458: line 6852; line 6863; line 6864; line 6875; line 6876; line 6887
+  - `12/7/2025` x195: line 6852; line 6864; line 6876; line 6888; line 6900; line 6912
+  - `11/20/2025` x1: line 9804
+  - `11/6/2025` x62: line 9825; line 9840; line 9841; line 9855; line 9856; line 9874
+  - `10/29/2025` x100: line 10323; line 10332; line 10333; line 10341; line 10342; line 10351
+  - `10/28/2025` x79: line 10849; line 10859; line 10860; line 10870; line 10871; line 10881
+  - `12/5/2025` x22: line 11080; line 11094; line 11095; line 11108; line 11109; line 11123
+  - `10/17/2025` x2: line 11247; line 11256
+  - `10/6/2025` x22: line 11257; line 11269; line 11270; line 11282; line 11283; line 11313
+  - `10/1/2025` x47: line 11440; line 11483; line 11484; line 11502; line 11503; line 11518
+  - `10/31/2025` x14: line 11768; line 11782; line 11792; line 11808; line 11822; line 11837
+  - `9/26/2025` x17: line 11992; line 12005; line 12018; line 12031; line 12044; line 12057
+  - `10/15/2025` x34: line 11992; line 12004; line 12005; line 12017; line 12018; line 12030
+  - `9/15/2025` x173: line 12229; line 12243; line 12244; line 12258; line 12259; line 12273
+  - `9/16/2025` x86: line 12229; line 12244; line 12259; line 12274; line 12289; line 12304
+  - `9/4/2025` x76: line 13531; line 13542; line 13543; line 13554; line 13555; line 13566
+  - `8/13/2025` x84: line 13987; line 14000; line 14001; line 14014; line 14015; line 14028
+  - `8/11/2025` x70: line 14532; line 14548; line 14549; line 14565; line 14566; line 14582
+  - `10/27/2025` x103: line 14651; line 14661; line 14670; line 14679; line 14688; line 14697
+  - `7/30/2025` x30: line 14906; line 14920; line 14921; line 14935; line 14936; line 14950
+  - `7/25/2025` x26: line 15149; line 15169; line 15170; line 15184; line 15185; line 15199
+  - `7/21/2025` x108: line 15356; line 15368; line 15369; line 15381; line 15382; line 15394
+  - `7/22/2025` x29: line 15356; line 15369; line 15382; line 15395; line 15407; line 15419
+  - `7/18/2025` x26: line 16168; line 16183; line 16184; line 16198; line 16199; line 16214
+  - `12/8/2025` x1: line 16184
+  - `7/9/2025` x52: line 16379; line 16392; line 16393; line 16406; line 16407; line 16420
+  - `8/14/2025` x35: line 16379; line 16393; line 16407; line 16421; line 16435; line 16449
+  - `7/8/2025` x146: line 16751; line 16759; line 16760; line 16768; line 16769; line 16777
+  - `7/23/2025` x16: line 16751; line 16760; line 16769; line 16778; line 16787; line 16796
+  - `7/7/2025` x74: line 17494; line 17504; line 17505; line 17515; line 17516; line 17526
+  - `7/4/2025` x18: line 17901; line 17915; line 17916; line 17930; line 17931; line 17945
+- Jira locations:
+  - `MON-125588` x1: line 2
+  - `MON-125367` x220: line 2; line 14; line 26; line 38; line 50; line 62
+  - `MON-125587` x1: line 14
+  - `MON-125586` x1: line 26
+  - `MON-125585` x1: line 38
+  - `MON-125584` x1: line 50
+  - `MON-125583` x1: line 62
+  - `MON-125582` x1: line 74
+  - `MON-125581` x1: line 86
+  - `MON-125580` x1: line 98
+  - `MON-125579` x1: line 110
+  - `MON-125578` x1: line 122
+  - `MON-125577` x1: line 134
+  - `MON-125576` x1: line 146
+  - `MON-125575` x1: line 158
+  - `MON-125574` x1: line 170
+  - `MON-125573` x1: line 182
+  - `MON-125572` x1: line 194
+  - `MON-125571` x1: line 206
+  - `MON-125570` x1: line 264
+  - `MON-125569` x1: line 328
+  - `MON-125568` x1: line 340
+  - `MON-125567` x1: line 352
+  - `MON-125566` x1: line 364
+  - `MON-125565` x1: line 376
+  - `MON-125564` x1: line 388
+  - `MON-125563` x1: line 400
+  - `MON-125562` x1: line 412
+  - `MON-125561` x1: line 424
+  - `MON-125560` x1: line 436
+  - `MON-125559` x1: line 448
+  - `MON-125558` x1: line 460
+  - `MON-125557` x1: line 472
+  - `MON-125556` x1: line 484
+  - `MON-125555` x1: line 496
+  - `MON-125554` x1: line 508
+  - `MON-125553` x1: line 520
+  - `MON-125552` x1: line 532
+  - `MON-125551` x1: line 544
+  - `MON-125550` x1: line 556
+- Note: Read as text. The file was not modified.
+
+### version.sql
+
+- Format: sql
+- Role: release-document
+- Size: 127 bytes
+- SHA-256: `2a9deb259b8e5d8f8a74c4d3db4207860100947449c75e6ed7c0e9d433f200be`
+- Editable: yes
+- Editable source: version.sql
+- Version locations:
+  - `vX.10.0.314.4.0` x1: line 1
+- Note: Read as text. The file was not modified.
+
+### version_rollback.sql
+
+- Format: sql
+- Role: release-document
+- Size: 67 bytes
+- SHA-256: `90c9b2b02341d141926e45e556eb794287c9082d6130d3dff01c382c6017598f`
+- Editable: yes
+- Editable source: version_rollback.sql
+- Version locations:
+  - `vX.10.0.314.4.0` x1: line 1
+- Note: Read as text. The file was not modified.

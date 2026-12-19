@@ -1,0 +1,96 @@
+{
+  "submit": false,
+  "selects": [
+    {
+      "id": "rfr_source",
+      "label": "RFR Source:",
+      "query": "Jira"
+    },
+    {
+      "id": "product_unit",
+      "label": "Product Unit:",
+      "query": "DFS"
+    },
+    {
+      "id": "project_name",
+      "label": "Project Name:",
+      "query": "JIRA_Muni Telecom",
+      "dependsOn": ["rfr_source", "product_unit"]
+    },
+    {
+      "id": "product_name",
+      "label": "Product:",
+      "query": "Mobiquity"
+    },
+    {
+      "id": "customer",
+      "label": "Customer:",
+      "query": "Muni telecom"
+    },
+    {
+      "id": "location",
+      "label": "Location:",
+      "query": "Equatorial guinea",
+      "dependsOn": ["customer"]
+    },
+    {
+      "id": "manager",
+      "label": "Manager:",
+      "query": "Vikas Kumar Srivastava"
+    },
+    {
+      "id": "srn",
+      "label": "RFR #:",
+      "strategy": "latest-numeric",
+      "dependsOn": ["rfr_source", "product_unit", "project_name"]
+    },
+    {
+      "id": "Delivery_Against",
+      "label": "Delivery Against:",
+      "query": "Production ticket L3"
+    }
+  ],
+  "texts": [
+    {
+      "id": "version",
+      "label": "Version:",
+      "value": "v9023"
+    }
+  ],
+  "textareas": [
+    {
+      "id": "defect_id",
+      "label": "Defects Id(s)",
+      "value": "NA"
+    },
+    {
+      "id": "case_id",
+      "label": "Case Id(s)/SRR(s)",
+      "value": "DFSL3-2324"
+    },
+    {
+      "id": "cr_id",
+      "label": "Change request Id(s)",
+      "value": "NA"
+    },
+    {
+      "id": "purpose",
+      "label": "Purpose of the Delivery",
+      "value": "Delivery against purchase order."
+    }
+  ],
+  "radioValue": "Yes",
+  "radioNames": [
+    "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10",
+    "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20",
+    "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28", "q29", "q30",
+    "q31", "q32", "q33", "q34"
+  ],
+  "checkboxes": [
+    {
+      "name": "declaration",
+      "label": "I confirm that the above review was done & the findings are traceable.",
+      "checked": true
+    }
+  ]
+}

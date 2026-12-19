@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="release-token" content="{{ token }}">
+  <title>Release type · Release Studio</title>
+  <link rel="stylesheet" href="/assets/studio.css"><script type="module" src="/assets/release_type.js"></script>
+</head>
+<body>
+<header class="topbar"><a href="/dashboard" class="brand">comviva<span>.</span></a><span class="divider"></span><span class="product">RELEASE STUDIO</span><span class="session-chip" id="who"></span><button type="button" class="small" id="logout">Sign out</button></header>
+<main class="shell">
+  <section class="hero"><div><p class="eyebrow">ENGINEERING OPERATIONS <span>/</span> RFR</p><h1>Choose a release type<span>.</span></h1><p>Select Major, Minor, Patch, or RCC, then download the last approved documents for this project.</p></div><div class="hero-mark" aria-hidden="true">RFR<span>.</span></div></section>
+  <div class="layout">
+    <aside>
+      <nav aria-label="Release setup"><ol class="steps">
+        <li><a class="step" href="/dashboard"><b>01</b><span>Project<small>Search and select</small></span></a></li>
+        <li><span class="step" aria-current="step"><b>02</b><span>Release type<small>Major, minor, patch, RCC</small></span></span></li>
+      </ol></nav>
+      <div class="aside-note"><span class="eyebrow">SELECTED PROJECT</span><p id="project-name">Loading…</p><a href="/dashboard">← Change project</a></div>
+    </aside>
+    <section class="panel">
+      <div class="section-head"><p class="eyebrow">02 / RELEASE TYPE</p><h2>What are you releasing?</h2><p>The download uses the last DQA Go baseline for this project. Patch and RCC also take later patch or RCC attachments.</p></div>
+      <label>Release type <em>*</em>
+        <select id="release-type" required>
+          <option value="">Select release type</option>
+          <option value="major">Major</option>
+          <option value="minor">Minor</option>
+          <option value="patch">Patch</option>
+          <option value="rcc">RCC</option>
+        </select>
+      </label>
+      <div id="release-banner" class="notice" hidden></div>
+      <div id="issue-list" class="issue-list" hidden></div>
+      <div class="actions">
+        <a class="button" href="/dashboard">Back</a>
+        <button type="button" class="primary" id="download" disabled>Download documents →</button>
+        <a class="button" id="continue" href="/studio" hidden>Continue to release pack →</a>
+      </div>
+      <div id="download-status" class="status" role="status"></div>
+      <ul id="downloaded-files" class="results" hidden></ul>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+  </div>
+  <footer>COMVIVA <span>•</span> RELEASE OPERATIONS</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Install required libraries, then build the release package and PDFs."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+VENV_PYTHON = ROOT / ".venv" / "bin" / "python"
+REQUIREMENTS = ROOT / "requirements.txt"
+MAC_SOFFICE = Path("/Applications/LibreOffice.app/Contents/MacOS/soffice")
+
+
+def _in_project_venv() -> bool:
+    """The venv Python is a symlink, so compare prefixes instead of resolved binaries."""
+    try:
+        return Path(sys.prefix).resolve() == (ROOT / ".venv").resolve()
+    except OSError:
+        return False
+
+
+def install_python() -> None:
+    if not VENV_PYTHON.is_file():
+        subprocess.check_call([sys.executable, "-m", "venv", str(ROOT / ".venv")])
+    print("Working: checking libraries", flush=True)
+    subprocess.check_call(
+        [str(VENV_PYTHON), "-m", "pip", "install", "-q", "--disable-pip-version-check", "-r", str(REQUIREMENTS)]
+    )
+
+
+def install_libreoffice() -> None:
+    if shutil.which("soffice") or MAC_SOFFICE.is_file():
+        return
+    brew = shutil.which("brew")
+    if brew is None:
+        raise SystemExit("LibreOffice is required to create PDFs, and Homebrew was not found.")
+    env = os.environ.copy()
+    env["HOMEBREW_NO_AUTO_UPDATE"] = "1"
+    print("Installing LibreOffice for PDF export.", flush=True)
+    subprocess.check_call([brew, "install", "--cask", "libreoffice"], env=env)
+    if not MAC_SOFFICE.is_file() and shutil.which("soffice") is None:
+        raise SystemExit("LibreOffice was installed, but soffice is still not available.")
+
+
+def main_entry() -> int:
+    if not _in_project_venv():
+        if not VENV_PYTHON.is_file():
+            subprocess.check_call([sys.executable, "-m", "venv", str(ROOT / ".venv")])
+        os.execv(str(VENV_PYTHON), [str(VENV_PYTHON), str(Path(__file__).resolve()), *sys.argv[1:]])
+    install_python()
+    install_libreoffice()
+    if sys.argv[1:] == ["--web"]:
+        os.execv(sys.executable, [sys.executable, str(ROOT / "web_app.py")])
+    sys.path.insert(0, str(ROOT / "src"))
+    from main import main
+
+    return main()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main_entry())

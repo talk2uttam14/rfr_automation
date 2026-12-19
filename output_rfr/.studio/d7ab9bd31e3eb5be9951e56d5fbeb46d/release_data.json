@@ -1,0 +1,62 @@
+{
+  "rfr_no": "RFR-1000",
+  "version_no": "MobiquityPay_vX.9.0.315.7.1",
+  "previous_version": "MobiquityPay_vX.9.0.315.7.0",
+  "release_type": "minor",
+  "release_date": "15-12-2026",
+  "project_name": "Mobiquity",
+  "released_by": "Uttam Kumar Dey",
+  "approved_by": "Vikas",
+  "customer_name": "Ethisalat",
+  "customer_location": "Afganisthan",
+  "purpose_of_delivery": "Agsinst purchase order.",
+  "jira_tickets": [
+    {
+      "id": "ET-6705",
+      "description": "Something changed"
+    }
+  ],
+  "release_builds": [
+    "fs5-ios-ipa"
+  ],
+  "changes_in_this_release": {
+    "new_features": {
+      "features": [
+        {
+          "module": "Login",
+          "feature": "nehi",
+          "submodule": "hoga"
+        }
+      ],
+      "apis": [
+        {
+          "name": "haan bhai",
+          "description": "hai bilkul"
+        }
+      ]
+    },
+    "modified_features": {
+      "features": [
+        {
+          "module": "nehi",
+          "feature": "bilkul nehi",
+          "submodule": "hua"
+        }
+      ],
+      "apis": [
+        {
+          "name": "naa",
+          "description": "not possible"
+        }
+      ]
+    }
+  },
+  "mobile_applications": [
+    {
+      "application": "ios",
+      "file": "fs5-ios-ipa"
+    }
+  ],
+  "approve_sql_version_replacement": false,
+  "filename_overrides": {}
+}

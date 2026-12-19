@@ -1,0 +1,78 @@
+{
+  "submitted": true,
+  "dqaId": "50396",
+  "finalUrl": "https://metric.comviva.com/dqa/process.php",
+  "pageTitle": "DQA",
+  "alertText": "",
+  "evidence": "eam for processing Thank you for submitting the Review.Your Review ID is 50396",
+  "notices": [
+    "Delivery Against popup dismissed with OK. Criteria for Product Ticket(L3) is Release to : GCS Description: -Any release to customer as a Patch against an Incident or Service Request raised by L1 or L2 in Eagle. OK"
+  ],
+  "applied": [
+    {
+      "id": "rfr_source",
+      "label": "RFR Source:",
+      "requested": "Jira",
+      "value": "Jira",
+      "optionLabel": "Jira"
+    },
+    {
+      "id": "product_unit",
+      "label": "Product Unit:",
+      "requested": "DFS",
+      "value": "DFS",
+      "optionLabel": "DFS"
+    },
+    {
+      "id": "project_name",
+      "label": "Project Name:",
+      "requested": "JIRA_Muni Telecom",
+      "value": "JIRA_Muni Telecom",
+      "optionLabel": "JIRA_Muni Telecom"
+    },
+    {
+      "id": "product_name",
+      "label": "Product:",
+      "requested": "Mobiquity",
+      "value": "Mobiquity",
+      "optionLabel": "Mobiquity"
+    },
+    {
+      "id": "customer",
+      "label": "Customer:",
+      "requested": "Muni telecom",
+      "value": "Muni Telecom",
+      "optionLabel": "Muni Telecom"
+    },
+    {
+      "id": "location",
+      "label": "Location:",
+      "requested": "Equatorial guinea",
+      "value": "Equatorial Guinea",
+      "optionLabel": "Equatorial Guinea"
+    },
+    {
+      "id": "manager",
+      "label": "Manager:",
+      "requested": "Vikas Kumar Srivastava",
+      "value": "vikas.srivastava2",
+      "optionLabel": "Vikas Kumar Srivastava(vikas.srivastava2)"
+    },
+    {
+      "id": "srn",
+      "label": "RFR #:",
+      "requested": "latest numeric option",
+      "value": "RFR-5999",
+      "optionLabel": "RFR-5999"
+    },
+    {
+      "id": "Delivery_Against",
+      "label": "Delivery Against:",
+      "requested": "Production ticket L3",
+      "value": "Production Ticket(L3)",
+      "optionLabel": "Production Ticket(L3)"
+    }
+  ],
+  "failures": [],
+  "validationFailures": []
+}

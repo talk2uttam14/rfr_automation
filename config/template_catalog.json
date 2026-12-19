@@ -1,0 +1,19 @@
+{
+  "files": [
+    {"path": "Comviva_OAM_vX.10.0.314.4.0.docx", "role": "oam", "output_base": "Comviva_OAM"},
+    {"path": "DOD_vX.10.0.314.4.0.xlsx", "role": "dod", "output_base": "DOD"},
+    {"path": "FSD.docx", "role": "fsd", "output_base": "FSD"},
+    {"path": "Impact Analysis Document_vX.10.0.324.4.0.xlsx", "role": "impact", "output_base": "Impact_Analysis"},
+    {"path": "Installation_Manuals_vX.10.0.314.4.0", "role": "installation_manuals", "output_base": "Installation_Manual"},
+    {"path": "readme.vX10.0.314.4.0.md", "role": "readme", "output_base": "readme"},
+    {"path": "RTM_vX.10.0.314.4.0.xlsx", "role": "rtm", "output_base": "RTM"},
+    {"path": "Software_Release_Notes_vX.10.0.314.4.0.docx", "role": "release_notes", "output_base": "Software_Release_Notes"},
+    {"path": "SpecialInstructionsToCMTeam.txt", "role": "instructions", "output_base": "SpecialInstructions"},
+    {"path": "version.sql", "role": "version_sql"},
+    {"path": "version_rollback.sql", "role": "rollback_sql"},
+    {"path": "Security_Reports.zip", "role": "supplied_report", "output_base": "Security_Reports"},
+    {"path": "TestCases.zip", "role": "supplied_report", "output_base": "TestCases"},
+    {"path": "Code Coverage Report.zip", "role": "supplied_report", "output_base": "Code_Coverage_Report"},
+    {"path": "Artefacts_vX.10.0.314.4.0.zip", "role": "supplied_report", "output_base": "Artefacts"}
+  ]
+}

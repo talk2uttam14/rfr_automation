@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="release-token" content="{{ token }}">
+  <title>Sign in · Release Studio</title>
+  <link rel="stylesheet" href="/assets/studio.css"><script type="module" src="/assets/login.js"></script>
+</head>
+<body>
+<header class="topbar"><a href="/" class="brand">comviva<span>.</span></a><span class="divider"></span><span class="product">RELEASE STUDIO</span><span class="local"><i></i> Local workspace</span></header>
+<main class="shell">
+  <section class="hero"><div><p class="eyebrow">ENGINEERING OPERATIONS <span>/</span> RFR</p><h1>Sign in to continue<span>.</span></h1><p>Use your Jira email and API token. The token stays in this browser session and is not written to disk.</p></div><div class="hero-mark" aria-hidden="true">RFR<span>.</span></div></section>
+  <section class="panel login-panel">
+    <div class="section-head"><p class="eyebrow">JIRA ACCESS</p><h2>Your account</h2><p>Jira Cloud signs in with email and an API token. The account password is not used and is not stored.</p></div>
+    <form id="login-form">
+      <div class="fields">
+        <label class="wide">Username / Jira email <em>*</em><input name="username" type="email" autocomplete="username" required placeholder="name@comviva.com"></label>
+        <label class="wide">Jira API token <em>*</em><input name="token" type="password" autocomplete="off" required placeholder="Paste the API token"></label>
+      </div>
+      <p class="notice">Create a token at <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener noreferrer">id.atlassian.com</a>. After sign-in you will choose a project and release type, then download the last approved documents.</p>
+      <div class="actions"><button type="submit" class="primary" id="login">Sign in →</button></div>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+  <footer>COMVIVA <span>•</span> RELEASE OPERATIONS</footer>
+</main>
+</body>
+</html>

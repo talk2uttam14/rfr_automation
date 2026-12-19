@@ -1,0 +1,3 @@
+Insert into VERSION (VERSION_NAME, VERSION_TYPE, INSTALLATION_DATE, IS_ROLLBACK) Values ('Mobiquity_X.9.0.315.7.0', 'Minor', SYSDATE,'N');
+
+commit;

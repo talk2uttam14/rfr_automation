@@ -1,0 +1,23 @@
+[project]
+name = "rfr-release"
+version = "0.1.0"
+description = "Local inspection of existing RFR release documents. Phase 1 does not modify documents."
+requires-python = ">=3.9"
+dependencies = [
+  "python-docx",
+  "openpyxl",
+  "python-pptx",
+  "pypdf",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+rfr-release = "rfr_release.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

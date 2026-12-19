@@ -1,0 +1,84 @@
+{
+  "submit": false,
+  "selects": [
+    {
+      "id": "rfr_source",
+      "label": "RFR Source:",
+      "query": "Jira"
+    },
+    {
+      "id": "product_unit",
+      "label": "Product Unit:",
+      "query": "DFS"
+    },
+    {
+      "id": "project_name",
+      "label": "Project Name:",
+      "query": "Mobiquity",
+      "dependsOn": [
+        "rfr_source",
+        "product_unit"
+      ]
+    },
+    {
+      "id": "product_name",
+      "label": "Product:",
+      "query": "Mobiquity"
+    },
+    {
+      "id": "customer",
+      "label": "Customer:",
+      "query": "Ethisalat"
+    },
+    {
+      "id": "location",
+      "label": "Location:",
+      "query": "Afganisthan",
+      "dependsOn": [
+        "customer"
+      ]
+    },
+    {
+      "id": "manager",
+      "label": "Manager:",
+      "query": "Vikas kumar Srivastava"
+    },
+    {
+      "id": "srn",
+      "label": "RFR #:",
+      "dependsOn": [
+        "rfr_source",
+        "product_unit",
+        "project_name"
+      ],
+      "query": "RFR-1000"
+    },
+    {
+      "id": "Delivery_Against",
+      "label": "Delivery Against:",
+      "query": "Purchase Order"
+    }
+  ],
+  "texts": [
+    {
+      "id": "version",
+      "label": "Version",
+      "value": "MobiquityPay_vX.9.0.315.7.1"
+    }
+  ],
+  "textareas": [
+    {
+      "id": "purpose",
+      "label": "Purpose",
+      "value": "Agsinst purchase order."
+    },
+    {
+      "id": "case_id",
+      "label": "case_id",
+      "value": "DFSL3-2456"
+    }
+  ],
+  "radioValue": "Yes",
+  "radioNames": [],
+  "checkboxes": []
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="release-token" content="{{ token }}">
+  <title>Release Studio · Comviva</title>
+  <link rel="stylesheet" href="/assets/studio.css"><script type="module" src="/assets/studio.js"></script>
+</head>
+<body>
+<header class="topbar"><a href="/dashboard" class="brand">comviva<span>.</span></a><span class="divider"></span><span class="product">RELEASE STUDIO</span><a class="button small" href="/dashboard">Projects</a><span class="session-chip" id="who"></span></header>
+<main class="shell">
+  <section class="hero"><div><p class="eyebrow">ENGINEERING OPERATIONS <span>/</span> RFR</p><h1>Prepare a release<span>.</span></h1><p>Collect release evidence, generate the document pack, and link a reviewed DQA ID to Jira.</p></div><div class="hero-mark" aria-hidden="true">RFR<span>.</span></div></section>
+  <div class="layout">
+    <aside><nav aria-label="Release workflow"><ol class="steps">
+      <li><button type="button" class="step" data-step="0" aria-current="step"><b>01</b><span>Release details<small>Identity &amp; ownership</small></span></button></li>
+      <li><button type="button" class="step" data-step="1"><b>02</b><span>What changed<small>Jira, features &amp; builds</small></span></button></li>
+      <li><button type="button" class="step" data-step="2"><b>03</b><span>Documents<small>Checklist &amp; sources</small></span></button></li>
+      <li><button type="button" class="step" data-step="3"><b>04</b><span>Build &amp; review<small>Download and DQA</small></span></button></li>
+    </ol></nav><div class="aside-note"><span class="eyebrow">REFERENCE PACK</span><p>Original files stay untouched. Each build has its own output folder.</p></div></aside>
+    <form id="release-form" novalidate>
+      <section class="panel" data-page="0">
+        <div class="section-head"><p class="eyebrow">01 / RELEASE DETAILS</p><h2>Release identity</h2><p>The target issue receives the DQA ID. The attachment source can be a different Jira issue.</p></div>
+        <div class="fields">
+          <label>Target release Jira key <em>*</em><input name="rfr_no" required placeholder="RFR-10000"></label>
+          <label>Release type <em>*</em><select name="release_type" required><option value="minor">Minor</option><option value="major">Major</option><option value="patch">Patch</option><option value="rcc">RCC</option></select></label>
+          <label>New version <em>*</em><input name="version_no" required placeholder="vX.10.0.314.5.0"><small id="version-hint">Suggested from the last approved ticket and release type.</small></label>
+          <label>Release date <em>*</em><input name="release_date" type="date" required></label>
+          <label>Project name <em>*</em><input name="project_name" required></label>
+          <label>Released by <em>*</em><input name="released_by" required></label>
+          <label>Approved by <em>*</em><input name="approved_by" required></label>
+          <label>Customer name <em>*</em><input name="customer_name" required></label>
+          <label>Customer location <em>*</em><input name="customer_location" required></label>
+          <label class="wide">Purpose of delivery <em>*</em><textarea name="purpose_of_delivery" required rows="3"></textarea></label>
+        </div>
+        <input type="hidden" name="previous_version">
+        <div class="actions"><button type="button" class="primary" data-next="1">Continue →</button></div>
+      </section>
+      <section class="panel" data-page="1" hidden>
+        <div class="section-head"><p class="eyebrow">02 / RELEASE CONTENT</p><h2>What changed?</h2><p>The Software Release Notes use these inputs for history, feature tables, API changes and mobile apps.</p></div>
+        <div class="repeat" data-group="jira" data-fields="id:Ticket ID,description:Description"><div class="repeat-head"><h3>Jira tickets</h3><button type="button" class="small" data-add>Add ticket +</button></div><div class="rows"></div></div>
+        <div class="split-title">New features / functionalities / APIs added</div>
+        <div class="repeat" data-group="new_features" data-fields="module:Module,feature:Feature,submodule:Sub feature"><div class="repeat-head"><h3>New features</h3><button type="button" class="small" data-add>Add feature +</button></div><div class="rows"></div></div>
+        <div class="repeat" data-group="new_apis" data-fields="name:API name,description:Change description"><div class="repeat-head"><h3>New APIs</h3><button type="button" class="small" data-add>Add API +</button></div><div class="rows"></div></div>
+        <div class="split-title">Existing features / functionalities modified</div>
+        <div class="repeat" data-group="modified_features" data-fields="module:Module,feature:Feature,submodule:Sub feature"><div class="repeat-head"><h3>Modified features</h3><button type="button" class="small" data-add>Add feature +</button></div><div class="rows"></div></div>
+        <div class="repeat" data-group="modified_apis" data-fields="name:API name,description:Change description"><div class="repeat-head"><h3>Modified APIs</h3><button type="button" class="small" data-add>Add API +</button></div><div class="rows"></div></div>
+        <div class="repeat" data-group="apps" data-fields="application:Application,file:File name"><div class="repeat-head"><h3>Mobile applications</h3><button type="button" class="small" data-add>Add app +</button></div><div class="rows"></div></div>
+        <label>Release build filenames <small>One per line</small><textarea name="release_builds" rows="3" placeholder="app.apk"></textarea></label>
+        <details><summary>Advanced settings</summary><label class="check"><input name="sql_approval" type="checkbox"> Approve version replacement in the two SQL files</label><label>Filename overrides (JSON object)<textarea name="overrides" placeholder="{}" rows="2"></textarea></label></details>
+        <div class="actions"><button type="button" data-next="0">Back</button><button type="button" class="primary" data-next="2">Continue →</button></div>
+      </section>
+      <section class="panel" data-page="2" hidden>
+        <div class="section-head"><p class="eyebrow">03 / RELEASE EVIDENCE</p><h2>Document checklist</h2><p>Load the Jira attachment list, select a document or upload a file. Missing Jira files can fall back to the local reference pack.</p></div>
+        <label>Attachment source Jira issue <input name="source_issue" placeholder="RFR-6705 or https://comviva.atlassian.net/browse/RFR-6705"></label>
+        <div class="inline"><button type="button" id="load-jira">Find Jira attachments</button><span id="jira-status" role="status"></span></div>
+        <details open><summary>Conditions that affect the checklist</summary><div id="conditions" class="conditions">
+          <label class="check"><input type="checkbox" name="fresh_deployment"> Fresh deployment</label>
+          <label class="check"><input type="checkbox" name="standalone_mobile"> Standalone mobile app</label>
+          <label class="check"><input type="checkbox" name="new_cr"> New change requests</label>
+          <label class="check"><input type="checkbox" name="no_binary_change"> No binary change</label>
+          <label class="check"><input type="checkbox" name="ui_changes"> UI changes</label>
+          <label class="check"><input type="checkbox" name="critical_l3"> Critical / major L3 case</label>
+        </div></details>
+        <p class="notice">The request for release is tracked by the target Jira key. Verify approvals, smoke-test results and the currency of all copied evidence before delivery.</p>
+        <div id="document-list"></div>
+        <div class="actions"><button type="button" data-next="1">Back</button><button type="button" class="primary" data-next="3">Review build →</button></div>
+      </section>
+      <section class="panel" data-page="3" hidden>
+        <div class="section-head"><p class="eyebrow">04 / BUILD &amp; REVIEW</p><h2>Build your release pack</h2><p>Each Word file can produce a PDF. Excel workbooks stay in Excel format.</p></div>
+        <div class="notice" id="review-identity"></div>
+        <div class="actions"><button type="button" data-next="2">Back</button><button type="submit" class="primary" id="build">Generate release pack</button></div>
+        <div id="build-status" class="status" role="status"></div>
+        <div id="build-result" hidden>
+          <div class="actions"><a class="button primary" id="download">Download release ZIP ↓</a><a class="button" id="review-dqa">Open DQA review →</a></div>
+          <h3>Document sources</h3><ul id="manifest" class="results"></ul>
+          <h3>Files in the package</h3><ul id="files" class="results"></ul>
+        </div>
+      </section>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+  </div>
+  <footer>COMVIVA <span>•</span> RELEASE OPERATIONS</footer>
+</main>
+</body>
+</html>

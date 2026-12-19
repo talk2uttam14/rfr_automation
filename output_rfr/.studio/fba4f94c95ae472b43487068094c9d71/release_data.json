@@ -1,0 +1,52 @@
+{
+  "rfr_no": "RFR-1000",
+  "version_no": "MobiquityPay_vX.9.0.315.7.1",
+  "previous_version": "MobiquityPay_vX.9.0.315.7.0",
+  "release_type": "minor",
+  "release_date": "17-12-2026",
+  "project_name": "Mobiquity",
+  "released_by": "Uttam Kumar Dey",
+  "approved_by": "Vikas",
+  "customer_name": "Ethisalat",
+  "customer_location": "Afganisthan",
+  "purpose_of_delivery": "Delivery against purchase order",
+  "jira_tickets": [
+    {
+      "id": "asdfasdf",
+      "description": "asdfasdf"
+    }
+  ],
+  "release_builds": [
+    "sdfsdf"
+  ],
+  "changes_in_this_release": {
+    "new_features": {
+      "features": [
+        {
+          "module": "sdfs",
+          "feature": "sdfs",
+          "submodule": "sdfsdf"
+        }
+      ],
+      "apis": [
+        {
+          "name": "sdfsdf",
+          "description": "sdfsdf"
+        }
+      ]
+    },
+    "modified_features": {
+      "features": [
+        {
+          "module": "sdfsdf",
+          "feature": "sdfs",
+          "submodule": "dsf"
+        }
+      ],
+      "apis": []
+    }
+  },
+  "mobile_applications": [],
+  "approve_sql_version_replacement": false,
+  "filename_overrides": {}
+}

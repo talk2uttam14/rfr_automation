@@ -1,0 +1,18 @@
+{
+  "dqa_message": "Playwright Chromium is not installed for this terminal.",
+  "dqa_error": {
+    "code": "playwright",
+    "title": "Playwright browser missing",
+    "message": "Playwright Chromium is not installed for this terminal.",
+    "steps": [
+      "From the project folder, run: cd dqa && npx playwright install chromium",
+      "Restart Release Studio if it was already running.",
+      "Click Open DQA browser again."
+    ],
+    "manual_entry": true
+  },
+  "dqa_status": "failed",
+  "dqa_id": "",
+  "jira_comment": "",
+  "jira_status": "idle"
+}

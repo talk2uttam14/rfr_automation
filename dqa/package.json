@@ -1,0 +1,22 @@
+{
+  "name": "comviva-review-form-automation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local read-only inspection of the Comviva DQA review form. This version does not fill or submit the form.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "inspect": "tsx src/main.ts inspect",
+    "fill": "tsx src/main.ts fill",
+    "check": "tsx scripts/extractor-self-check.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "playwright": "^1.56.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

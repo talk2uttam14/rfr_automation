@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="release-token" content="{{ token }}"><meta name="run-id" content="{{ run_id }}">
+  <title>DQA Review · Release Studio</title>
+  <link rel="stylesheet" href="/assets/studio.css"><script type="module" src="/assets/dqa.js"></script>
+</head>
+<body>
+<header class="topbar"><a href="/dashboard" class="brand">comviva<span>.</span></a><span class="divider"></span><span class="product">RELEASE STUDIO</span><span class="local"><i></i> Local workspace</span></header>
+<main class="shell">
+  <section class="hero"><div><p class="eyebrow">ENGINEERING OPERATIONS <span>/</span> QUALITY</p><h1>Review &amp; approve<span>.</span></h1><p>Complete the official DQA review and link the returned ID to the release issue.</p></div><div class="hero-mark" aria-hidden="true">DQA<span>.</span></div></section>
+  <div class="layout">
+    <aside><div class="aside-note"><span class="eyebrow">RELEASE ISSUE</span><p><a id="target" rel="noopener noreferrer" target="_blank"></a></p><a href="/studio">← Release studio</a></div></aside>
+    <section class="panel">
+      <div class="section-head"><p class="eyebrow">DQA REVIEW</p><h2>Official review form</h2><p>Use the exact dropdown labels from DQA. In the browser window, check the release, complete the checklist, and click Submit yourself.</p></div>
+      <form id="dqa-form">
+        <div class="fields">
+          <label>Product unit <em>*</em><input name="product_unit" required></label>
+          <label>Product <em>*</em><input name="product_name" required></label>
+          <label>Project (DQA label) <em>*</em><input name="project_name" required></label>
+          <label>Customer <em>*</em><input name="customer" required></label>
+          <label>Location <em>*</em><input name="location" required></label>
+          <label>Manager <em>*</em><input name="manager" required></label>
+          <label>Delivery against <em>*</em><input name="Delivery_Against" required></label>
+          <label>Case IDs / SRRs<input name="case_id"></label>
+          <label>Defect IDs<input name="defect_id"></label>
+          <label>Change request IDs<input name="cr_id"></label>
+        </div>
+        <div class="actions"><button type="submit" id="start" class="primary">Open DQA browser →</button></div>
+      </form>
+      <div id="dqa-alert" class="dqa-alert" hidden role="alert" aria-live="assertive">
+        <p class="eyebrow">ACTION REQUIRED</p>
+        <h3 id="dqa-alert-title"></h3>
+        <p id="dqa-alert-body"></p>
+        <ol id="dqa-alert-steps"></ol>
+      </div>
+      <div id="dqa-status" class="status" role="status"></div>
+      <a class="button dqa-access-link" href="https://metric.comviva.com/dqa/ReviewForm.php" target="_blank" rel="noopener noreferrer">Check DQA access in your browser ↗</a>
+      <section id="dqa-manual" class="approval" hidden>
+        <p class="eyebrow">REVIEW ID</p>
+        <h3>Enter the DQA Review ID</h3>
+        <p>If the confirmation page shows an ID but the portal did not capture it, type it here exactly as on DQA.</p>
+        <label>DQA Review ID <em>*</em>
+          <input id="dqa-id-input" name="dqa_id" autocomplete="off" required
+                 pattern="[A-Za-z0-9][A-Za-z0-9\-]{2,39}" title="Use the ID from the DQA confirmation page">
+        </label>
+        <div class="actions"><button type="button" class="primary" id="save-dqa-id">Save review ID →</button></div>
+      </section>
+      <section id="approval" class="approval" hidden>
+        <p class="eyebrow">FINAL APPROVAL</p><h3 id="captured"></h3>
+        <p id="proposed"></p>
+        <label class="check"><input id="approve" type="checkbox"> I reviewed this ID and approve posting it as a Jira comment.</label>
+        <div class="actions"><button type="button" class="primary" id="post" disabled>Post approved ID to Jira</button></div>
+      </section>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+  </div>
+  <footer>COMVIVA <span>•</span> RELEASE OPERATIONS</footer>
+</main>
+</body>
+</html>
