@@ -59,10 +59,11 @@ def normalize_dqa_id(value):
 def local_requests():
     if request.method == "POST":
         origin = request.headers.get("Origin")
-        if origin and urlsplit(origin).netloc != request.host:
-            abort(403)
-        if not secrets.compare_digest(request.headers.get("X-Release-Token", ""), CSRF):
-            abort(403)
+        if origin and not local_origin(origin, request.host):
+            abort(403, "Refresh this page and sign in again.")
+        token = request.headers.get("X-Release-Token", "")
+        if len(token) != len(CSRF) or not secrets.compare_digest(token, CSRF):
+            abort(403, "Refresh this page and sign in again. The portal was restarted.")
 
 
 @app.after_request
@@ -86,6 +87,16 @@ def http_error(exc):
     if request.path.startswith("/api/"):
         return jsonify(error=exc.description), exc.code
     return exc
+
+
+def local_origin(origin, host):
+    origin_host = urlsplit(origin).netloc
+    if origin_host == host:
+        return True
+    aliases = {"127.0.0.1", "localhost"}
+    origin_name, _, origin_port = origin_host.partition(":")
+    host_name, _, host_port = host.partition(":")
+    return origin_name in aliases and host_name in aliases and (origin_port or "80") == (host_port or "80")
 
 
 def current_session():
@@ -209,9 +220,11 @@ def session_state():
 def login():
     data = request.get_json() or {}
     email = str(data.get("username") or data.get("email") or "").strip()
-    token = str(data.get("token") or "").strip()
+    token = str(data.get("token") or "").strip().strip('"').strip("'")
     if not email or not token:
         raise PortalError("Enter your Jira email and API token. Jira Cloud does not use the account password for API access.")
+    if "@" not in email:
+        raise PortalError("Enter your full Jira email, for example name@comviva.com. A username alone cannot sign in.")
     client = Jira(email, token)
     profile = client.myself()
     session_id = secrets.token_urlsafe(24)

@@ -253,6 +253,9 @@ def test_login_keeps_token_in_memory_and_lists_projects(client, monkeypatch):
     monkeypatch.setattr(studio, "list_release_projects", lambda jira: ["AGB Sudan", "Mobiquity"])
     denied = client.post("/api/login", json={"username": "user@comviva.com"}, headers=headers())
     assert denied.status_code == 400
+    username_only = client.post("/api/login", json={"username": "user", "token": "secret-token"}, headers=headers())
+    assert username_only.status_code == 400
+    assert "full Jira email" in username_only.get_json()["error"]
     signed = client.post("/api/login", json={"username": "user@comviva.com", "token": "secret-token"}, headers=headers())
     assert signed.status_code == 200
     payload = signed.get_json()
