@@ -24,7 +24,7 @@ from werkzeug.exceptions import HTTPException
 from jira_portal import (download_project_documents, last_approved, list_release_projects, load_issue_identity,
                          load_project_issues)
 from reference_pack import (DOCS_DIR, prepare_docs_dir, reference_files, reference_status, save_manifest,
-                            save_release_data)
+                            save_release_data, seed_release_data_from_download)
 from web_release import (DOCS, MAX_FILE, VERSION, Jira, PortalError, accepted, checklist, copy_limited,
                          document_status, issue_key, local_candidates, safe_name, stage_document, suggested)
 
@@ -302,6 +302,13 @@ def download_documents():
     session.update(project=project, release_type=release_type, docs_dir=str(docs_dir),
                    files=result["files"], source_issue=result["source_issue"], last_approved=result["last_approved"])
     save_manifest(session | {"carried": result.get("carried") or []})
+    source_issue = str(result.get("source_issue") or "").strip()
+    if source_issue:
+        try:
+            identity = load_issue_identity(session_jira(session), source_issue, release_type)
+            seed_release_data_from_download(project, release_type, source_issue, identity)
+        except PortalError:
+            pass
     payload = result | {"project": project, "release_type": release_type, "folder": str(docs_dir)}
     payload["checklist"] = current_checklist(release_type, filenames=result["files"])
     return jsonify(payload)

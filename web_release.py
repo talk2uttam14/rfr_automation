@@ -7,11 +7,13 @@ import json
 import os
 import re
 import shutil
+import ssl
 import zipfile
+import certifi
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPSHandler, HTTPRedirectHandler, Request, build_opener
 
 SITE = "https://comviva.atlassian.net"
 MAX_FILE = 80 * 1024 * 1024
@@ -94,7 +96,8 @@ class Jira:
             raise PortalError("Sign in with your Jira email and API token to load Jira details.")
         self.email = email
         self.auth = "Basic " + base64.b64encode(f"{email}:{token}".encode()).decode("ascii")
-        self.opener = build_opener(NoRedirect())
+        ssl_context = ssl.create_default_context(cafile=certifi.where())
+        self.opener = build_opener(NoRedirect(), HTTPSHandler(context=ssl_context))
 
     def request(self, route, *, method="GET", body=None, binary=False, params=None):
         headers = {"Authorization": self.auth, "Accept": "*/*" if binary else "application/json"}
@@ -210,7 +213,7 @@ def document_status(filenames, release_type, conditions=None):
 
 
 def checklist(release_type, conditions):
-    required = {"srn", "readme", "smoke", "rrr"}
+    required = {"srn", "readme", "smoke"}
     if release_type in {"major", "minor"}:
         required |= {"dod", "rtm", "fsd", "coverage"}
         if release_type == "major" or conditions.get("fresh_deployment"):

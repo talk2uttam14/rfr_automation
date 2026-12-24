@@ -65,9 +65,9 @@ def test_document_status_lists_required_found_and_missing():
     found = {row["id"] for row in status["found"]}
     missing = {row["id"] for row in status["missing"]}
     required = {row["id"] for row in status["required_documents"]}
-    assert {"srn", "readme", "smoke", "rrr", "dod", "rtm", "fsd", "coverage"} <= required
+    assert {"srn", "readme", "smoke", "dod", "rtm", "fsd", "coverage"} <= required
     assert {"readme", "coverage", "dod"} <= found
-    assert {"fsd", "rrr", "srn", "smoke", "rtm"} <= missing
+    assert {"fsd", "srn", "smoke", "rtm"} <= missing
     assert "UAT-closure.msg" in status["extra"]
     assert status["found_count"] == 3
     assert status["missing_count"] == len(missing)
@@ -113,7 +113,7 @@ def test_checklist_api_reports_found_and_missing_documents(client, monkeypatch):
     found = {row["id"] for row in data["found"]}
     missing = {row["id"] for row in data["missing"]}
     assert {"readme", "coverage", "srn"} <= found
-    assert {"fsd", "rrr", "dod", "rtm", "smoke"} <= missing
+    assert {"fsd", "dod", "rtm", "smoke"} <= missing
     assert data["missing_count"] == len(data["missing"])
     assert data["found_count"] == 3
 

@@ -1,0 +1,22 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Generated packages, studio runs, and reference working copies (paths are under project root at runtime)
+output_rfr/
+
+# Per-machine release metadata (copy from config/release_data.example.json)
+config/release_data.json
+
+# Local inspection / browser tooling
+release_inspection/.venv/
+dqa/.browser-profile/

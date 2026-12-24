@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Install required libraries, then build the release package and PDFs."""
+"""
+Cross-platform RFR Automation launcher.
+
+Supports:
+    macOS
+    Windows
+
+Commands:
+    python rfr-package --web
+    python rfr-package
+    python rfr-package --reference
+"""
 
 from __future__ import annotations
 
@@ -9,61 +20,378 @@ import subprocess
 import sys
 from pathlib import Path
 
+
+# --------------------------------------------------
+# PROJECT CONFIGURATION
+# --------------------------------------------------
+
 ROOT = Path(__file__).resolve().parent
-VENV_PYTHON = ROOT / ".venv" / "bin" / "python"
+
+VENV_DIR = ROOT / ".venv"
+
 REQUIREMENTS = ROOT / "requirements.txt"
-MAC_SOFFICE = Path("/Applications/LibreOffice.app/Contents/MacOS/soffice")
+
+IS_WINDOWS = sys.platform == "win32"
+IS_MACOS = sys.platform == "darwin"
+
+VENV_PYTHON = (
+    VENV_DIR / "Scripts" / "python.exe"
+    if IS_WINDOWS
+    else VENV_DIR / "bin" / "python"
+)
 
 
-def _in_project_venv() -> bool:
-    """The venv Python is a symlink, so compare prefixes instead of resolved binaries."""
+# --------------------------------------------------
+# UTILITY FUNCTIONS
+# --------------------------------------------------
+
+def run_command(command, **kwargs):
+    """Execute a command and display errors clearly."""
+
+    print(f"\nRunning: {' '.join(map(str, command))}", flush=True)
+
+    subprocess.check_call(command, **kwargs)
+
+
+def find_python():
+    """Find a usable Python interpreter."""
+
+    candidates = [
+        sys.executable,
+        shutil.which("python3"),
+        shutil.which("python"),
+    ]
+
+    # macOS Homebrew locations
+    if IS_MACOS:
+        candidates.extend([
+            "/opt/homebrew/bin/python3",
+            "/usr/local/bin/python3",
+        ])
+
+    # Windows Python launcher
+    if IS_WINDOWS:
+        candidates.append(shutil.which("py"))
+
+    for candidate in dict.fromkeys(filter(None, candidates)):
+
+        if not Path(candidate).is_file() and candidate != shutil.which("py"):
+            continue
+
+        try:
+            result = subprocess.run(
+                [candidate, "--version"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+
+            if result.returncode == 0:
+                print(
+                    f"Using Python: {result.stdout.strip() or result.stderr.strip()}",
+                    flush=True,
+                )
+                return candidate
+
+        except (OSError, subprocess.SubprocessError):
+            continue
+
+    raise SystemExit(
+        "Python was not found.\n"
+        "Install Python 3 from https://www.python.org/downloads/"
+    )
+
+
+def is_project_venv():
+    """Check whether the current interpreter belongs to project venv."""
+
     try:
-        return Path(sys.prefix).resolve() == (ROOT / ".venv").resolve()
+        return Path(sys.prefix).resolve() == VENV_DIR.resolve()
     except OSError:
         return False
 
 
-def install_python() -> None:
+# --------------------------------------------------
+# VIRTUAL ENVIRONMENT
+# --------------------------------------------------
+
+def create_venv():
+    """Create or repair the project virtual environment."""
+
+    if VENV_PYTHON.is_file():
+        return
+
+    if VENV_DIR.exists():
+        print("Incomplete virtual environment detected. Recreating.", flush=True)
+        shutil.rmtree(VENV_DIR, ignore_errors=True)
+
+    python = find_python()
+
+    print("\nCreating project virtual environment...", flush=True)
+
+    try:
+        run_command([
+            python,
+            "-m",
+            "venv",
+            str(VENV_DIR),
+        ])
+
+    except subprocess.CalledProcessError:
+        shutil.rmtree(VENV_DIR, ignore_errors=True)
+
+        raise SystemExit(
+            "Could not create virtual environment.\n"
+            "Check your Python installation and permissions."
+        )
+
     if not VENV_PYTHON.is_file():
-        subprocess.check_call([sys.executable, "-m", "venv", str(ROOT / ".venv")])
-    print("Working: checking libraries", flush=True)
-    subprocess.check_call(
-        [str(VENV_PYTHON), "-m", "pip", "install", "-q", "--disable-pip-version-check", "-r", str(REQUIREMENTS)]
+        raise SystemExit(
+            "Virtual environment creation completed, "
+            "but its Python executable is missing."
+        )
+
+    print("Virtual environment created successfully.", flush=True)
+
+
+# --------------------------------------------------
+# PYTHON DEPENDENCIES
+# --------------------------------------------------
+
+def install_python():
+    """Install and maintain project Python dependencies."""
+
+    create_venv()
+
+    print("\nChecking pip...", flush=True)
+
+    subprocess.run(
+        [
+            str(VENV_PYTHON),
+            "-m",
+            "ensurepip",
+            "--upgrade",
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+
+    print("Installing project dependencies...", flush=True)
+
+    if not REQUIREMENTS.is_file():
+        raise SystemExit(
+            f"Missing requirements file: {REQUIREMENTS}"
+        )
+
+    run_command([
+        str(VENV_PYTHON),
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        str(REQUIREMENTS),
+    ])
+
+    print("\nPython dependencies installed successfully.", flush=True)
+
+
+# --------------------------------------------------
+# LIBREOFFICE DETECTION
+# --------------------------------------------------
+
+def find_libreoffice():
+    """Find LibreOffice executable across supported platforms."""
+
+    soffice = shutil.which("soffice")
+
+    if soffice:
+        return soffice
+
+    candidates = []
+
+    if IS_MACOS:
+        candidates.append(
+            Path(
+                "/Applications/LibreOffice.app/"
+                "Contents/MacOS/soffice"
+            )
+        )
+
+    elif IS_WINDOWS:
+        candidates.extend([
+            Path(os.environ.get("PROGRAMFILES", "C:/Program Files"))
+            / "LibreOffice/program/soffice.exe",
+
+            Path(os.environ.get("PROGRAMFILES(X86)", "C:/Program Files (x86)"))
+            / "LibreOffice/program/soffice.exe",
+        ])
+
+    for candidate in candidates:
+        if candidate.is_file():
+            return str(candidate)
+
+    return None
+
+
+# --------------------------------------------------
+# LIBREOFFICE INSTALLATION
+# --------------------------------------------------
+
+def install_libreoffice():
+    """Install LibreOffice when it is not available."""
+
+    existing = find_libreoffice()
+
+    if existing:
+        print(f"LibreOffice found: {existing}", flush=True)
+        return existing
+
+    print("\nLibreOffice is not installed.", flush=True)
+
+    if IS_MACOS:
+
+        brew = shutil.which("brew")
+
+        if not brew:
+            raise SystemExit(
+                "LibreOffice is required for PDF generation.\n"
+                "Install Homebrew or download LibreOffice from:\n"
+                "https://www.libreoffice.org/download/download-libreoffice/"
+            )
+
+        env = os.environ.copy()
+        env["HOMEBREW_NO_AUTO_UPDATE"] = "1"
+
+        run_command(
+            [brew, "install", "--cask", "libreoffice"],
+            env=env,
+        )
+
+    elif IS_WINDOWS:
+
+        winget = shutil.which("winget")
+
+        if not winget:
+            raise SystemExit(
+                "LibreOffice is required for PDF generation.\n"
+                "Install it from:\n"
+                "https://www.libreoffice.org/download/download-libreoffice/\n"
+                "Or install using Windows Package Manager."
+            )
+
+        run_command([
+            winget,
+            "install",
+            "--id",
+            "TheDocumentFoundation.LibreOffice",
+            "--exact",
+            "--silent",
+            "--accept-package-agreements",
+            "--accept-source-agreements",
+        ])
+
+    else:
+        raise SystemExit(
+            "Automatic LibreOffice installation is not configured "
+            "for this operating system."
+        )
+
+    existing = find_libreoffice()
+
+    if not existing:
+        raise SystemExit(
+            "LibreOffice installation finished, "
+            "but soffice could not be located. "
+            "Restart the terminal and try again."
+        )
+
+    return existing
+
+
+# --------------------------------------------------
+# APPLICATION EXECUTION
+# --------------------------------------------------
+
+def launch_web():
+    """Launch Flask application."""
+
+    web_app = ROOT / "web_app.py"
+
+    if not web_app.is_file():
+        raise SystemExit(f"Missing web application: {web_app}")
+
+    print("\nStarting RFR Automation web application...", flush=True)
+
+    os.execv(
+        str(VENV_PYTHON),
+        [
+            str(VENV_PYTHON),
+            str(web_app),
+        ],
     )
 
 
-def install_libreoffice() -> None:
-    if shutil.which("soffice") or MAC_SOFFICE.is_file():
-        return
-    brew = shutil.which("brew")
-    if brew is None:
-        raise SystemExit("LibreOffice is required to create PDFs, and Homebrew was not found.")
-    env = os.environ.copy()
-    env["HOMEBREW_NO_AUTO_UPDATE"] = "1"
-    print("Installing LibreOffice for PDF export.", flush=True)
-    subprocess.check_call([brew, "install", "--cask", "libreoffice"], env=env)
-    if not MAC_SOFFICE.is_file() and shutil.which("soffice") is None:
-        raise SystemExit("LibreOffice was installed, but soffice is still not available.")
+def run_reference(args):
+    """Run reference package generation."""
 
-
-def main_entry() -> int:
-    if not _in_project_venv():
-        if not VENV_PYTHON.is_file():
-            subprocess.check_call([sys.executable, "-m", "venv", str(ROOT / ".venv")])
-        os.execv(str(VENV_PYTHON), [str(VENV_PYTHON), str(Path(__file__).resolve()), *sys.argv[1:]])
-    install_python()
-    install_libreoffice()
-    if sys.argv[1:] == ["--web"]:
-        os.execv(sys.executable, [sys.executable, str(ROOT / "web_app.py")])
-    if "--reference" in sys.argv[1:]:
-        sys.path.insert(0, str(ROOT / "src"))
-        from reference_pack import build_from_reference
-
-        return build_from_reference([item for item in sys.argv[1:] if item != "--reference"])
     sys.path.insert(0, str(ROOT / "src"))
+
+    from reference_pack import build_from_reference
+
+    return build_from_reference(args)
+
+
+def run_main():
+    """Run standard release package generation."""
+
+    sys.path.insert(0, str(ROOT / "src"))
+
     from main import main
 
     return main()
+
+
+# --------------------------------------------------
+# MAIN ENTRY POINT
+# --------------------------------------------------
+
+def main_entry():
+
+    args = sys.argv[1:]
+
+    # Switch to project Python before executing anything.
+    if not is_project_venv():
+        if not VENV_PYTHON.is_file():
+            create_venv()
+
+        os.execv(
+            str(VENV_PYTHON),
+            [
+                str(VENV_PYTHON),
+                str(Path(__file__).resolve()),
+                *args,
+            ],
+        )
+
+    # Install dependencies inside project environment.
+    install_python()
+
+    # Web mode does not need LibreOffice.
+    if args == ["--web"]:
+        launch_web()
+
+    # PDF generation modes require LibreOffice.
+    install_libreoffice()
+
+    if "--reference" in args:
+        reference_args = [
+            item for item in args
+            if item != "--reference"
+        ]
+
+        return run_reference(reference_args)
+
+    return run_main()
 
 
 if __name__ == "__main__":
